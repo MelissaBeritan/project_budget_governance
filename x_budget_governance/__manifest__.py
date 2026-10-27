@@ -1,0 +1,50 @@
+# -*- coding: utf-8 -*-
+{
+    'name': 'Budget Governance by Project',
+    'version': '18.0.1.0.0',
+    'category': 'Project/Accounting',
+    'summary': 'Project budget control with change orders, approvals and deviation tracking',
+    'description': """
+Budget Governance (x_budget_governance)
+=======================================
+
+Enforces project budget control with change orders and approval workflow.
+    """,
+    'author': 'Portfolio',
+    'website': '',
+    'license': 'LGPL-3',
+    'depends': [
+        'base',
+        'project',
+        'account',
+        'purchase',
+        'sale',
+        'analytic',
+        'mail',
+        'web',
+    ],
+    'data': [
+        'security/security.xml',
+        'security/ir.model.access.csv',
+        'data/budget_data.xml',
+        'views/project_views.xml',
+        'views/budget_views.xml',
+        'views/budget_change_order_views.xml',
+        'views/purchase_views.xml',
+        'views/account_move_views.xml',
+        'views/menus.xml',
+        'report/budget_deviation_report.xml',
+        'report/budget_deviation_report_templates.xml',
+    ],
+    'assets': {
+        'web.assets_backend': [
+            'x_budget_governance/static/src/js/budget_cockpit.js',
+            'x_budget_governance/static/src/xml/budget_cockpit.xml',
+            'x_budget_governance/static/src/css/budget_cockpit.css',
+        ],
+    },
+    'demo': [],
+    'installable': True,
+    'application': True,
+    'auto_install': False,
+}
