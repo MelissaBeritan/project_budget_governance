@@ -1,9 +1,9 @@
 from odoo import models, fields
 
 class Budget(models.Model):
-    _name = 'budget'
+    _name = 'project.budget'
     _description = "Project Budget"
-    _order = 'date_from desc'
+    _order = 'date_from desc,id desc'
 
     name = fields.Char(string='Name', required = True)
     project_id = fields.Many2one('project.project', string ='Project')
