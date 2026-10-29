@@ -5,7 +5,7 @@
     'category': 'Project/Accounting',
     'summary': 'Project budget control with change orders, approvals and deviation tracking',
     'description': """
-Budget Governance (budget_governance)
+Budget Governance (project_budget_governance)
 =======================================
 
 Enforces project budget control with change orders and approval workflow.
@@ -38,9 +38,9 @@ Enforces project budget control with change orders and approval workflow.
     ],
 #    'assets': {
 #        'web.assets_backend': [
-#            'budget_governance/static/src/js/budget_cockpit.js',
-#            'budget_governance/static/src/xml/budget_cockpit.xml',
-#            'budget_governance/static/src/css/budget_cockpit.css',
+#            'project_budget_governance/static/src/js/budget_cockpit.js',
+#            'project_budget_governance/static/src/xml/budget_cockpit.xml',
+#            'project_budget_governance/static/src/css/budget_cockpit.css',
 #        ],
 #    },
     'demo': [],

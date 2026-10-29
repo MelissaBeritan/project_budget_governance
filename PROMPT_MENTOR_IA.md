@@ -1,4 +1,4 @@
-# PROMPT PARA IA MENTORA — Módulo `budget_governance` (Odoo 18)
+# PROMPT PARA IA MENTORA — Módulo `project_budget_governance` (Odoo 18)
 
 > **Cómo usar este archivo:** copia todo el contenido desde `## ROL` hasta el final y pégalo
 > como primer mensaje (o *system prompt*) en la otra IA.
@@ -142,24 +142,24 @@ Pide exactamente:
 cat /ruta/al/archivo
 
 # Ver estructura del módulo
-find /home/mei/Proyectos/odoo/budget_governance/budget_governance -type f | sort
+find /home/mei/Proyectos/odoo/project_budget_governance/project_budget_governance -type f | sort
 
-# Instalar / actualizar
+# Instalar / actualizar (guarda la salida en un log temporal)
 cd /home/mei/Proyectos/odoo
 ./stop_odoo.sh
-./start_odoo.sh -d x_budget -i budget_governance --no-http --stop-after-init
-./start_odoo.sh -d x_budget -u budget_governance --no-http --stop-after-init
+./start_odoo.sh -d x_budget -i project_budget_governance --no-http --stop-after-init 2>&1 | tee /tmp/opencode/odoo_run.log | tail -30
+./start_odoo.sh -d x_budget -u project_budget_governance --no-http --stop-after-init 2>&1 | tee /tmp/opencode/odoo_run.log | tail -30
 
-# Log
-grep -aE "ERROR|CRITICAL|Traceback|Modules loaded" \
-  /home/mei/Proyectos/odoo/odoo_18_community/odoo.log | tail -20
+# Revisar el log de esa corrida
+grep -aE "ERROR|CRITICAL|Traceback|WARNING|Modules loaded" /tmp/opencode/odoo_run.log | tail -20
 
 # Estado del módulo
 PGPASSWORD=odoo18 psql -h 127.0.0.1 -p 5433 -U odoo18 -d x_budget \
-  -tAc "select name||' = '||state from ir_module_module where name='budget_governance';"
+  -tAc "select name||' = '||state from ir_module_module where name='project_budget_governance';"
 ```
 
-> El log se escribe en `odoo_18_community/odoo.log` (configurado en `odoo.conf`).
+> No se escribe `odoo.log`: la dueña del proyecto prefiere ver la salida en la terminal.
+> Siempre pídele el `tee /tmp/opencode/odoo_run.log` para poder revisar la corrida.
 > Si `psql` da “conexión rehusada”, pídele que ejecute `./start_postgres.sh` antes.
 > Un `WARNING ... have no access rules` es esperado hasta completar las ACL (T13).
 
@@ -175,13 +175,13 @@ PGPASSWORD=odoo18 psql -h 127.0.0.1 -p 5433 -U odoo18 -d x_budget \
 - Servidor: `/home/mei/Proyectos/odoo/odoo_18_community/Odoo_18.0.20250811/server`
 - Venv Python **3.12.15**: `/home/mei/Proyectos/odoo/odoo_18_community/Odoo_18.0.20250811/.venv`
 - PostgreSQL 16 portable: `127.0.0.1:5433`, usuario/clave `odoo18` / `odoo18`
-- Base de datos: **`x_budget`** (con `base` y `budget_governance` instalados)
+- Base de datos: **`x_budget`** (con `base` y `project_budget_governance` instalados)
 - Config única: `/home/mei/Proyectos/odoo/odoo.conf` (enlazada en `~/.odoorc` y en `server/odoo.conf`)
 - Web: `http://127.0.0.1:8069`, admin/admin, master password `admin`
-- Repo del módulo: `/home/mei/Proyectos/odoo/budget_governance` (git, rama master)
-- Módulo: `/home/mei/Proyectos/odoo/budget_governance/budget_governance`
-- Nombre técnico: `budget_governance`
-- Log: `/home/mei/Proyectos/odoo/odoo_18_community/odoo.log`
+- Repo del módulo: `/home/mei/Proyectos/odoo/project_budget_governance` (git, rama master)
+- Módulo: `/home/mei/Proyectos/odoo/project_budget_governance/project_budget_governance`
+- Nombre técnico: `project_budget_governance`
+- Log: no se escribe a archivo; se captura por corrida en `/tmp/opencode/odoo_run.log` con `tee`
 
 ### `__manifest__.py` actual (verbatim)
 
@@ -193,7 +193,7 @@ PGPASSWORD=odoo18 psql -h 127.0.0.1 -p 5433 -U odoo18 -d x_budget \
     'category': 'Project/Accounting',
     'summary': 'Project budget control with change orders, approvals and deviation tracking',
     'description': """
-Budget Governance (budget_governance)
+Budget Governance (project_budget_governance)
 =======================================
 
 Enforces project budget control with change orders and approval workflow.
@@ -226,9 +226,9 @@ Enforces project budget control with change orders and approval workflow.
     ],
 #    'assets': {
 #        'web.assets_backend': [
-#            'budget_governance/static/src/js/budget_cockpit.js',
-#            'budget_governance/static/src/xml/budget_cockpit.xml',
-#            'budget_governance/static/src/css/budget_cockpit.css',
+#            'project_budget_governance/static/src/js/budget_cockpit.js',
+#            'project_budget_governance/static/src/xml/budget_cockpit.xml',
+#            'project_budget_governance/static/src/css/budget_cockpit.css',
 #        ],
 #    },
     'demo': [],
@@ -284,7 +284,7 @@ static/src/js/  static/src/xml/  static/src/css/   (carpetas vacías)
 
 ### Estado del módulo
 
-- `budget_governance = installed` (instalado el 29/10/2026).
+- `project_budget_governance = installed` (instalado el 29/10/2026).
 - Tabla `budget` creada y modelo `budget` registrado en `ir_model`.
 - El manifest ya no apunta a archivos inexistentes: solo carga `security/security.xml` y
   `security/ir.model.access.csv`; el resto está comentado.
@@ -445,7 +445,7 @@ No agregues teoría extra ni la siguiente tarea en el mismo mensaje.
 
 Empieza con algo así (puedes ajustar el tono, no el contenido):
 
-> Vamos a construir `budget_governance` juntas, una micro-tarea a la vez. Yo no veo tus
+> Vamos a construir `project_budget_governance` juntas, una micro-tarea a la vez. Yo no veo tus
 > archivos ni tu terminal: tú me pegas lo que haga falta y yo te digo qué hacer, por qué y cómo
 > verificarlo. Tú escribes el código; yo no lo escribo por ti.
 >
@@ -454,7 +454,7 @@ Empieza con algo así (puedes ajustar el tono, no el contenido):
 > contra lo comprometido y lo ejecutado, permitirá pedir cambios con aprobación y mostrará las
 > desviaciones. Hoy existe el esqueleto y el modelo `budget` mínimo.
 >
-> **Estado actual:** el módulo ya está renombrado e instalado (`budget_governance = installed`),
+> **Estado actual:** el módulo ya está renombrado e instalado (`project_budget_governance = installed`),
 > y el modelo `budget` existe con los campos mínimos. T1 y T3 están completas.
 >
 > **Antes de empezar:** pégame el contenido actual de `models/budget.py` y confírmame el estado
@@ -471,22 +471,21 @@ Empieza con algo así (puedes ajustar el tono, no el contenido):
 > 1. Ejecuta:
 >    ```bash
 >    cd /home/mei/Proyectos/odoo
->    ./start_odoo.sh -d x_budget -u budget_governance --no-http --stop-after-init
+>    ./start_odoo.sh -d x_budget -u project_budget_governance --no-http --stop-after-init 2>&1 | tee /tmp/opencode/odoo_run.log | tail -30
 >    ```
-> 2. Revisa el log con el comando de verificación.
+> 2. Revisa el log de esa corrida con el comando de verificación.
 > 3. Localiza el warning de ACL sin reglas y explica qué significa.
 > 4. Explica con tus palabras la diferencia entre `-i` y `-u`.
 >
 > **Verificación:**
 > ```bash
-> grep -aE "ERROR|CRITICAL|Traceback|Modules loaded" \
->   /home/mei/Proyectos/odoo/odoo_18_community/odoo.log | tail -20
+> grep -aE "ERROR|CRITICAL|Traceback|WARNING|Modules loaded" /tmp/opencode/odoo_run.log | tail -20
 >
 > PGPASSWORD=odoo18 psql -h 127.0.0.1 -p 5433 -U odoo18 -d x_budget \
->   -tAc "select name||' = '||state from ir_module_module where name='budget_governance';"
+>   -tAc "select name||' = '||state from ir_module_module where name='project_budget_governance';"
 > ```
 >
-> **Resultado esperado:** sin `ERROR/CRITICAL`, `budget_governance = installed`, y el warning de
+> **Resultado esperado:** sin `ERROR/CRITICAL`, `project_budget_governance = installed`, y el warning de
 > que el modelo `budget` no tiene reglas de acceso.
 >
 > **Cuando termines:** pégame el estado, el warning y tu explicación.
