@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/x_budget_governance.iml" filepath="$PROJECT_DIR$/.idea/x_budget_governance.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/budget_governance.iml" filepath="$PROJECT_DIR$/.idea/budget_governance.iml" />
     </modules>
   </component>
 </project>
