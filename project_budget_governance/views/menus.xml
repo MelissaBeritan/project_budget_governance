@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+        <menuitem id="menu_budget_root" name="Budget Governance" sequence="140"
+                    groups="group_budget_manager,group_budget_user"/>
+        <menuitem id="menu_project_budget"
+            name="Project Budget"
+            parent="menu_budget_root"
+            action="project_budget_view_action"/>
+
+        <menuitem id="menu_project_budget_line"
+            name="Budget Lines"
+            parent="menu_budget_root"
+            action="project_budget_line_view_action"
+            sequence="20"/>
+
+        <menuitem id="menu_project_budget_change_order"
+            name="Change Orders"
+            parent="menu_budget_root"
+            action="project_budget_change_order_view_action"
+            sequence="30"/>
+</odoo>
