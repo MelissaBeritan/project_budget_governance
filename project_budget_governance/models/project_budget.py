@@ -36,7 +36,7 @@ class ProjectBudget(models.Model):
     total_planned = fields.Monetary( compute = '_compute_totals', store = True, currency_field = 'currency_id' ,string='Total Planned')
     total_available = fields.Monetary(compute = '_compute_totals', store = True ,string='Total Available', currency_field = 'currency_id')
 
-    hide_cancel_button = fields.Boolean(compute='_compute_is_manager')
+    hide_cancel_button = fields.Boolean(compute='_compute_hide_cancel_button')
 
     @api.depends('line_ids.planned_amount')
     def _compute_totals(self):

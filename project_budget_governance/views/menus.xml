@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
         <menuitem id="menu_budget_root" name="Budget Governance" sequence="140"
-                    groups="group_budget_manager,group_budget_user"/>
+                    groups="project_budget_governance.group_budget_manager,project_budget_governance.group_budget_user"/>
         <menuitem id="menu_project_budget"
             name="Project Budget"
             parent="menu_budget_root"
