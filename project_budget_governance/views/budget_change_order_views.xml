@@ -18,9 +18,11 @@
                 <list>
                     <field name="name"/>
                     <field name="budget_id"/>
-                    <field name="amount"/>
+                    <field name="amount" sum="Total"/>
                     <field name="currency_id"/>
-                    <field name="state"/>
+                    <field name="state" widget="badge"
+                           decoration-success="state == 'approved'"
+                           decoration-danger="state == 'rejected'"/>
                     <field name="requested_by"/>
                     <field name="date_request"/>
                 </list>
@@ -33,20 +35,36 @@
             <field name="arch" type="xml">
                 <form>
                     <header>
-                        <field name="state" widget="statusbar" options="{'clickable':false}"/>
+                        <field name="state" widget="statusbar" options="{'clickable': false}"/>
+                        <button name="action_submit" type="object" string="Submit" class="btn-primary"
+                                invisible="state != 'draft'"/>
+                        <button name="action_approve" type="object" string="Approve" class="btn-primary"
+                                invisible="state != 'submitted'"
+                                groups="project_budget_governance.group_budget_manager"/>
+                        <button name="action_reject" type="object" string="Reject"
+                                invisible="state != 'submitted'"
+                                groups="project_budget_governance.group_budget_manager"/>
+                        <button name="action_reset_draft" type="object" string="Reset to Draft"
+                                invisible="state != 'submitted'"/>
                     </header>
                     <sheet>
-                        <field name="name"/>
-                        <field name="budget_id"/>
-                        <field name="description"/>
-                        <field name="amount"/>
-                        <field name="currency_id"/>
-                        <field name="requested_by"/>
-                        <field name="approved_by"/>
-                        <field name="date_request"/>
-                        <field name="date_approval"/>
-                        <field name="date_submitted"/>
-                        <field name="company_id"/>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="budget_id" domain="[('state','=','approved')]"/>
+                                <field name="description"/>
+                                <field name="amount"/>
+                                <field name="currency_id"/>
+                            </group>
+                            <group>
+                                <field name="requested_by"/>
+                                <field name="approved_by"/>
+                                <field name="date_request"/>
+                                <field name="date_approval"/>
+                                <field name="date_submitted"/>
+                                <field name="company_id"/>
+                            </group>
+                        </group>
                     </sheet>
                 </form>
             </field>

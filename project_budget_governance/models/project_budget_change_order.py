@@ -8,7 +8,7 @@ class ProjectBudgetChangeOrder(models.Model):
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _order = 'date_request desc'
 
-    budget_id = fields.Many2one('project.budget', string='Project Budget',required=True, ondelete = 'restrict')
+    budget_id = fields.Many2one('project.budget', string='Project Budget',required=True, ondelete = 'restrict', domain = "[('state','=','approved')]")
     name = fields.Char(string='Name',default=lambda self: self.env['ir.sequence'].next_by_code('project.budget.change.order'))
     description = fields.Text(string='Description')
     amount = fields.Monetary(currency_field='currency_id',string='Amount')
@@ -39,6 +39,8 @@ class ProjectBudgetChangeOrder(models.Model):
         for order in self:
             if order.state != 'submitted':
                 raise UserError(_('Only submitted orders can be approved.'))
+            if not self.env.user.has_group('project_budget_governance.group_budget_manager'):
+                raise UserError(_('Only a manager can approve change orders.'))
             order.state = 'approved'
             order.approved_by = self.env.user
             order.date_approval = fields.Date.context_today(self)
@@ -47,6 +49,8 @@ class ProjectBudgetChangeOrder(models.Model):
         for order in self:
             if order.state != 'submitted':
                 raise UserError(_('Only submitted orders can be rejected.'))
+            if not self.env.user.has_group('project_budget_governance.group_budget_manager'):
+                raise UserError(_('Only a manager can reject change orders.'))
             order.state = 'rejected'
             order.approved_by = self.env.user
             order.date_approval = fields.Date.context_today(self)
@@ -57,6 +61,10 @@ class ProjectBudgetChangeOrder(models.Model):
                 raise UserError(_('Only submitted orders can be reset to draft.'))
             order.state = 'draft'
             order.date_submitted = False
+            order.approved_by = False
+            order.date_approval = False
+
+
 
     #@api.model_create_multi
     #def create(self,vals_list):
