@@ -1,0 +1,67 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and translations
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install ruff
+        run: pip install ruff==0.17.6
+      - name: Ruff check
+        run: ruff check .
+      - name: Ruff format check
+        run: ruff format --check .
+      - name: Validate Spanish translation
+        run: msgfmt -c -o /dev/null project_budget_governance/i18n/es.po
+
+  test:
+    name: Clean install and tests (Odoo 18)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start PostgreSQL
+        run: |
+          docker run -d --name budget-db \
+            -e POSTGRES_DB=odoo \
+            -e POSTGRES_USER=odoo \
+            -e POSTGRES_PASSWORD=odoo \
+            -p 5432:5432 \
+            postgres:16
+          for i in $(seq 1 30); do
+            if docker exec budget-db pg_isready -U odoo -d odoo; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "PostgreSQL did not start" >&2
+          exit 1
+      - name: Install module on a clean database and run tests
+        run: |
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/project_budget_governance:/mnt/extra-addons/project_budget_governance" \
+            odoo:18.0 odoo \
+            -d odoo_test \
+            -i project_budget_governance \
+            --test-enable \
+            --test-tags /project_budget_governance \
+            --stop-after-init \
+            --db_host=127.0.0.1 \
+            --db_port=5432 \
+            --db_user=odoo \
+            --db_password=odoo \
+            --log-level=test

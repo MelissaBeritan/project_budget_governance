@@ -1,0 +1,1182 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* project_budget_governance
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20250811\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 15:22+0000\n"
+"PO-Revision-Date: 2026-12-03 15:22+0000\n"
+"Last-Translator: Melissa Ferrer\n"
+"Language-Team: Spanish\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid "<span class=\"text-muted\">%</span>"
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Consumed %:</strong>"
+msgstr "<strong>% consumido:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>From:</strong>"
+msgstr "<strong>Desde:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Project:</strong>"
+msgstr "<strong>Proyecto:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>State:</strong>"
+msgstr "<strong>Estado:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>To:</strong>"
+msgstr "<strong>Hasta:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Total Actual:</strong>"
+msgstr "<strong>Ejecutado total:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Total Available:</strong>"
+msgstr "<strong>Disponible total:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Total Committed:</strong>"
+msgstr "<strong>Comprometido total:</strong>"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "<strong>Total Planned:</strong>"
+msgstr "<strong>Planificado total:</strong>"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_needaction
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_needaction
+msgid "Action Needed"
+msgstr "Acción requerida"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_ids
+msgid "Activities"
+msgstr "Actividades"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_exception_decoration
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Decoración de excepción de actividad"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_state
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_state
+msgid "Activity State"
+msgstr "Estado de la actividad"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_type_icon
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Icono del tipo de actividad"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Actual"
+msgstr "Ejecutado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__actual_amount
+msgid "Actual Amount"
+msgstr "Importe ejecutado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__amount
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Amount"
+msgstr "Importe"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid ""
+"An approved change order cannot be cancelled. Create a reduction change "
+"order to revert the impact."
+msgstr ""
+"Una orden de cambio aprobada no se puede cancelar. Crea una orden de "
+"reducción para revertir el impacto."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid ""
+"An approved change order cannot be modified. Create a reduction change order"
+" instead."
+msgstr ""
+"Una orden de cambio aprobada no se puede modificar. Crea una orden de "
+"reducción en su lugar."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__analytic_account_id
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_search
+msgid "Analytic Account"
+msgstr "Cuenta analítica"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Approve"
+msgstr "Aprobar"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget__state__approved
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__approved
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Approved"
+msgstr "Aprobado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__approved_by
+msgid "Approved By"
+msgstr "Aprobado por"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__approved_by
+msgid "Approved by"
+msgstr "Aprobado por"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Approved by: ____________________"
+msgstr "Aprobado por: ____________________"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "At risk (80–99%)"
+msgstr "En riesgo (80–99 %)"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_attachment_count
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_attachment_count
+msgid "Attachment Count"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Available"
+msgstr "Disponible"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__available_amount
+msgid "Available Amount"
+msgstr "Importe disponible"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_company__budget_block_overrun
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_config_settings__budget_block_overrun
+msgid "Block over-budget operations"
+msgstr "Bloquear operaciones con sobregiro"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid ""
+"Block purchase orders, vendor bills and line edits when the budget reaches "
+"the block threshold."
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_search
+msgid "Budget"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid ""
+"Budget %(budget)s has reached or exceeded its limit and the operation was blocked.\n"
+"Planned: %(planned).2f %(symbol)s\n"
+"Committed + actual: %(spent).2f %(symbol)s\n"
+"Consumed: %(pct).2f%%\n"
+"Increase the budget with an approved change order before continuing."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.actions.server,name:project_budget_governance.ir_cron_budget_activity_notification_ir_actions_server
+msgid "Budget Activity Notification"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.actions.act_window,name:project_budget_governance.project_budget_change_order_view_action
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+msgid "Budget Change Orders"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model:ir.actions.client,name:project_budget_governance.action_budget_cockpit
+msgid "Budget Cockpit"
+msgstr "Panel de presupuestos"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_project__budget_count
+msgid "Budget Count"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.module.category,name:project_budget_governance.module_category_budget_governance
+#: model:ir.ui.menu,name:project_budget_governance.menu_budget_root
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid "Budget Governance"
+msgstr "Gobierno de presupuestos"
+
+#. module: project_budget_governance
+#: model:ir.actions.act_window,name:project_budget_governance.project_budget_line_view_action
+#: model:ir.ui.menu,name:project_budget_governance.menu_project_budget_line
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_search
+msgid "Budget Lines"
+msgstr "Líneas de presupuesto"
+
+#. module: project_budget_governance
+#: model:res.groups,name:project_budget_governance.group_budget_manager
+msgid "Budget Manager"
+msgstr "Manager de presupuestos"
+
+#. module: project_budget_governance
+#: model:ir.actions.report,name:project_budget_governance.report_project_budget
+msgid "Budget Report"
+msgstr "Informe de presupuesto"
+
+#. module: project_budget_governance
+#: model:res.groups,name:project_budget_governance.group_budget_user
+msgid "Budget User"
+msgstr "Usuario de presupuestos"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_company__budget_alert_threshold
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_config_settings__budget_alert_threshold
+msgid "Budget alert threshold (%)"
+msgstr "Umbral de alerta (%)"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Budget approved."
+msgstr "Presupuesto aprobado."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_company__budget_block_threshold
+#: model:ir.model.fields,field_description:project_budget_governance.field_res_config_settings__budget_block_threshold
+msgid "Budget block threshold (%)"
+msgstr "Umbral de bloqueo (%)"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Budget canceled."
+msgstr "Presupuesto cancelado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Budget rejected."
+msgstr "Presupuesto rechazado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Budget submitted for approval."
+msgstr "Presupuesto enviado para aprobación."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_project__budget_ids
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.view_project_form_inherit_budget
+msgid "Budgets"
+msgstr "Presupuestos"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Cancel"
+msgstr "Cancelar"
+
+#. module: project_budget_governance
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget__state__canceled
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__canceled
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Canceled"
+msgstr "Cancelado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__change_order_ids
+#: model:ir.ui.menu,name:project_budget_governance.menu_project_budget_change_order
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Change Orders"
+msgstr "Órdenes de cambio"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change order approved."
+msgstr "Orden de cambio aprobada."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change order canceled."
+msgstr "Orden de cambio cancelada."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change order rejected."
+msgstr "Orden de cambio rechazada."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change order reset to draft."
+msgstr "Orden de cambio restablecida a borrador."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change order submitted for approval."
+msgstr "Orden de cambio enviada para aprobación."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Change orders can only be created for approved budgets."
+msgstr "Solo se pueden crear órdenes de cambio para presupuestos aprobados."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Changes Orders"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.ui.menu,name:project_budget_governance.menu_budget_cockpit
+msgid "Cockpit"
+msgstr "Panel"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Committed"
+msgstr "Comprometido"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Committed + actual"
+msgstr "Comprometido + ejecutado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__committed_amount
+msgid "Committed Amount"
+msgstr "Importe comprometido"
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_res_company
+msgid "Companies"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__company_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__company_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Concept"
+msgstr "Concepto"
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Consumed"
+msgstr "Consumido"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__consumed_pct
+msgid "Consumed %"
+msgstr "% consumido"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Consumed Percentage"
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid "Consumption control"
+msgstr "Control de consumo"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_res_company__budget_alert_threshold
+#: model:ir.model.fields,help:project_budget_governance.field_res_config_settings__budget_alert_threshold
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid "Consumption percentage at which a warning activity is created."
+msgstr "Porcentaje de consumo al que se crea una actividad de advertencia."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_res_company__budget_block_threshold
+#: model:ir.model.fields,help:project_budget_governance.field_res_config_settings__budget_block_threshold
+msgid "Consumption percentage at which operations are blocked."
+msgstr "Porcentaje de consumo al que se bloquean las operaciones."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.res_config_settings_view_form_budget
+msgid ""
+"Consumption percentage at which operations are blocked. Must leave room for "
+"the operation to fit."
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Consumption:"
+msgstr "Consumo:"
+
+#. module: project_budget_governance
+#: model_terms:ir.actions.act_window,help:project_budget_governance.project_budget_view_action
+msgid "Crea tu primer presupuesto"
+msgstr "Crea tu primer presupuesto"
+
+#. module: project_budget_governance
+#: model_terms:ir.actions.act_window,help:project_budget_governance.project_budget_change_order_view_action
+msgid "Crea tu primera orden de cambio"
+msgstr "Crea tu primera orden de cambio"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__create_uid
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__create_uid
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__create_date
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__create_date
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__currency_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__currency_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__currency_id
+msgid "Currency"
+msgstr "Moneda"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__date_approval
+msgid "Date Approval"
+msgstr "Fecha de aprobación"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__date_rejected
+msgid "Date Rejected"
+msgstr "Fecha de rechazo"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__date_request
+msgid "Date Request"
+msgstr "Fecha de solicitud"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__date_submitted
+msgid "Date Submitted"
+msgstr "Fecha de envío"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__date_approval
+msgid "Date approval"
+msgstr "Fecha de aprobación"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__date_from
+msgid "Date from"
+msgstr "Fecha desde"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__date_submitted
+msgid "Date submitted"
+msgstr "Fecha de envío"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__date_to
+msgid "Date to"
+msgstr "Fecha hasta"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__description
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Description"
+msgstr "Descripción"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Deviation (available)"
+msgstr "Desviación (disponible)"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Deviation Analysis"
+msgstr "Análisis de desviaciones"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__display_name
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__display_name
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget__state__draft
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__draft
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Draft"
+msgstr "Borrador"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "End date must be greater than or equal to start date"
+msgstr "La fecha final debe ser mayor o igual que la fecha inicial."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_follower_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_follower_ids
+msgid "Followers"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_partner_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_partner_ids
+msgid "Followers (Partners)"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__activity_type_icon
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Global view of project budgets, consumption and risk."
+msgstr "Vista global de presupuestos, consumo y riesgo."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__has_message
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__has_message
+msgid "Has Message"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__hide_cancel_button
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__hide_cancel_button
+msgid "Hide Cancel Button"
+msgstr "Ocultar botón Cancelar"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__id
+msgid "ID"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_exception_icon
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_exception_icon
+msgid "Icon"
+msgstr "Icono"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__activity_exception_icon
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__message_needaction
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__message_has_error
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__message_has_sms_error
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__message_has_error
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__message_has_sms_error
+msgid "If checked, some messages have a delivery error."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_res_company__budget_block_overrun
+#: model:ir.model.fields,help:project_budget_governance.field_res_config_settings__budget_block_overrun
+msgid ""
+"If enabled, purchase orders, vendor bills and line edits are blocked when "
+"the budget reaches the configured block threshold."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_is_follower
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_is_follower
+msgid "Is Follower"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_account_move
+msgid "Journal Entry"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_account_move_line
+msgid "Journal Item"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__write_uid
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__write_uid
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__write_date
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__write_date
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Line"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__line_ids
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Lines"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_has_error
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_has_error
+msgid "Message Delivery error"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_ids
+msgid "Messages"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__my_activity_date_deadline
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__name
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_calendar_event_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_date_deadline
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_summary
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_summary
+msgid "Next Activity Summary"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_type_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_type_id
+msgid "Next Activity Type"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "No budgets found."
+msgstr "No se encontraron presupuestos."
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_needaction_counter
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_needaction_counter
+msgid "Number of Actions"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_has_error_counter
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_has_error_counter
+msgid "Number of errors"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__message_needaction_counter
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__message_has_error_counter
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only a manager can approve budgets."
+msgstr "Solo un manager puede aprobar presupuestos."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only a manager can approve change orders."
+msgstr "Solo un manager puede aprobar órdenes de cambio."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only a manager can cancel an approved budget."
+msgstr "Solo un manager puede cancelar un presupuesto aprobado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only a manager can reject budgets."
+msgstr "Solo un manager puede rechazar presupuestos."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only a manager can reject change orders."
+msgstr "Solo un manager puede rechazar órdenes de cambio."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Only approved change orders are included in Total Planned."
+msgstr ""
+"Solo las órdenes de cambio aprobadas se incluyen en el total planificado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only draft budgets can be submitted."
+msgstr "Solo se pueden enviar presupuestos en borrador."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only draft change orders can be submitted."
+msgstr "Solo se pueden enviar órdenes de cambio en borrador."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only submitted budgets can be approved."
+msgstr "Solo se pueden aprobar presupuestos enviados."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only submitted budgets can be rejected."
+msgstr "Solo se pueden rechazar presupuestos enviados."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only submitted or rejected orders can be reset to draft."
+msgstr ""
+"Solo se pueden restablecer a borrador las órdenes enviadas o rechazadas."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only submitted orders can be approved."
+msgstr "Solo se pueden aprobar órdenes enviadas."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only submitted orders can be rejected."
+msgstr "Solo se pueden rechazar órdenes enviadas."
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Open budgets"
+msgstr "Presupuestos abiertos"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Over budget"
+msgstr "Sobregirado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__participant_ids
+msgid "Participants"
+msgstr "Participantes"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Planned"
+msgstr "Planificado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__planned_amount
+msgid "Planned Amount"
+msgstr "Importe planificado"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_line.py:0
+msgid "Planned amount must be greater than or equal to 0"
+msgstr "El importe planificado debe ser mayor o igual que 0."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Prepared by: ____________________"
+msgstr "Preparado por: ____________________"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model:ir.model,name:project_budget_governance.model_project_project
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__project_id
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Project"
+msgstr "Proyecto"
+
+#. module: project_budget_governance
+#: model:ir.actions.act_window,name:project_budget_governance.project_budget_view_action
+#: model:ir.model,name:project_budget_governance.model_project_budget
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__budget_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_line__budget_id
+#: model:ir.ui.menu,name:project_budget_governance.menu_project_budget
+msgid "Project Budget"
+msgstr "Presupuesto del proyecto"
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_project_budget_change_order
+msgid "Project Budget Change Order"
+msgstr "Orden de cambio del presupuesto"
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_project_budget_line
+msgid "Project Budget Line"
+msgstr "Línea de presupuesto del proyecto"
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_purchase_order
+msgid "Purchase Order"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model,name:project_budget_governance.model_purchase_order_line
+msgid "Purchase Order Line"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__rating_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__rating_ids
+msgid "Ratings"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__name
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "Reference"
+msgstr "Referencia"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Refresh"
+msgstr "Actualizar"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Reject"
+msgstr "Rechazar"
+
+#. module: project_budget_governance
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__rejected
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+msgid "Rejected"
+msgstr "Rechazado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__rejected_by
+msgid "Rejected By"
+msgstr "Rechazado por"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__requested_by
+msgid "Requested By"
+msgstr "Solicitado por"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+msgid "Reset to Draft"
+msgstr "Restablecer a borrador"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__activity_user_id
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__activity_user_id
+msgid "Responsible User"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__message_has_sms_error
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Search"
+msgstr "Buscar"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__state
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__state
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.report_budget_document
+msgid "State"
+msgstr "Estado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__activity_state
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Submit"
+msgstr "Enviar"
+
+#. module: project_budget_governance
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget__state__submitted
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__submitted
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
+msgid "Submitted"
+msgstr "Enviado"
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/res_company.py:0
+msgid "The budget alert threshold cannot be greater than the block threshold."
+msgstr "El umbral de alerta no puede ser mayor que el umbral de bloqueo."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/res_company.py:0
+msgid "The budget alert threshold must be between 0 and 100%%."
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/res_company.py:0
+msgid "The budget block threshold must be between 0 and 100%%."
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "This budget is already canceled."
+msgstr "Este presupuesto ya está cancelado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "This order is already canceled."
+msgstr "Esta orden ya está cancelada."
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_list
+msgid "Total"
+msgstr "Total"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__total_actual
+msgid "Total Actual"
+msgstr "Ejecutado total"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__total_available
+msgid "Total Available"
+msgstr "Disponible total"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__total_committed
+msgid "Total Committed"
+msgstr "Comprometido total"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__total_planned
+msgid "Total Planned"
+msgstr "Planificado total"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_list
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Total actual"
+msgstr "Ejecutado total"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_list
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Total available"
+msgstr "Disponible total"
+
+#. module: project_budget_governance
+#. odoo-javascript
+#: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
+msgid "Total budgets"
+msgstr "Presupuestos totales"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_list
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Total committed"
+msgstr "Comprometido total"
+
+#. module: project_budget_governance
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_line_view_list
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
+msgid "Total planned"
+msgstr "Planificado total"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__activity_exception_decoration
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__website_message_ids
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__website_message_ids
+msgid "Website Messages"
+msgstr ""
+
+#. module: project_budget_governance
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget__website_message_ids
+#: model:ir.model.fields,help:project_budget_governance.field_project_budget_change_order__website_message_ids
+msgid "Website communication history"
+msgstr ""
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_line.py:0
+msgid "You cannot add lines to an approved budget."
+msgstr "No puedes añadir líneas a un presupuesto aprobado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid ""
+"You cannot cancel a budget with approved change orders. Create a reduction "
+"change order first."
+msgstr ""
+"No puedes cancelar un presupuesto con órdenes de cambio aprobadas. Crea "
+"primero una orden de cambio de reducción."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "You cannot edit the lines of an approved budget."
+msgstr "No puedes editar las líneas de un presupuesto aprobado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_line.py:0
+msgid "You cannot modify lines of an approved budget."
+msgstr "No puedes modificar líneas de un presupuesto aprobado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_line.py:0
+msgid "You cannot move lines to an approved budget."
+msgstr "No puedes mover líneas a un presupuesto aprobado."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "You cannot submit a budget without lines."
+msgstr "No puedes enviar un presupuesto sin líneas."
