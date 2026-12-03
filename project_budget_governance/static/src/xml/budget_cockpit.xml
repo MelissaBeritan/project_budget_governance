@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="project_budget_governance.BudgetCockpit">
+        <div class="budget_cockpit o_action_manager">
+            <div class="d-flex justify-content-between align-items-start mb-4">
+                <div>
+                    <h1 class="mb-1">Budget Cockpit</h1>
+                    <p class="text-muted mb-0">
+                        Global view of project budgets, consumption and risk.
+                    </p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-secondary" t-on-click="loadData">
+                        <i class="fa fa-refresh me-1"/>Refresh
+                    </button>
+                    <button class="btn btn-primary" t-on-click="openBudgets">
+                        <i class="fa fa-list me-1"/>Open budgets
+                    </button>
+                </div>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="text-center py-5">
+                    <i class="fa fa-spinner fa-spin fa-2x"/>
+                </div>
+            </t>
+            <t t-else="">
+                <div class="row g-3 mb-4">
+                    <div class="col-6 col-lg-3">
+                        <div class="card budget-kpi h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Total budgets</div>
+                                <div class="display-6"><t t-esc="state.counts.total"/></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="card budget-kpi h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Approved</div>
+                                <div class="display-6 text-success">
+                                    <t t-esc="state.counts.approved"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="card budget-kpi h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">At risk (80–99%)</div>
+                                <div class="display-6 text-warning">
+                                    <t t-esc="state.counts.atRisk"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-6 col-lg-3">
+                        <div class="card budget-kpi h-100">
+                            <div class="card-body">
+                                <div class="text-muted small text-uppercase">Over budget</div>
+                                <div class="display-6 text-danger">
+                                    <t t-esc="state.counts.overBudget"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>Budget</th>
+                                <th>Project</th>
+                                <th>State</th>
+                                <th class="text-end">Planned</th>
+                                <th class="text-end">Committed</th>
+                                <th class="text-end">Actual</th>
+                                <th class="text-end">Available</th>
+                                <th style="min-width: 140px;">Consumed</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="state.budgets" t-as="budget"
+                                t-on-click="() => this.openBudget(budget)"
+                                class="budget-row">
+                                <td><strong><t t-esc="budget.name"/></strong></td>
+                                <td>
+                                    <t t-esc="budget.project_id ? budget.project_id[1] : ''"/>
+                                </td>
+                                <td>
+                                    <span t-attf-class="badge {{ stateClass(budget.state) }}">
+                                        <t t-esc="budget.state"/>
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_planned, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_committed, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_actual, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_available, budget)"/>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div t-attf-class="progress-bar {{ progressClass(budget) }}"
+                                             t-attf-style="width: {{ progressWidth(budget) }}%"/>
+                                    </div>
+                                    <small class="text-muted">
+                                        <t t-esc="roundedPct(budget)"/>%
+                                    </small>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <t t-if="!state.budgets.length">
+                    <div class="text-center text-muted py-5">
+                        No budgets found.
+                    </div>
+                </t>
+            </t>
+        </div>
+    </t>
+</templates>

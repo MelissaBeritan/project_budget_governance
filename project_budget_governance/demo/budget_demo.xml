@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="demo_project_budget" model="project.project">
+            <field name="name">Demo Budget Project</field>
+        </record>
+
+        <record id="demo_budget" model="project.budget">
+            <field name="project_id" ref="demo_project_budget"/>
+            <field name="date_from" eval="(DateTime.today() - relativedelta(months=1)).date()"/>
+            <field name="date_to" eval="(DateTime.today() + relativedelta(months=2)).date()"/>
+            <field name="state">draft</field>
+        </record>
+
+        <record id="demo_budget_line_materials" model="project.budget.line">
+            <field name="budget_id" ref="demo_budget"/>
+            <field name="name">Materials</field>
+            <field name="planned_amount">25000</field>
+        </record>
+        <record id="demo_budget_line_labour" model="project.budget.line">
+            <field name="budget_id" ref="demo_budget"/>
+            <field name="name">Labour</field>
+            <field name="planned_amount">40000</field>
+        </record>
+        <record id="demo_budget_line_services" model="project.budget.line">
+            <field name="budget_id" ref="demo_budget"/>
+            <field name="name">External services</field>
+            <field name="planned_amount">15000</field>
+        </record>
+
+        <function name="write" model="project.budget"
+                  eval="([ref('demo_budget')], {'state': 'approved'})"/>
+
+        <record id="demo_change_order" model="project.budget.change.order">
+            <field name="budget_id" ref="demo_budget"/>
+            <field name="description">Additional scope approved by the client</field>
+            <field name="amount">2500</field>
+        </record>
+        <function name="write" model="project.budget.change.order"
+                  eval="([ref('demo_change_order')], {'state': 'approved'})"/>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_form_inherit_budget" model="ir.ui.view">
+        <field name="name">project.project.form.inherit.budget</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_budgets"
+                        type="object"
+                        class="oe_stat_button"
+                        icon="fa-money"
+                        groups="project_budget_governance.group_budget_user">
+                    <field name="budget_count" widget="statinfo" string="Budgets"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

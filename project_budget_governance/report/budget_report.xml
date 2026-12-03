@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <record id="paperformat_budget_report" model="report.paperformat">
+            <field name="name">Budget Report A4</field>
+            <field name="default" eval="False"/>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">20</field>
+            <field name="margin_bottom">20</field>
+            <field name="margin_left">15</field>
+            <field name="margin_right">15</field>
+            <field name="header_line" eval="False"/>
+            <field name="header_spacing">10</field>
+            <field name="dpi">90</field>
+        </record>
+
+        <record id="report_project_budget" model="ir.actions.report">
+            <field name="name">Budget Report</field>
+            <field name="model">project.budget</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">project_budget_governance.report_budget_document</field>
+            <field name="paperformat_id" ref="paperformat_budget_report"/>
+            <field name="binding_model_id" ref="model_project_budget"/>
+            <field name="binding_type">report</field>
+        </record>
+    </data>
+</odoo>
