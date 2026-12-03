@@ -2,6 +2,12 @@
 
 Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
 
+## 18.0.1.4.0 — 2026-12-03
+
+- Scripts de migración `pre-migrate` y `post-migrate` para el release `18.0.1.4.0`.
+- Backfill idempotente de los umbrales de política presupuestaria por compañía.
+- Subida de versión desde `18.0.1.3.0`.
+
 ## 18.0.1.3.0 — 2026-12-03
 
 - Umbrales de alerta y bloqueo configurables por compañía.
