@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Budget Governance by Project',
-    'version': '18.0.1.3.0',
+    'version': '18.0.1.4.0',
     'category': 'Project/Accounting',
     'summary': 'Project budget control with change orders, approvals and deviation tracking',
     'description': """
