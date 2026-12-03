@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_budget" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.budget.governance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Budget Governance" string="Budget Governance"
+                     name="project_budget_governance" groups="base.group_system">
+                    <block title="Consumption control" id="budget_consumption_control">
+                        <setting id="budget_block_overrun_setting"
+                                 help="Block purchase orders, vendor bills and line edits when the budget reaches the block threshold.">
+                            <field name="budget_block_overrun"/>
+                        </setting>
+                        <setting id="budget_block_threshold_setting"
+                                 help="Consumption percentage at which operations are blocked. Must leave room for the operation to fit."
+                                 invisible="not budget_block_overrun">
+                            <field name="budget_block_threshold"/>
+                            <span class="text-muted">%</span>
+                        </setting>
+                        <setting id="budget_alert_threshold_setting"
+                                 help="Consumption percentage at which a warning activity is created.">
+                            <field name="budget_alert_threshold"/>
+                            <span class="text-muted">%</span>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>
