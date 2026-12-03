@@ -8,7 +8,23 @@ __pycache__/
 .venv/
 venv/
 
+# IDE
+.idea/
+.vscode/
+
 # Logs y temporales
 *.log
 *.pid
 *.bak
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Notas internas (no forman parte del módulo)
+PROMPT_MENTOR_IA.md
+PROMPT_MENTOR_MIGRACIONES.txt
+RESUMEN_CORRECCIONES.txt
+
+# Entorno local
+.env
+node_modules/
