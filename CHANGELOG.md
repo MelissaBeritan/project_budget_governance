@@ -1,0 +1,36 @@
+# Changelog
+
+Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
+
+## 18.0.1.3.0 — 2026-12-03
+
+- Umbrales de alerta y bloqueo configurables por compañía.
+- Flag para activar/desactivar el bloqueo de sobregiro.
+- Validación de umbrales (0–100 %, alerta ≤ bloqueo).
+- Migración de defaults para compañías existentes.
+- Reparto analítico extraído a `tools/analytic.py` y probado con varios planes.
+- 21 pruebas: límites exactos, multi-compañía, cron, configuración y seguridad.
+- CI con lint, validación de traducción e instalación limpia (demo por defecto).
+- Docker Compose, Makefile, pre-commit y traducción al español.
+- README y documentación de arquitectura, decisiones y seguridad.
+
+## 18.0.1.2.0 — 2026-12-02
+
+- Totales almacenados con hooks de compras/contabilidad y cron diario.
+- Filtro por periodo para comprometido y ejecutado.
+- Cockpit OWL con KPIs y barras de consumo.
+- Reporte PDF con barras y análisis de desviaciones.
+- Datos demo, icono y pruebas automatizadas.
+- Migración de recálculo de totales.
+
+## 18.0.1.1.0 — 2026-11-30
+
+- Reglas de seguridad de compañía + participante.
+- Participantes existentes migrados.
+- Corrección de comprometido, ejecutado y rectificativas.
+- Órdenes de cambio con chatter y bloqueo de edición aprobada.
+- Líneas de presupuesto aprobado bloqueadas.
+
+## 18.0.1.0.0 — 2026-11-11
+
+- Versión inicial: presupuestos, líneas, órdenes de cambio y reporte.
