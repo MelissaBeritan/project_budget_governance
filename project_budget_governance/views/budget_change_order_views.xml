@@ -21,7 +21,9 @@
                     <field name="currency_id"/>
                     <field name="state" widget="badge"
                            decoration-success="state == 'approved'"
-                           decoration-danger="state == 'rejected'"/>
+                           decoration-info="state == 'submitted'"
+                           decoration-danger="state == 'rejected'"
+                           decoration-muted="state == 'canceled'"/>
                     <field name="requested_by"/>
                     <field name="date_request"/>
                     <field name="rejected_by"/>
@@ -48,7 +50,7 @@
                         <button name="action_cancel" type="object" string="Cancel"
                                 invisible="hide_cancel_button"/>
                         <button name="action_reset_draft" type="object" string="Reset to Draft"
-                                invisible="state != 'submitted' and state != 'rejected'"/>
+                                invisible="not can_reset_draft"/>
                     </header>
                     <sheet>
                         <group>
@@ -60,9 +62,11 @@
                                 <field name="amount" readonly="state == 'approved'"/>
                                 <field name="currency_id"/>
                                 <field name="hide_cancel_button" invisible="1"/>
+                                <field name="can_reset_draft" invisible="1"/>
                             </group>
                             <group>
                                 <field name="requested_by"/>
+                                <field name="submitted_by"/>
                                 <field name="approved_by"/>
                                 <field name="rejected_by"/>
                                 <field name="date_request"/>

@@ -534,3 +534,69 @@ class TestProjectBudget(TransactionCase):
         self.assertIn(b'Report line', html)
         self.assertIn(b'Total Planned', html)
         self.assertIn(b'Deviation Analysis', html)
+
+    def test_rejected_budget_stays_rejected_and_only_submitter_resets(self):
+        budget = self._create_budget()
+        budget.action_submit()
+        self.env.user.groups_id = [(4, self.manager_group.id)]
+        budget.action_reject()
+
+        self.assertEqual(budget.state, 'rejected')
+        self.assertEqual(budget.rejected_by, self.env.user)
+        self.assertTrue(budget.date_rejected)
+
+        other = self._create_internal_user(
+            'Other Budget User',
+            'other_budget_reset',
+            [self.base_user_group.id, self.user_group.id],
+        )
+        budget.participant_ids = [(4, other.partner_id.id)]
+        with self.assertRaises(UserError):
+            budget.with_user(other).action_reset_draft()
+
+        budget.action_reset_draft()
+        self.assertEqual(budget.state, 'draft')
+        self.assertFalse(budget.rejected_by)
+        self.assertFalse(budget.date_rejected)
+
+    def test_rejected_change_order_stays_rejected_and_only_submitter_resets(self):
+        budget = self._create_budget()
+        budget.action_submit()
+        self.env.user.groups_id = [(4, self.manager_group.id)]
+        budget.action_approve()
+        order = self.env['project.budget.change.order'].create(
+            {
+                'budget_id': budget.id,
+                'description': 'Rejected order',
+                'amount': 50.0,
+            }
+        )
+        order.action_submit()
+        order.action_reject()
+
+        self.assertEqual(order.state, 'rejected')
+        self.assertEqual(order.rejected_by, self.env.user)
+        self.assertTrue(order.date_rejected)
+
+        other = self._create_internal_user(
+            'Other Order User',
+            'other_order_reset',
+            [self.base_user_group.id, self.user_group.id],
+        )
+        budget.participant_ids = [(4, other.partner_id.id)]
+        with self.assertRaises(UserError):
+            order.with_user(other).action_reset_draft()
+
+        order.action_reset_draft()
+        self.assertEqual(order.state, 'draft')
+        self.assertFalse(order.rejected_by)
+        self.assertFalse(order.date_rejected)
+
+    def test_configuration_menu_opens_module_settings(self):
+        action = self.env.ref('project_budget_governance.action_budget_config_settings')
+        menu = self.env.ref('project_budget_governance.menu_budget_config_settings')
+        parent = self.env.ref('project_budget_governance.menu_budget_configuration')
+
+        self.assertEqual(action.res_model, 'res.config.settings')
+        self.assertEqual(menu.action, action)
+        self.assertEqual(menu.parent_id, parent)
