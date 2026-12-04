@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Budget Governance by Project',
-    'version': '18.0.1.4.0',
+    'version': '18.0.1.5.0',
     'category': 'Project',
     'summary': 'Project budget control with change orders, approvals and overrun blocking',
     'description': """
@@ -14,6 +14,9 @@ change orders, configurable overrun blocking, a cockpit and a PDF report.
     'author': 'Melissa Ferrer',
     'website': 'https://github.com/MelissaBeritan/project_budget_governance',
     'license': 'AGPL-3',
+    'price': 0.0,
+    'currency': 'EUR',
+    'images': ['static/description/icon.png'],
     'depends': [
         'base',
         'project',

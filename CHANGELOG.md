@@ -2,17 +2,20 @@
 
 Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
 
-## Unreleased
+## 18.0.1.5.0 — 2026-12-04
 
 - Preparación para Odoo Apps Store: ficha `static/description/index.html`, licencia
   AGPL-3 alineada con `LICENSE`, categoría `Project`, `website` y CI en la rama `18.0`.
 - Instalación limpia sin datos demo validada (escenario del App Store).
+- Metadatos de tienda en el manifest: `price`, `currency` e `images`.
 - Menú **Budget Governance → Configuration → Settings** para abrir la configuración
   del módulo sin pasar por Ajustes generales.
 - Estado `rejected` en presupuestos: el rechazo ya no vuelve a borrador. El badge se
   muestra en rojo y solo quien envió el presupuesto (o un manager) puede restablecerlo.
 - Las órdenes de cambio rechazadas también conservan `rejected`; solo su emisor o un
   manager pueden devolverlas a borrador.
+- Banda roja **Rejected** en la esquina del formulario; desaparece al hacer
+  **Reset to Draft**.
 - 27 pruebas automatizadas, incluyendo rechazo/reset y el menú de configuración.
 
 ## 18.0.1.4.0 — 2026-12-03

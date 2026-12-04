@@ -11,7 +11,7 @@ publicación. El módulo ya está preparado para registrarse desde la rama `18.0
 | URL para Odoo Apps Store | `ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0` |
 | Rama | `18.0` |
 | Carpeta del módulo | `project_budget_governance/` |
-| Versión | `18.0.1.4.0` |
+| Versión | `18.0.1.5.0` |
 | Licencia | `AGPL-3` |
 | Icono | `project_budget_governance/static/description/icon.png` (256 × 256) |
 | Ficha de la tienda | `project_budget_governance/static/description/index.html` |
@@ -28,8 +28,8 @@ publicación. El módulo ya está preparado para registrarse desde la rama `18.0
 - **Autor:** Melissa Ferrer
 - **Sitio web:** https://github.com/MelissaBeritan/project_budget_governance
 - **Licencia:** AGPL-3
-- **Versión:** 18.0.1.4.0
-- **Precio:** gratuito (o el que corresponda)
+- **Versión:** 18.0.1.5.0
+- **Precio:** gratuito (`price` 0.0, `currency` EUR)
 
 ### Descripción corta (para el campo de descripción)
 
@@ -58,9 +58,11 @@ repositorio.
 - [x] Instalación con datos demo.
 - [x] Pruebas automatizadas en verde.
 - [x] Traducción `es.po` validada con `msgfmt`.
-- [x] Migraciones `pre-migrate` y `post-migrate` para `18.0.1.4.0`.
-- [ ] Repositorio público en GitHub (verificar antes de registrar la URL).
-- [ ] Registrar la URL en Odoo Apps Store y completar el formulario.
+- [x] Migraciones `pre-migrate` y `post-migrate` para `18.0.1.4.0`; `18.0.1.5.0`
+  solo añade campos y vistas, que Odoo crea al actualizar.
+- [x] Repositorio público en GitHub.
+- [x] URL registrada en Odoo Apps Store.
+- [ ] Completar la ficha y enviarla a revisión.
 - [ ] Revisar la ficha generada y publicar.
 
 ## 4. Pasos en Odoo Apps Store
@@ -71,12 +73,36 @@ repositorio.
    ```text
    ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0
    ```
-4. Confirmar que Odoo detecta `project_budget_governance` y la versión `18.0.1.4.0`.
+4. Confirmar que Odoo detecta `project_budget_governance` y la versión `18.0.1.5.0`.
 5. Completar nombre, resumen, categoría, licencia, precio y descripción.
 6. Subir o revisar el icono y la ficha (`static/description/index.html`).
 7. Enviar a revisión.
+8. Esperar la revisión de Odoo; mientras tanto la ficha sigue en **Draft**.
 
-## 5. Notas
+## 5. Por qué la app aparece en **Draft**
+
+Registrar el repositorio **no publica la app**. Odoo Apps Store crea una ficha en estado
+`Draft` y espera que completes el formulario y la envíes a revisión. El `git push` no
+cambia ese estado.
+
+Para sacarla de `Draft`:
+
+1. Entrar en <https://apps.odoo.com/web> o en **My Apps** con la cuenta de vendedor.
+2. Abrir la app **Budget Governance by Project** (no el repositorio).
+3. Completar los campos que falten: nombre, resumen, categoría, licencia, precio,
+   descripción, icono e imágenes.
+4. Pulsar **Submit** / **Send for review** / **Publish**, según el botón que muestre la
+   ficha.
+5. Esperar la revisión de Odoo. Hasta que la aprueben, la ficha sigue en `Draft`.
+
+Si el repositorio ya está registrado pero la app no aparece o sigue con datos viejos:
+
+- Pulsar **Scan** / **Refresh** en el repositorio.
+- Subir la versión del manifest (`18.0.1.5.0`) para forzar un nuevo escaneo. Odoo a veces
+  no re-escanea si el número de versión no cambia.
+- Confirmar que la rama escaneada es `18.0` y que el repositorio es público.
+
+## 6. Notas
 
 - No se incluyeron capturas de pantalla simuladas. Si se añaden capturas reales, deben
   provenir de una base de datos demo y no deben prometer funciones que el módulo no
