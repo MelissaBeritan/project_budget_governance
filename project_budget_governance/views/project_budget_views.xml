@@ -30,6 +30,8 @@
                                 invisible="not can_reset_draft"/>
                     </header>
                     <sheet>
+                        <widget name="web_ribbon" title="Rejected" bg_color="text-bg-danger"
+                                invisible="state != 'rejected'"/>
                         <group>
                             <group>
                                 <field name="name"/>
