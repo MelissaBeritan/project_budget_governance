@@ -76,13 +76,14 @@
     <div class="col-md-12">
       <h2 class="oe_slogan">Key features</h2>
       <ul class="list-unstyled">
-        <li><i class="fa fa-check text-primary"/> <strong>Budgets by project and period</strong> with states <code>draft &rarr; submitted &rarr; approved &rarr; canceled</code>.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Budgets by project and period</strong> with states <code>draft &rarr; submitted &rarr; approved &rarr; rejected &rarr; canceled</code>.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Budget lines by analytic account</strong> with planned, committed, actual and available amounts.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Stored totals</strong> for sorting and grouping, refreshed by purchase and accounting hooks.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Committed</strong> from confirmed purchase orders, converted to company currency and net of the invoiced part.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Actual</strong> from posted vendor bills and refunds, using the signed balance.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Configurable overrun blocking</strong> when confirming orders, posting bills or editing confirmed/posted lines. Refunds are never blocked.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Change orders</strong> with approval, rejection, reset and locked approved lines.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Rejected budgets and change orders</strong> keep a red <code>rejected</code> state; only the submitter or a manager can reset them to draft.</li>
         <li><i class="fa fa-check text-primary"/> <strong>Multi-company security</strong>: users see budgets from their company where they are participants; managers see the whole company.</li>
         <li><i class="fa fa-check text-primary"/> <strong>OWL cockpit</strong> with KPIs, budget list and consumption bars.</li>
         <li><i class="fa fa-check text-primary"/> <strong>PDF report</strong> with lines, bars, deviation analysis, change orders, totals and signatures.</li>
@@ -99,7 +100,7 @@
       <h2 class="oe_slogan">How it works</h2>
       <ol>
         <li>Create a budget for a project and period, and add lines with a planned amount and an analytic account.</li>
-        <li>Submit the budget; a <strong>Budget Manager</strong> approves or rejects it.</li>
+        <li>Submit the budget; a <strong>Budget Manager</strong> approves or rejects it. A rejected budget stays in <code>rejected</code>; the submitter or a manager can reset it to draft.</li>
         <li>Create purchase orders and fill the <strong>analytic distribution</strong> on the order lines.</li>
         <li>When the order is confirmed, the module recalculates the affected budgets and adds the pending amount to <strong>committed</strong>.</li>
         <li>When the vendor bill is posted, the amount moves from committed to <strong>actual</strong>. Refunds reduce actual spending.</li>
@@ -115,7 +116,8 @@
     <div class="col-md-12">
       <h2 class="oe_slogan">Configuration</h2>
       <p>
-        Go to <strong>Settings &rarr; Budgets &rarr; Consumption control</strong>. The policy is
+        Go to <strong>Budget Governance &rarr; Configuration &rarr; Settings</strong> (or
+        <strong>Settings &rarr; Budgets &rarr; Consumption control</strong>). The policy is
         configured per company:
       </p>
       <table class="table table-bordered">
@@ -192,6 +194,11 @@
         The company and participant conditions live in a single record rule with <code>AND</code>.
         In Odoo 18 group rules are combined with <code>OR</code>; splitting them would widen access
         instead of restricting it.
+      </p>
+      <p>
+        A rejected budget or change order keeps its <code>rejected</code> state. Only the user who
+        submitted it or a manager can reset it to draft; everyone else can read the rejection but
+        cannot reopen it.
       </p>
     </div>
   </div>
