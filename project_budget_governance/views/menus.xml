@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
         <menuitem id="menu_budget_root" name="Budget Governance" sequence="140"
-                    groups="project_budget_governance.group_budget_manager,project_budget_governance.group_budget_user"/>
+                    groups="project_budget_governance.group_budget_manager,project_budget_governance.group_budget_user,base.group_system"/>
         <menuitem id="menu_project_budget"
             name="Project Budget"
             parent="menu_budget_root"
@@ -30,4 +30,25 @@
             action="action_budget_cockpit"
             sequence="40"
         />
+
+        <record id="action_budget_config_settings" model="ir.actions.act_window">
+            <field name="name">Settings</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module': 'project_budget_governance'}</field>
+        </record>
+
+        <menuitem id="menu_budget_configuration"
+            name="Configuration"
+            parent="menu_budget_root"
+            sequence="100"
+            groups="base.group_system"/>
+
+        <menuitem id="menu_budget_config_settings"
+            name="Settings"
+            parent="menu_budget_configuration"
+            action="action_budget_config_settings"
+            sequence="10"
+            groups="base.group_system"/>
 </odoo>

@@ -312,6 +312,12 @@ msgstr "Presupuesto rechazado."
 #. module: project_budget_governance
 #. odoo-python
 #: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Budget reset to draft."
+msgstr "Presupuesto restablecido a borrador."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
 msgid "Budget submitted for approval."
 msgstr "Presupuesto enviado para aprobación."
 
@@ -428,6 +434,11 @@ msgid "Config Settings"
 msgstr ""
 
 #. module: project_budget_governance
+#: model:ir.ui.menu,name:project_budget_governance.menu_budget_configuration
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: project_budget_governance
 #. odoo-javascript
 #: code:addons/project_budget_governance/static/src/xml/budget_cockpit.xml:0
 msgid "Consumed"
@@ -510,6 +521,7 @@ msgid "Date Approval"
 msgstr "Fecha de aprobación"
 
 #. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__date_rejected
 #: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__date_rejected
 msgid "Date Rejected"
 msgstr "Fecha de rechazo"
@@ -853,6 +865,29 @@ msgstr ""
 
 #. module: project_budget_governance
 #. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only submitted or rejected budgets can be reset to draft."
+msgstr ""
+"Solo se pueden restablecer a borrador los presupuestos enviados o rechazados."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget.py:0
+msgid "Only the user who submitted the budget or a manager can reset it to draft."
+msgstr ""
+"Solo el usuario que envió el presupuesto o un manager puede restablecerlo a "
+"borrador."
+
+#. module: project_budget_governance
+#. odoo-python
+#: code:addons/project_budget_governance/models/project_budget_change_order.py:0
+msgid "Only the user who submitted the change order or a manager can reset it to draft."
+msgstr ""
+"Solo el usuario que envió la orden de cambio o un manager puede restablecerla "
+"a borrador."
+
+#. module: project_budget_governance
+#. odoo-python
 #: code:addons/project_budget_governance/models/project_budget_change_order.py:0
 msgid "Only submitted orders can be approved."
 msgstr "Solo se pueden aprobar órdenes enviadas."
@@ -966,12 +1001,15 @@ msgid "Reject"
 msgstr "Rechazar"
 
 #. module: project_budget_governance
+#: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget__state__rejected
 #: model:ir.model.fields.selection,name:project_budget_governance.selection__project_budget_change_order__state__rejected
 #: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_search
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
 msgid "Rejected"
 msgstr "Rechazado"
 
 #. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__rejected_by
 #: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__rejected_by
 msgid "Rejected By"
 msgstr "Rechazado por"
@@ -983,6 +1021,7 @@ msgstr "Solicitado por"
 
 #. module: project_budget_governance
 #: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_change_order_view_form
+#: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_form
 msgid "Reset to Draft"
 msgstr "Restablecer a borrador"
 
@@ -1002,6 +1041,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
 msgid "Search"
 msgstr "Buscar"
+
+#. module: project_budget_governance
+#: model:ir.actions.act_window,name:project_budget_governance.action_budget_config_settings
+#: model:ir.ui.menu,name:project_budget_governance.menu_budget_config_settings
+msgid "Settings"
+msgstr "Ajustes"
 
 #. module: project_budget_governance
 #. odoo-javascript
@@ -1037,6 +1082,12 @@ msgstr "Enviar"
 #: model_terms:ir.ui.view,arch_db:project_budget_governance.project_budget_view_search
 msgid "Submitted"
 msgstr "Enviado"
+
+#. module: project_budget_governance
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget__submitted_by
+#: model:ir.model.fields,field_description:project_budget_governance.field_project_budget_change_order__submitted_by
+msgid "Submitted By"
+msgstr "Enviado por"
 
 #. module: project_budget_governance
 #. odoo-python

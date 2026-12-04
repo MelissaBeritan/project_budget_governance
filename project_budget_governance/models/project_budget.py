@@ -24,13 +24,22 @@ class ProjectBudget(models.Model):
     )
     line_ids = fields.One2many('project.budget.line', 'budget_id', string='Lines')
     approved_by = fields.Many2one('res.users', string='Approved by', readonly=True)
+    submitted_by = fields.Many2one('res.users', string='Submitted By', readonly=True)
+    rejected_by = fields.Many2one('res.users', string='Rejected By', readonly=True)
     date_approval = fields.Date(string='Date approval', readonly=True)
     date_submitted = fields.Date(string='Date submitted', readonly=True)
+    date_rejected = fields.Date(string='Date Rejected', readonly=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one('res.currency', string='Currency', readonly=True, related='company_id.currency_id')
 
     state = fields.Selection(
-        [('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('canceled', 'Canceled')],
+        [
+            ('draft', 'Draft'),
+            ('submitted', 'Submitted'),
+            ('approved', 'Approved'),
+            ('rejected', 'Rejected'),
+            ('canceled', 'Canceled'),
+        ],
         default='draft',
         string='State',
         tracking=True,
@@ -58,6 +67,7 @@ class ProjectBudget(models.Model):
     consumed_pct = fields.Float(compute='_compute_totals', store=True, string='Consumed %')
 
     hide_cancel_button = fields.Boolean(compute='_compute_hide_cancel_button')
+    can_reset_draft = fields.Boolean(compute='_compute_can_reset_draft')
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -274,6 +284,7 @@ class ProjectBudget(models.Model):
                 raise UserError(_('You cannot submit a budget without lines.'))
             budget.state = 'submitted'
             budget.date_submitted = fields.Date.context_today(self)
+            budget.submitted_by = self.env.user
             budget.message_post(body=_('Budget submitted for approval.'))
 
     def action_approve(self):
@@ -293,13 +304,34 @@ class ProjectBudget(models.Model):
                 raise UserError(_('Only submitted budgets can be rejected.'))
             if not self.env.user.has_group('project_budget_governance.group_budget_manager'):
                 raise UserError(_('Only a manager can reject budgets.'))
-            budget.state = 'draft'
-            budget.date_submitted = False
+            budget.state = 'rejected'
+            budget.rejected_by = self.env.user
+            budget.date_rejected = fields.Date.context_today(self)
             budget.message_post(
                 body=_('Budget rejected.'),
                 message_type='comment',
                 subtype_xmlid='mail.mt_comment',
             )
+
+    def action_reset_draft(self):
+        for budget in self:
+            if budget.state not in ('submitted', 'rejected'):
+                raise UserError(_('Only submitted or rejected budgets can be reset to draft.'))
+            submitter = budget.submitted_by or budget.create_uid
+            if submitter != self.env.user and not self.env.user.has_group(
+                'project_budget_governance.group_budget_manager'
+            ):
+                raise UserError(
+                    _('Only the user who submitted the budget or a manager can reset it to draft.')
+                )
+            budget.state = 'draft'
+            budget.date_submitted = False
+            budget.submitted_by = False
+            budget.rejected_by = False
+            budget.date_rejected = False
+            budget.approved_by = False
+            budget.date_approval = False
+            budget.message_post(body=_('Budget reset to draft.'))
 
     def action_cancel(self):
         for budget in self:
@@ -327,4 +359,13 @@ class ProjectBudget(models.Model):
             elif budget.state == 'approved':
                 budget.hide_cancel_button = not is_manager  # managers only
             else:
-                budget.hide_cancel_button = True  # canceled or unknown: nobody
+                budget.hide_cancel_button = True  # rejected, canceled or unknown: nobody
+
+    @api.depends('state', 'submitted_by', 'create_uid')
+    def _compute_can_reset_draft(self):
+        is_manager = self.env.user.has_group('project_budget_governance.group_budget_manager')
+        for budget in self:
+            submitter = budget.submitted_by or budget.create_uid
+            budget.can_reset_draft = budget.state in ('submitted', 'rejected') and (
+                is_manager or submitter == self.env.user
+            )

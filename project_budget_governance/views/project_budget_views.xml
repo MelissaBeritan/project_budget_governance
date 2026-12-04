@@ -26,6 +26,8 @@
                                 invisible="state != 'submitted'" groups="project_budget_governance.group_budget_manager"/>
                         <button name="action_reject" type="object" string="Reject"
                                 invisible="state != 'submitted'" groups="project_budget_governance.group_budget_manager"/>
+                        <button name="action_reset_draft" type="object" string="Reset to Draft"
+                                invisible="not can_reset_draft"/>
                     </header>
                     <sheet>
                         <group>
@@ -36,6 +38,7 @@
                                 <field name="date_from"/>
                                 <field name="date_to"/>
                                 <field name="hide_cancel_button" invisible="1"/>
+                                <field name="can_reset_draft" invisible="1"/>
                             </group>
                             <group>
                                 <field name="participant_ids" widget="many2many_tags"/>
@@ -46,8 +49,11 @@
                                 <field name="consumed_pct"/>
                                 <field name="currency_id"/>
                                 <field name="date_submitted"/>
+                                <field name="submitted_by"/>
                                 <field name="approved_by"/>
                                 <field name="date_approval"/>
+                                <field name="rejected_by"/>
+                                <field name="date_rejected"/>
                             </group>
                         </group>
                         <notebook>
@@ -85,6 +91,7 @@
                     <field name="state" widget="badge"
                            decoration-success="state == 'approved'"
                            decoration-info="state == 'submitted'"
+                           decoration-danger="state == 'rejected'"
                            decoration-muted="state == 'canceled'"/>
                     <field name="date_from"/>
                     <field name="date_to"/>
@@ -109,6 +116,7 @@
                     <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
                     <filter name="submitted" string="Submitted" domain="[('state','=','submitted')]"/>
                     <filter name="approved" string="Approved" domain="[('state','=','approved')]"/>
+                    <filter name="rejected" string="Rejected" domain="[('state','=','rejected')]"/>
                     <filter name="canceled" string="Canceled" domain="[('state','=','canceled')]"/>
                     <group expand="0" string="Group By">
                         <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>

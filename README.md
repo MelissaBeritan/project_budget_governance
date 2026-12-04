@@ -3,7 +3,7 @@
 [![CI](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml/badge.svg)](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml)
 [![Odoo](https://img.shields.io/badge/Odoo-18.0-875A7B)](https://www.odoo.com/)
 [![License: AGPL-3](https://img.shields.io/badge/License-AGPL--3-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
+[![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
 
 <img src="project_budget_governance/static/description/icon.png" alt="Budget Governance icon" width="96" align="right"/>
 
@@ -29,7 +29,8 @@ multi-company security, alerts and reporting into a single flow.
 ## Features
 
 - **Budgets by project and period** (`project.budget`) with states
-  `draft → submitted → approved → canceled`.
+  `draft → submitted → approved → rejected → canceled`. A rejected budget keeps its
+  state; the user who submitted it (or a manager) can reset it to draft.
 - **Lines by analytic account** (`project.budget.line`) with planned, committed, actual
   and available amounts.
 - **Stored totals** (`store=True`) for sorting and grouping, refreshed by purchase and
@@ -40,13 +41,15 @@ multi-company security, alerts and reporting into a single flow.
 - **Configurable overrun blocking** when confirming orders, posting bills or editing
   confirmed/posted lines. Refunds are never blocked.
 - **Change orders** with approval, rejection, reset and locked approved lines.
+- **Rejected budgets and change orders** stay in `rejected` (red badge); only the
+  submitter or a manager can reset them to draft.
 - **Multi-company security**: users see budgets from their company where they are
   participants; managers see the whole company.
 - **OWL cockpit** with KPIs, budget list and consumption bars.
 - **PDF report** with lines, bars, deviation analysis, change orders, totals and
   signatures.
 - **Automatic activities** when the alert or block threshold is reached.
-- **Demo data**, **Spanish translation** and **24 automated tests**.
+- **Demo data**, **Spanish translation** and **27 automated tests**.
 - **Migrations** for existing databases (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`,
   `18.0.1.4.0`).
 
@@ -115,9 +118,14 @@ The company and participant rule lives in a **single** rule with `AND`. In Odoo 
 rules are combined with `OR`; splitting them would widen access instead of restricting
 it.
 
+A rejected budget or change order keeps its `rejected` state. Only the user who submitted
+it or a manager can reset it to draft; everyone else can read the rejection but cannot
+reopen it.
+
 ## Configuration
 
-**Settings → Budgets → Consumption control** (per company):
+**Budget Governance → Configuration → Settings** (or **Settings → Budgets →
+Consumption control**), per company:
 
 | Setting | Field | Default |
 |---|---|---|
@@ -194,7 +202,7 @@ odoo-bin -d <database> \
 make docker-test
 ```
 
-The 24 tests cover:
+The 27 tests cover:
 
 - totals, approved change orders and locked lines;
 - committed amounts, bills and refunds;
@@ -203,7 +211,8 @@ The 24 tests cover:
 - period filtering;
 - analytic distribution with accounts from the same plan and from different plans;
 - participant, manager and multi-company rules;
-- the activity cron and report rendering.
+- rejected budgets and change orders, including who may reset them to draft;
+- the configuration menu, the activity cron and report rendering.
 
 The GitHub Actions workflow (`/.github/workflows/ci.yml`) runs on the `18.0` branch,
 validates lint and translations, performs a **clean install without demo data** and runs
@@ -236,7 +245,7 @@ project_budget_governance/
 ├── demo/                # Demo data
 ├── migrations/          # Versioned migrations
 ├── i18n/es.po           # Spanish translation
-└── tests/test_budget.py # 24 tests
+└── tests/test_budget.py # 27 tests
 ```
 
 ## Known limits
