@@ -2,6 +2,21 @@
 
 Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
 
+## 18.0.1.6.0 — 2026-12-04
+
+- Reporte PDF rediseñado: cabecera, tira de KPIs, barra de consumo, tabla de líneas
+  con totales, análisis de desviación, órdenes de cambio, política de control y firmas.
+- Campo calculado `approved_change_amount` para reconciliar líneas planificadas +
+  órdenes de cambio aprobadas = total planificado, visible en el formulario y el reporte.
+- El cockpit usa los umbrales de alerta y bloqueo de la compañía en sus KPIs y colores,
+  en lugar de 80 % y 100 % fijos.
+- Ficha de la tienda rediseñada con hero, tarjetas de features y capturas reales;
+  las imágenes se declaran en `images` del manifest.
+- Limpieza de vistas: etiquetas cortas en el listado, columna de moneda oculta y
+  corrección del título **Change Orders**.
+- Prueba del reporte actualizada a las nuevas secciones. 27 pruebas en verde.
+- Sin script de migración: Odoo crea y calcula la nueva columna al actualizar.
+
 ## 18.0.1.5.0 — 2026-12-04
 
 - Preparación para Odoo Apps Store: ficha `static/description/index.html`, licencia

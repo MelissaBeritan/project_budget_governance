@@ -1,223 +1,482 @@
 <section class="oe_container">
-  <div class="row">
-    <div class="col-md-12 text-center">
-      <img src="icon.png" alt="Budget Governance by Project" style="max-width: 128px; margin-bottom: 16px;"/>
-      <h2 class="oe_slogan">Budget Governance by Project</h2>
-      <h3 class="oe_slogan" style="margin-top: 0;">Control project budgets from planning to vendor invoices.</h3>
-    </div>
-  </div>
+  <div style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; color:#4B4453; max-width:1180px; margin:0 auto;">
 
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <p class="oe_mt32">
-        <strong>Budget Governance by Project</strong> connects projects, analytic accounting,
-        purchase orders and vendor bills into a single budget-control flow. Plan how much each
-        project can spend, track what is committed and what has actually been invoiced, approve
-        scope changes, and block new spending when the configured limit is reached.
+    <!-- ================= hero ================= -->
+    <div style="background-color:#715782; background-image:linear-gradient(135deg,#71639E 0%,#714B67 100%); border-radius:16px; padding:40px 28px 34px 28px; text-align:center; color:#FFFFFF; margin:8px 0 0 0;">
+      <img src="icon.png" alt="Budget Governance by Project" style="width:84px; height:84px; border-radius:18px; margin:0 0 18px 0;" loading="lazy"/>
+      <div style="font-size:12px; font-weight:700; letter-spacing:2px; color:#EADFF0; text-transform:uppercase; margin:0 0 10px 0;">Odoo 18.0 &middot; project budget control</div>
+      <h1 style="font-size:44px; font-weight:800; color:#FFFFFF; margin:0 0 10px 0; line-height:1.15;">Know what is left before you spend it.</h1>
+      <p style="font-size:19px; color:#F6F1F7; max-width:760px; margin:0 auto 20px auto; line-height:1.5;">
+        Project budgets, purchase commitments, vendor bills and change orders in one controlled flow.
+        Spending stops at the limit you set &mdash; and a rejected budget stays visible instead of quietly returning to draft.
       </p>
-      <p>
-        This is not a simple budget CRUD: the module calculates commitments from confirmed
-        purchase orders, calculates actual spending from posted vendor bills and refunds, and
-        refreshes the budget automatically through purchase and accounting hooks plus a daily
-        safety-net cron.
+      <div style="margin:0 0 22px 0;">
+        <span style="display:inline-block; border:1px solid #D9C8E2; border-radius:20px; padding:4px 14px; margin:0 4px 8px 4px; font-size:13px; font-weight:600; color:#FFFFFF;">Odoo 18.0</span>
+        <span style="display:inline-block; border:1px solid #D9C8E2; border-radius:20px; padding:4px 14px; margin:0 4px 8px 4px; font-size:13px; font-weight:600; color:#FFFFFF;">Multi-company</span>
+        <span style="display:inline-block; border:1px solid #D9C8E2; border-radius:20px; padding:4px 14px; margin:0 4px 8px 4px; font-size:13px; font-weight:600; color:#FFFFFF;">Change orders</span>
+        <span style="display:inline-block; border:1px solid #D9C8E2; border-radius:20px; padding:4px 14px; margin:0 4px 8px 4px; font-size:13px; font-weight:600; color:#FFFFFF;">Overrun blocking</span>
+        <span style="display:inline-block; border:1px solid #D9C8E2; border-radius:20px; padding:4px 14px; margin:0 4px 8px 4px; font-size:13px; font-weight:600; color:#FFFFFF;">27 automated tests</span>
+      </div>
+      <a href="https://github.com/MelissaBeritan/project_budget_governance" target="_blank" rel="noopener" style="display:inline-block; background-color:#FFFFFF; color:#3E2D4F; border-radius:8px; padding:10px 22px; margin:0 4px 8px 4px; font-size:15px; font-weight:700; text-decoration:none;">View source on GitHub &rarr;</a>
+    </div>
+
+    <!-- ================= at a glance ================= -->
+    <div style="padding:34px 0 4px 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0;">Everything at a glance</h2>
+      <p style="font-size:15px; color:#4B4453; max-width:780px; margin:0 auto 18px auto; line-height:1.6;">
+        Twelve pieces, one install: budgets, commitments, bills, change orders and the controls around them.
+        No external Python packages, no extra services to run.
       </p>
     </div>
-  </div>
-</section>
 
-<section class="oe_container oe_dark">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">What it solves</h2>
-      <table class="table table-bordered">
+    <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#71639E; text-transform:uppercase; margin:4px 0 8px 2px;">
+      <span style="display:inline-block; width:18px; height:3px; background-color:#71639E; border-radius:2px; vertical-align:middle; margin:0 8px 2px 0;"></span>Control
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #71639E;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#71639E; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-folder-open"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Budgets by project</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">One budget per project and period, with an owner and a participant list.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #71639E;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#71639E; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-sitemap"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Analytic lines</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Planned, committed, actual and available amounts per analytic account.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #71639E;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#71639E; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-shopping-cart"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Committed from POs</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Confirmed purchase orders count as committed, net of the invoiced part.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #71639E;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#71639E; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-file-text-o"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Actual from bills</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Posted vendor bills and refunds, with their sign, in company currency.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#714B67; text-transform:uppercase; margin:10px 0 8px 2px;">
+      <span style="display:inline-block; width:18px; height:3px; background-color:#714B67; border-radius:2px; vertical-align:middle; margin:0 8px 2px 0;"></span>Guardrails
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #714B67;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#714B67; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-ban"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Overrun blocking</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Orders, bills and line edits stop at the block threshold. Vendor refunds are never blocked.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #714B67;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#714B67; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-exchange"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Change orders</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Submit, approve, reject and reset scope changes. Approved ones raise the planned amount.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #714B67;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#714B67; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-times-circle"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Rejected stays rejected</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Red ribbon, rejected by and date, and a reset to draft only for the submitter or a manager.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #714B67;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#714B67; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-sliders"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Per-company policy</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">Alert and block thresholds plus an on/off switch, stored per company.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#017E84; text-transform:uppercase; margin:10px 0 8px 2px;">
+      <span style="display:inline-block; width:18px; height:3px; background-color:#017E84; border-radius:2px; vertical-align:middle; margin:0 8px 2px 0;"></span>Visibility
+    </div>
+    <div class="row">
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #017E84;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#017E84; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-dashboard"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">OWL cockpit</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">KPIs, risk buckets and consumption bars for the whole portfolio.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #017E84;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#017E84; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-file-pdf-o"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">PDF report</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">KPI strip, consumption, lines, deviation, change orders and signature lines.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #017E84;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#017E84; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-bell"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Automatic activities</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">A warning at the alert threshold and a critical activity at the block threshold.</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6 col-lg-3 mb-3">
+        <div class="h-100" style="border:1px solid #E8DFEC; border-radius:12px; background-color:#FFFFFF; padding:12px 14px; border-top:3px solid #017E84;">
+          <span style="float:left; display:inline-block; width:38px; height:38px; border-radius:10px; background-color:#F6F1F7; color:#017E84; text-align:center; line-height:38px; font-size:17px;"><i class="fa fa-check-square-o"></i></span>
+          <div style="margin:0 0 0 50px;">
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 3px 0;">Tests, demo, i18n</div>
+            <div style="font-size:12.5px; color:#4B4453; line-height:1.45;">27 automated tests, demo data, Spanish translation and migration scripts.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= cockpit ================= -->
+    <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:14px; padding:22px; margin:18px 0 0 0;">
+      <div class="row">
+        <div class="col-12 col-lg-7 mb-3">
+          <div style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:8px;">
+            <img src="screenshots/cockpit.png" alt="Budget Cockpit with KPIs and consumption bars" style="display:block; width:100%; border-radius:8px;" loading="lazy"/>
+          </div>
+          <div style="font-size:12.5px; color:#4B4453; margin-top:8px;">Real cockpit: 3 budgets, 2 approved, 1 at risk and 1 over budget.</div>
+        </div>
+        <div class="col-12 col-lg-5 mb-3">
+          <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#71639E; text-transform:uppercase; margin:0 0 6px 0;">One screen</div>
+          <h2 style="font-size:26px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0; line-height:1.2;">The whole portfolio, before the meeting.</h2>
+          <p style="font-size:14.5px; color:#4B4453; line-height:1.6; margin:0 0 12px 0;">
+            The cockpit groups every budget by risk, not by accident. See how many are approved,
+            how many are at risk and how many have crossed the line. Click a row to open the record.
+          </p>
+          <div style="font-size:13.5px; color:#4B4453; line-height:1.55;">
+            <div style="margin-bottom:7px;"><span style="color:#059669; font-weight:700;">&#10003;</span>&nbsp; At risk from the company alert threshold</div>
+            <div style="margin-bottom:7px;"><span style="color:#059669; font-weight:700;">&#10003;</span>&nbsp; Over budget from the company block threshold</div>
+            <div style="margin-bottom:7px;"><span style="color:#059669; font-weight:700;">&#10003;</span>&nbsp; Rejected budgets remain visible in red</div>
+            <div><span style="color:#059669; font-weight:700;">&#10003;</span>&nbsp; Consumption bars for planned, committed, actual and available</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= list ================= -->
+    <div style="padding:34px 0 4px 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0;">Draft, submitted, approved, rejected, canceled.</h2>
+      <p style="font-size:15px; color:#4B4453; max-width:820px; margin:0 auto 18px auto; line-height:1.6;">
+        The list colors the state and the consumption. An over-budget row is red, an at-risk row is amber,
+        and a rejected budget keeps a red badge. Totals at the bottom use the company currency.
+      </p>
+    </div>
+    <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:14px; padding:12px;">
+      <img src="screenshots/budget-list.png" alt="Budget list with approved, rejected and over-budget rows" style="display:block; width:100%; border-radius:8px; border:1px solid #E8DFEC;" loading="lazy"/>
+    </div>
+    <div style="text-align:center; margin-top:14px;">
+      <span style="display:inline-block; background-color:#E8F5E9; color:#2E7D32; border-radius:20px; padding:5px 13px; margin:3px; font-size:12.5px; font-weight:700;">Approved</span>
+      <span style="display:inline-block; background-color:#E3F2FD; color:#1565C0; border-radius:20px; padding:5px 13px; margin:3px; font-size:12.5px; font-weight:700;">Submitted</span>
+      <span style="display:inline-block; background-color:#FFEBEE; color:#C62828; border-radius:20px; padding:5px 13px; margin:3px; font-size:12.5px; font-weight:700;">Rejected</span>
+      <span style="display:inline-block; background-color:#F5F5F5; color:#616161; border-radius:20px; padding:5px 13px; margin:3px; font-size:12.5px; font-weight:700;">Draft</span>
+      <span style="display:inline-block; background-color:#ECEFF1; color:#37474F; border-radius:20px; padding:5px 13px; margin:3px; font-size:12.5px; font-weight:700;">Canceled</span>
+    </div>
+
+    <!-- ================= rejected ================= -->
+    <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:14px; padding:22px; margin:18px 0 0 0;">
+      <div class="row">
+        <div class="col-12 col-lg-7 mb-3">
+          <div style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:8px;">
+            <img src="screenshots/rejected-budget.png" alt="Rejected budget with a red Rejected ribbon and Reset to Draft" style="display:block; width:100%; border-radius:8px;" loading="lazy"/>
+          </div>
+          <div style="font-size:12.5px; color:#4B4453; margin-top:8px;">Rejected budget: red ribbon, rejected by and date, and Reset to Draft.</div>
+        </div>
+        <div class="col-12 col-lg-5 mb-3">
+          <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#C62828; text-transform:uppercase; margin:0 0 6px 0;">Rejection that sticks</div>
+          <h2 style="font-size:26px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0; line-height:1.2;">Rejected is a state, not a round trip.</h2>
+          <p style="font-size:14.5px; color:#4B4453; line-height:1.6; margin:0 0 12px 0;">
+            Rejecting no longer sends the budget back to draft. It stays rejected, records who rejected it and when,
+            and only the submitter or a manager can reset it. The same rule applies to change orders.
+          </p>
+          <div style="font-size:13.5px; color:#4B4453; line-height:1.55;">
+            <div style="margin-bottom:7px;"><span style="color:#C62828; font-weight:700;">&#10003;</span>&nbsp; Red <b>Rejected</b> ribbon in the form</div>
+            <div style="margin-bottom:7px;"><span style="color:#C62828; font-weight:700;">&#10003;</span>&nbsp; <b>Rejected by</b> and <b>date rejected</b> are stored</div>
+            <div style="margin-bottom:7px;"><span style="color:#C62828; font-weight:700;">&#10003;</span>&nbsp; <b>Reset to Draft</b> only for the submitter or a manager</div>
+            <div><span style="color:#C62828; font-weight:700;">&#10003;</span>&nbsp; Everyone else can read the rejection but cannot reopen it</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= detail ================= -->
+    <div style="padding:34px 0 4px 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0;">Planned, committed, actual, available &mdash; per line.</h2>
+      <p style="font-size:15px; color:#4B4453; max-width:820px; margin:0 auto 18px auto; line-height:1.6;">
+        Lines are grouped by analytic account. Committed comes from confirmed purchase orders pending invoicing.
+        Actual comes from posted vendor bills and refunds. Approved change orders increase the planned total;
+        pending ones stay visible without counting yet.
+      </p>
+    </div>
+    <div class="row">
+      <div class="col-12 col-lg-7 mb-3">
+        <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:12px; padding:8px;">
+          <img src="screenshots/budget-form.png" alt="Budget form with lines, totals and activities" style="display:block; width:100%; border-radius:8px;" loading="lazy"/>
+        </div>
+        <div style="font-size:12.5px; color:#4B4453; margin-top:8px;">132,000 planned (including a 12,000 approved change order), 78,000 committed, 30,000 actual.</div>
+      </div>
+      <div class="col-12 col-lg-5 mb-3">
+        <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:12px; padding:8px;">
+          <img src="screenshots/change-orders.png" alt="Change orders with submitted and approved states" style="display:block; width:100%; border-radius:8px;" loading="lazy"/>
+        </div>
+        <div style="font-size:12.5px; color:#4B4453; margin-top:8px;">Approved +12,000 and submitted +8,000; only approved amounts raise the plan.</div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:4px;">
+      <div class="col-12 col-md-4 mb-3">
+        <div style="border-left:4px solid #71639E; padding-left:14px;">
+          <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 4px 0;">Committed</div>
+          <div style="font-size:13px; color:#4B4453; line-height:1.55;">Confirmed purchase orders, converted to company currency and net of the invoiced part.</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div style="border-left:4px solid #017E84; padding-left:14px;">
+          <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 4px 0;">Actual</div>
+          <div style="font-size:13px; color:#4B4453; line-height:1.55;">Posted vendor bills and refunds, using the signed balance so a refund reduces spending.</div>
+        </div>
+      </div>
+      <div class="col-12 col-md-4 mb-3">
+        <div style="border-left:4px solid #C62828; padding-left:14px;">
+          <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin:0 0 4px 0;">Blocked</div>
+          <div style="font-size:13px; color:#4B4453; line-height:1.55;">At the block threshold the next order, bill or line edit is refused until a change order raises the budget.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= settings ================= -->
+    <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:14px; padding:22px; margin:18px 0 0 0;">
+      <div class="row">
+        <div class="col-12 col-lg-5 mb-3">
+          <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#71639E; text-transform:uppercase; margin:0 0 6px 0;">Your policy</div>
+          <h2 style="font-size:26px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0; line-height:1.2;">Set the limit per company.</h2>
+          <p style="font-size:14.5px; color:#4B4453; line-height:1.6; margin:0 0 12px 0;">
+            Go to <b>Budget Governance &rarr; Configuration &rarr; Settings</b>, or open
+            <b>Settings &rarr; Budgets</b>. The policy is stored per company and visible only to a system administrator.
+          </p>
+          <div style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:10px; padding:12px 14px; font-size:13px; color:#4B4453;">
+            <div style="border-bottom:1px solid #F0EDF1; padding:5px 0; display:flex; justify-content:space-between;"><span>Alert threshold</span><b style="color:#3E2D4F;">80%</b></div>
+            <div style="border-bottom:1px solid #F0EDF1; padding:5px 0; display:flex; justify-content:space-between;"><span>Block threshold</span><b style="color:#3E2D4F;">100%</b></div>
+            <div style="padding:5px 0; display:flex; justify-content:space-between;"><span>Block overrun</span><b style="color:#2E7D32;">Yes</b></div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-7 mb-3">
+          <div style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:8px;">
+            <img src="screenshots/settings.png" alt="Budget Governance settings with alert and block thresholds" style="display:block; width:100%; border-radius:8px;" loading="lazy"/>
+          </div>
+          <div style="font-size:12.5px; color:#4B4453; margin-top:8px;">Alert at 80%, block at 100%, blocking enabled.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= report ================= -->
+    <div style="padding:34px 0 4px 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0;">A report you can sign.</h2>
+      <p style="font-size:15px; color:#4B4453; max-width:820px; margin:0 auto 18px auto; line-height:1.6;">
+        The PDF report uses the same data as the cockpit: a KPI strip, consumption, lines with bars,
+        deviation analysis, change orders, the control policy and signature lines.
+      </p>
+    </div>
+    <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:14px; padding:12px; max-width:900px; margin:0 auto;">
+      <img src="screenshots/report.png" alt="PDF budget report with KPI strip, deviation analysis and change orders" style="display:block; width:100%; border-radius:8px; border:1px solid #E8DFEC;" loading="lazy"/>
+    </div>
+    <div style="font-size:12.5px; color:#4B4453; text-align:center; margin-top:8px;">KPI strip, consumption, lines, deviation, change orders and signatures.</div>
+
+    <!-- ================= how it works ================= -->
+    <div style="background-color:#F6F1F7; border-radius:14px; padding:30px 22px 8px 22px; margin:24px 0 0 0;">
+      <div style="text-align:center;">
+        <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#71639E; text-transform:uppercase; margin:0 0 6px 0;">How it works</div>
+        <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 18px 0;">From plan to invoice, in six steps</h2>
+      </div>
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">01</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Create the budget</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">Choose the project and period, then add lines with a planned amount and an analytic account.</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">02</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Submit and approve</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">A manager approves or rejects. A rejected budget stays rejected until its submitter or a manager resets it.</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">03</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Confirm purchase orders</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">Fill the analytic distribution on the order lines. Confirmation adds the pending amount to committed.</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">04</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Post vendor bills</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">The invoiced amount moves from committed to actual. Refunds reduce actual and are never blocked.</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">05</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Raise a change order</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">When the scope grows, an approved change order increases the budget and unlocks the next operation.</div>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 col-lg-4 mb-3">
+          <div class="h-100" style="background-color:#FFFFFF; border:1px solid #E8DFEC; border-radius:12px; padding:14px 16px;">
+            <div style="font-size:12px; font-weight:800; color:#71639E; margin-bottom:4px;">06</div>
+            <div style="font-size:14px; font-weight:700; color:#3E2D4F; margin-bottom:4px;">Review and report</div>
+            <div style="font-size:13px; color:#4B4453; line-height:1.5;">Use the cockpit for the portfolio and the PDF report for the formal review.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= security ================= -->
+    <div style="padding:34px 0 4px 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#3E2D4F; margin:0 0 8px 0;">Who sees what, and who can reopen a rejection.</h2>
+      <p style="font-size:15px; color:#4B4453; max-width:820px; margin:0 auto 18px auto; line-height:1.6;">
+        The company and participant conditions live in a single record rule with <b>AND</b>.
+        Splitting them would widen access in Odoo 18, not restrict it.
+      </p>
+    </div>
+    <div class="table-responsive" style="max-width:1000px; margin:0 auto;">
+      <table class="table table-bordered" style="background-color:#FFFFFF; font-size:13px;">
         <thead>
-          <tr>
-            <th>Problem</th>
-            <th>Solution</th>
+          <tr style="background-color:#F6F1F7;">
+            <th style="color:#3E2D4F;">Role</th>
+            <th style="color:#3E2D4F;">Scope</th>
+            <th style="color:#3E2D4F;">Can</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>The budget lives in a spreadsheet and nobody controls it</td>
-            <td>Budget per project and period, with lines by analytic account</td>
+            <td><b>Budget User</b></td>
+            <td>Own company <b>and</b> budgets where the user is a participant</td>
+            <td>Create and edit budgets and change orders; cannot delete</td>
           </tr>
           <tr>
-            <td>Committed spending is unknown before invoicing</td>
-            <td>Committed = confirmed purchase orders pending invoicing</td>
-          </tr>
-          <tr>
-            <td>Actual spending is double-counted or wrong with refunds</td>
-            <td>Actual = posted vendor bills and refunds, with sign</td>
-          </tr>
-          <tr>
-            <td>Anyone can spend without a limit</td>
-            <td>Configurable blocking when the consumption threshold is reached</td>
-          </tr>
-          <tr>
-            <td>Scope changes are approved by email</td>
-            <td>Change orders with an approval workflow and traceability</td>
-          </tr>
-          <tr>
-            <td>Users see budgets from other companies</td>
-            <td>Company <strong>and</strong> participant rule in a single record rule</td>
-          </tr>
-          <tr>
-            <td>No global visibility</td>
-            <td>OWL cockpit, activities and a PDF report with deviations</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="oe_container">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">Key features</h2>
-      <ul class="list-unstyled">
-        <li><i class="fa fa-check text-primary"/> <strong>Budgets by project and period</strong> with states <code>draft &rarr; submitted &rarr; approved &rarr; rejected &rarr; canceled</code>.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Budget lines by analytic account</strong> with planned, committed, actual and available amounts.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Stored totals</strong> for sorting and grouping, refreshed by purchase and accounting hooks.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Committed</strong> from confirmed purchase orders, converted to company currency and net of the invoiced part.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Actual</strong> from posted vendor bills and refunds, using the signed balance.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Configurable overrun blocking</strong> when confirming orders, posting bills or editing confirmed/posted lines. Refunds are never blocked.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Change orders</strong> with approval, rejection, reset and locked approved lines.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Rejected budgets and change orders</strong> keep a red <code>rejected</code> state; only the submitter or a manager can reset them to draft.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Multi-company security</strong>: users see budgets from their company where they are participants; managers see the whole company.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>OWL cockpit</strong> with KPIs, budget list and consumption bars.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>PDF report</strong> with lines, bars, deviation analysis, change orders, totals and signatures.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Automatic activities</strong> when the alert or block threshold is reached.</li>
-        <li><i class="fa fa-check text-primary"/> <strong>Demo data</strong>, <strong>Spanish translation</strong> and <strong>automated tests</strong>.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="oe_container oe_dark">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">How it works</h2>
-      <ol>
-        <li>Create a budget for a project and period, and add lines with a planned amount and an analytic account.</li>
-        <li>Submit the budget; a <strong>Budget Manager</strong> approves or rejects it. A rejected budget stays in <code>rejected</code>; the submitter or a manager can reset it to draft.</li>
-        <li>Create purchase orders and fill the <strong>analytic distribution</strong> on the order lines.</li>
-        <li>When the order is confirmed, the module recalculates the affected budgets and adds the pending amount to <strong>committed</strong>.</li>
-        <li>When the vendor bill is posted, the amount moves from committed to <strong>actual</strong>. Refunds reduce actual spending.</li>
-        <li>If consumption reaches the configured block threshold, Odoo blocks the operation until an approved change order increases the budget.</li>
-        <li>Use the cockpit for global visibility and the PDF report for formal budget reviews.</li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="oe_container">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">Configuration</h2>
-      <p>
-        Go to <strong>Budget Governance &rarr; Configuration &rarr; Settings</strong> (or
-        <strong>Settings &rarr; Budgets &rarr; Consumption control</strong>). The policy is
-        configured per company:
-      </p>
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Setting</th>
-            <th>Field</th>
-            <th>Default</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Alert threshold</td>
-            <td><code>budget_alert_threshold</code></td>
-            <td>80 %</td>
-          </tr>
-          <tr>
-            <td>Block threshold</td>
-            <td><code>budget_block_threshold</code></td>
-            <td>100 %</td>
-          </tr>
-          <tr>
-            <td>Block overrun</td>
-            <td><code>budget_block_overrun</code></td>
-            <td>Yes</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>
-        The limit is evaluated <strong>after</strong> applying the change. If consumption lands
-        exactly on the threshold (100 % by default), the operation is blocked: there must always
-        be remaining budget. Vendor refunds are always allowed because they reduce actual spending.
-      </p>
-      <p>
-        To enter the analytic distribution on purchase order lines, users need the standard
-        <strong>Analytic Accounting</strong> group (<code>analytic.group_analytic_accounting</code>).
-        The field is provided by Odoo 18 and this module reads it to update the budget.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="oe_container oe_dark">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">Security</h2>
-      <table class="table table-bordered">
-        <thead>
-          <tr>
-            <th>Role</th>
-            <th>Scope</th>
-            <th>Can</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Budget User</strong></td>
-            <td>Own company <strong>and</strong> budgets where the user is a participant</td>
-            <td>Create/edit budgets and change orders; cannot delete</td>
-          </tr>
-          <tr>
-            <td><strong>Budget Manager</strong></td>
-            <td>Whole company</td>
+            <td><b>Budget Manager</b></td>
+            <td>The whole company</td>
             <td>All of the above plus approve, reject, cancel and delete</td>
           </tr>
           <tr>
-            <td><strong>Settings</strong></td>
+            <td><b>Settings</b></td>
             <td>System administrator</td>
             <td>Configure thresholds and blocking per company</td>
           </tr>
         </tbody>
       </table>
-      <p>
-        The company and participant conditions live in a single record rule with <code>AND</code>.
-        In Odoo 18 group rules are combined with <code>OR</code>; splitting them would widen access
-        instead of restricting it.
-      </p>
-      <p>
-        A rejected budget or change order keeps its <code>rejected</code> state. Only the user who
-        submitted it or a manager can reset it to draft; everyone else can read the rejection but
-        cannot reopen it.
-      </p>
     </div>
-  </div>
-</section>
+    <p style="font-size:13.5px; color:#4B4453; line-height:1.6; max-width:820px; margin:14px auto 0 auto; text-align:center;">
+      A rejected budget or change order keeps its <b>rejected</b> state. Only the user who submitted it or a manager
+      can reset it to draft; everyone else can read the rejection but cannot reopen it.
+    </p>
 
-<section class="oe_container">
-  <div class="row oe_spaced">
-    <div class="col-md-12">
-      <h2 class="oe_slogan">Compatibility and support</h2>
-      <ul>
-        <li><strong>Odoo 18.0</strong></li>
-        <li>Depends on the standard modules <code>project</code>, <code>purchase</code>, <code>account</code>, <code>analytic</code>, <code>mail</code> and <code>web</code>.</li>
-        <li>No external Python dependencies.</li>
-        <li>Includes migrations for existing databases, demo data, Spanish translation and automated tests.</li>
-        <li>Source code and issue tracker: <a href="https://github.com/MelissaBeritan/project_budget_governance" target="_blank" rel="noopener">github.com/MelissaBeritan/project_budget_governance</a></li>
-      </ul>
-      <p>
-        <strong>License:</strong> AGPL-3. See the <code>LICENSE</code> file in the repository.
+    <!-- ================= quality ================= -->
+    <div style="background-color:#2B2233; border-radius:14px; padding:30px 22px; margin:24px 0 0 0; text-align:center;">
+      <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#C9B8C4; text-transform:uppercase; margin:0 0 6px 0;">Quality</div>
+      <h2 style="font-size:26px; font-weight:800; color:#FFFFFF; margin:0 0 8px 0;">Tested where it matters.</h2>
+      <p style="font-size:14.5px; color:#D9D2DC; line-height:1.6; margin:0 auto 18px auto; max-width:780px;">
+        The module includes 27 automated tests that cover the blocking rule at 100%, the 99.99% edge,
+        refunds, manager overruns, multi-company security, the rejection/reset flow, the report and the settings menu.
+      </p>
+      <div class="row">
+        <div class="col-6 col-lg-3 mb-2">
+          <div style="border:1px solid #4A3E52; border-radius:10px; padding:12px;">
+            <div style="font-size:20px; font-weight:800; color:#FFFFFF;">27</div>
+            <div style="font-size:12px; color:#B9AEC1;">automated tests</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 mb-2">
+          <div style="border:1px solid #4A3E52; border-radius:10px; padding:12px;">
+            <div style="font-size:20px; font-weight:800; color:#FFFFFF;">18.0</div>
+            <div style="font-size:12px; color:#B9AEC1;">Odoo series</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 mb-2">
+          <div style="border:1px solid #4A3E52; border-radius:10px; padding:12px;">
+            <div style="font-size:20px; font-weight:800; color:#FFFFFF;">AGPL-3</div>
+            <div style="font-size:12px; color:#B9AEC1;">license</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3 mb-2">
+          <div style="border:1px solid #4A3E52; border-radius:10px; padding:12px;">
+            <div style="font-size:20px; font-weight:800; color:#FFFFFF;">0</div>
+            <div style="font-size:12px; color:#B9AEC1;">extra Python packages</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= compatibility ================= -->
+    <div class="row" style="padding:30px 0 4px 0;">
+      <div class="col-12 col-lg-7 mb-3">
+        <div style="font-size:12px; font-weight:700; letter-spacing:1.3px; color:#71639E; text-transform:uppercase; margin:0 0 6px 0;">Compatibility</div>
+        <h2 style="font-size:26px; font-weight:800; color:#3E2D4F; margin:0 0 10px 0;">Odoo 18.0, no external services.</h2>
+        <ul style="font-size:13.5px; color:#4B4453; line-height:1.7; padding-left:18px; margin:0;">
+          <li><b>Odoo 18.0 Community</b>, the series this module is built and tested on.</li>
+          <li>Depends on the standard modules <code>project</code>, <code>purchase</code>, <code>account</code>, <code>analytic</code>, <code>mail</code> and <code>web</code>.</li>
+          <li>No external Python packages and no extra services.</li>
+          <li>Demo data, Spanish translation and migration scripts included.</li>
+          <li>Source and issues: <a href="https://github.com/MelissaBeritan/project_budget_governance" target="_blank" rel="noopener" style="color:#71639E; font-weight:700;">github.com/MelissaBeritan/project_budget_governance</a>.</li>
+          <li><b>License:</b> AGPL-3. See the <code>LICENSE</code> file in the repository.</li>
+        </ul>
+      </div>
+      <div class="col-12 col-lg-5 mb-3">
+        <div style="background-color:#FAF6FA; border:1px solid #E8DFEC; border-radius:12px; padding:16px 18px;">
+          <div style="font-size:15px; font-weight:700; color:#3E2D4F; margin:0 0 6px 0;">Install it, and it works</div>
+          <p style="font-size:13.5px; color:#4B4453; line-height:1.6; margin:0 0 10px 0;">
+            Install the module, create a budget, add lines and submit it. The demo data shows a complete
+            example with an approved change order.
+          </p>
+          <p style="font-size:13.5px; color:#4B4453; line-height:1.6; margin:0;">
+            To enter analytic distributions on purchase order lines, users need the standard
+            <b>Analytic Accounting</b> group. The field is provided by Odoo 18 and this module reads it.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= closing ================= -->
+    <div style="background-color:#715782; background-image:linear-gradient(135deg,#71639E 0%,#714B67 100%); border-radius:14px; padding:30px 22px; margin:18px 0 0 0; text-align:center;">
+      <h2 style="font-size:28px; font-weight:800; color:#FFFFFF; margin:0 0 8px 0;">Stop discovering overruns after the invoice.</h2>
+      <p style="font-size:15px; color:#F6F1F7; line-height:1.6; margin:0 auto; max-width:760px;">
+        Install <b>Budget Governance by Project</b> and make the budget the place where spending stops.
       </p>
     </div>
+
+    <div style="text-align:center; padding:18px 8px 6px 8px; color:#8A94A3; font-size:12px;">
+      Budget Governance by Project &middot; Odoo 18.0 &middot; AGPL-3
+    </div>
+
   </div>
 </section>

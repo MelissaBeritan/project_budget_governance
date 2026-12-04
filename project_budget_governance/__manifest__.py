@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Budget Governance by Project',
-    'version': '18.0.1.5.0',
+    'version': '18.0.1.6.0',
     'category': 'Project',
     'summary': 'Project budget control with change orders, approvals and overrun blocking',
     'description': """
@@ -16,7 +16,16 @@ change orders, configurable overrun blocking, a cockpit and a PDF report.
     'license': 'AGPL-3',
     'price': 0.0,
     'currency': 'EUR',
-    'images': ['static/description/icon.png'],
+    'images': [
+        'static/description/icon.png',
+        'static/description/screenshots/cockpit.png',
+        'static/description/screenshots/budget-list.png',
+        'static/description/screenshots/rejected-budget.png',
+        'static/description/screenshots/budget-form.png',
+        'static/description/screenshots/change-orders.png',
+        'static/description/screenshots/settings.png',
+        'static/description/screenshots/report.png',
+    ],
     'depends': [
         'base',
         'project',

@@ -46,8 +46,8 @@ multi-company security, alerts and reporting into a single flow.
 - **Multi-company security**: users see budgets from their company where they are
   participants; managers see the whole company.
 - **OWL cockpit** with KPIs, budget list and consumption bars.
-- **PDF report** with lines, bars, deviation analysis, change orders, totals and
-  signatures.
+- **PDF report** with a KPI strip, consumption bar, lines with totals, deviation
+  analysis, change orders, control policy and signatures.
 - **Automatic activities** when the alert or block threshold is reached.
 - **Demo data**, **Spanish translation** and **27 automated tests**.
 - **Migrations** for existing databases (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`,

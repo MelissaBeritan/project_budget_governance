@@ -11,7 +11,7 @@ publicación. El módulo ya está preparado para registrarse desde la rama `18.0
 | URL para Odoo Apps Store | `ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0` |
 | Rama | `18.0` |
 | Carpeta del módulo | `project_budget_governance/` |
-| Versión | `18.0.1.5.0` |
+| Versión | `18.0.1.6.0` |
 | Licencia | `AGPL-3` |
 | Icono | `project_budget_governance/static/description/icon.png` (256 × 256) |
 | Ficha de la tienda | `project_budget_governance/static/description/index.html` |
@@ -28,7 +28,7 @@ publicación. El módulo ya está preparado para registrarse desde la rama `18.0
 - **Autor:** Melissa Ferrer
 - **Sitio web:** https://github.com/MelissaBeritan/project_budget_governance
 - **Licencia:** AGPL-3
-- **Versión:** 18.0.1.5.0
+- **Versión:** 18.0.1.6.0
 - **Precio:** gratuito (`price` 0.0, `currency` EUR)
 
 ### Descripción corta (para el campo de descripción)
@@ -47,6 +47,24 @@ La ficha completa está en
 automáticamente; no es necesario copiarla en el formulario si el archivo está en el
 repositorio.
 
+### Capturas de la ficha
+
+Las capturas están en `project_budget_governance/static/description/screenshots/` y se
+declaran en `images` del manifest:
+
+| Archivo | Contenido |
+|---|---|
+| `cockpit.png` | Cockpit con KPIs, riesgo y barras de consumo |
+| `budget-list.png` | Listado con estados, totales y fila sobregirada |
+| `rejected-budget.png` | Presupuesto rechazado con banda roja y **Reset to Draft** |
+| `budget-form.png` | Formulario con líneas, totales y actividad de alerta |
+| `change-orders.png` | Órdenes de cambio aprobada y enviada |
+| `settings.png` | Configuración por compañía |
+| `report.png` | Reporte PDF rediseñado |
+
+Se generaron desde una base demo (`bd_showcase`) con datos reales del módulo. No hay
+capturas simuladas ni imágenes de funciones que el módulo no tenga.
+
 ## 3. Checklist previo a la publicación
 
 - [x] Rama `18.0` en GitHub y repositorio con la carpeta del módulo en la raíz.
@@ -59,7 +77,10 @@ repositorio.
 - [x] Pruebas automatizadas en verde.
 - [x] Traducción `es.po` validada con `msgfmt`.
 - [x] Migraciones `pre-migrate` y `post-migrate` para `18.0.1.4.0`; `18.0.1.5.0`
-  solo añade campos y vistas, que Odoo crea al actualizar.
+  solo añade campos y vistas, que Odoo crea al actualizar. `18.0.1.6.0` añade el campo
+  calculado almacenado `approved_change_amount`; Odoo crea la columna y la calcula al
+  actualizar el módulo, sin script de migración.
+- [x] Capturas reales en `static/description/screenshots/` y declaradas en `images`.
 - [x] Repositorio público en GitHub.
 - [x] URL registrada en Odoo Apps Store.
 - [ ] Completar la ficha y enviarla a revisión.
@@ -73,7 +94,7 @@ repositorio.
    ```text
    ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0
    ```
-4. Confirmar que Odoo detecta `project_budget_governance` y la versión `18.0.1.5.0`.
+4. Confirmar que Odoo detecta `project_budget_governance` y la versión `18.0.1.6.0`.
 5. Completar nombre, resumen, categoría, licencia, precio y descripción.
 6. Subir o revisar el icono y la ficha (`static/description/index.html`).
 7. Enviar a revisión.
@@ -98,17 +119,16 @@ Para sacarla de `Draft`:
 Si el repositorio ya está registrado pero la app no aparece o sigue con datos viejos:
 
 - Pulsar **Scan** / **Refresh** en el repositorio.
-- Subir la versión del manifest (`18.0.1.5.0`) para forzar un nuevo escaneo. Odoo a veces
+- Subir la versión del manifest (`18.0.1.6.0`) para forzar un nuevo escaneo. Odoo a veces
   no re-escanea si el número de versión no cambia.
 - Confirmar que la rama escaneada es `18.0` y que el repositorio es público.
 
 ## 6. Notas
 
-- No se incluyeron capturas de pantalla simuladas. Si se añaden capturas reales, deben
-  provenir de una base de datos demo y no deben prometer funciones que el módulo no
-  tenga.
+- Las capturas de `static/description/screenshots/` provienen de una base demo y no
+  prometen funciones que el módulo no tenga. No hay capturas simuladas.
 - Si en el futuro se publica una nueva versión, subir el número de versión en
-  `__manifest__.py` (por ejemplo `18.0.1.5.0`) y añadir la migración correspondiente si
+  `__manifest__.py` (por ejemplo `18.0.1.7.0`) y añadir la migración correspondiente si
   cambia el esquema o los datos.
 - La rama `main` puede mantenerse para desarrollo, pero la URL de la tienda debe apuntar
   a `#18.0`.

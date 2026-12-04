@@ -45,6 +45,8 @@
                             <group>
                                 <field name="participant_ids" widget="many2many_tags"/>
                                 <field name="total_planned"/>
+                                <field name="approved_change_amount" string="Approved changes"
+                                       invisible="approved_change_amount == 0"/>
                                 <field name="total_available"/>
                                 <field name="total_committed"/>
                                 <field name="total_actual"/>
@@ -63,16 +65,16 @@
                                 <field name="line_ids" readonly="state == 'approved'">
                                     <list editable="bottom">
                                         <field name="name"/>
-                                        <field name="planned_amount" sum="Total planned"/>
-                                        <field name="currency_id"/>
+                                        <field name="planned_amount" string="Planned" sum="Total planned"/>
                                         <field name="analytic_account_id"/>
-                                        <field name="committed_amount" readonly="1" sum="Total committed"/>
-                                        <field name="actual_amount" readonly="1" sum="Total actual"/>
-                                        <field name="available_amount" readonly="1" sum="Total available"/>
+                                        <field name="committed_amount" string="Committed" readonly="1" sum="Total committed"/>
+                                        <field name="actual_amount" string="Actual" readonly="1" sum="Total actual"/>
+                                        <field name="available_amount" string="Available" readonly="1" sum="Total available"/>
+                                        <field name="currency_id" column_invisible="1"/>
                                     </list>
                                 </field>
                             </page>
-                            <page string="Changes Orders">
+                            <page string="Change Orders">
                                 <field name="change_order_ids" readonly="state != 'approved'"/>
                             </page>
                         </notebook>
@@ -97,12 +99,12 @@
                            decoration-muted="state == 'canceled'"/>
                     <field name="date_from"/>
                     <field name="date_to"/>
-                    <field name="total_planned"/>
-                    <field name="total_committed"/>
-                    <field name="total_available"/>
-                    <field name="total_actual"/>
-                    <field name="consumed_pct"/>
-                    <field name="currency_id"/>
+                    <field name="total_planned" string="Planned" sum="Total"/>
+                    <field name="total_committed" string="Committed" sum="Total"/>
+                    <field name="total_available" string="Available" sum="Total"/>
+                    <field name="total_actual" string="Actual" sum="Total"/>
+                    <field name="consumed_pct" string="Consumed %"/>
+                    <field name="currency_id" column_invisible="1"/>
                 </list>
             </field>
         </record>

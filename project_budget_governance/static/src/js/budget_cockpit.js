@@ -11,6 +11,7 @@ export class BudgetCockpit extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.companyService = useService("company");
         this.state = useState({
             loading: true,
             budgets: [],
@@ -20,12 +21,24 @@ export class BudgetCockpit extends Component {
                 atRisk: 0,
                 overBudget: 0,
             },
+            thresholds: {
+                alert: 80,
+                block: 100,
+            },
         });
         onWillStart(() => this.loadData());
     }
 
     async loadData() {
         this.state.loading = true;
+        const company = this.companyService.currentCompany;
+        const [settings] = await this.orm.read(
+            "res.company",
+            [company.id],
+            ["budget_alert_threshold", "budget_block_threshold"]
+        );
+        const alertThreshold = settings.budget_alert_threshold;
+        const blockThreshold = settings.budget_block_threshold;
         const [budgets, total, approved, atRisk, overBudget] = await Promise.all([
             this.orm.searchRead(
                 "project.budget",
@@ -46,13 +59,14 @@ export class BudgetCockpit extends Component {
             this.orm.searchCount("project.budget", []),
             this.orm.searchCount("project.budget", [["state", "=", "approved"]]),
             this.orm.searchCount("project.budget", [
-                ["consumed_pct", ">=", 80],
-                ["consumed_pct", "<", 100],
+                ["consumed_pct", ">=", alertThreshold],
+                ["consumed_pct", "<", blockThreshold],
             ]),
-            this.orm.searchCount("project.budget", [["consumed_pct", ">=", 100]]),
+            this.orm.searchCount("project.budget", [["consumed_pct", ">=", blockThreshold]]),
         ]);
         this.state.budgets = budgets;
         this.state.counts = { total, approved, atRisk, overBudget };
+        this.state.thresholds = { alert: alertThreshold, block: blockThreshold };
         this.state.loading = false;
     }
 
@@ -68,6 +82,7 @@ export class BudgetCockpit extends Component {
             draft: "text-bg-secondary",
             submitted: "text-bg-info",
             approved: "text-bg-success",
+            rejected: "text-bg-danger",
             canceled: "text-bg-dark",
         }[state] || "text-bg-secondary";
     }
@@ -77,10 +92,11 @@ export class BudgetCockpit extends Component {
     }
 
     progressClass(budget) {
-        if (budget.consumed_pct >= 100) {
+        const { alert, block } = this.state.thresholds;
+        if (budget.consumed_pct >= block) {
             return "bg-danger";
         }
-        if (budget.consumed_pct >= 80) {
+        if (budget.consumed_pct >= alert) {
             return "bg-warning";
         }
         return "bg-success";

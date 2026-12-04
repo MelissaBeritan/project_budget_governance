@@ -47,7 +47,7 @@
                     <div class="col-6 col-lg-3">
                         <div class="card budget-kpi h-100">
                             <div class="card-body">
-                                <div class="text-muted small text-uppercase">At risk (80–99%)</div>
+                                <div class="text-muted small text-uppercase">At risk (<t t-esc="state.thresholds.alert"/>–<t t-esc="state.thresholds.block"/>%)</div>
                                 <div class="display-6 text-warning">
                                     <t t-esc="state.counts.atRisk"/>
                                 </div>
@@ -57,7 +57,7 @@
                     <div class="col-6 col-lg-3">
                         <div class="card budget-kpi h-100">
                             <div class="card-body">
-                                <div class="text-muted small text-uppercase">Over budget</div>
+                                <div class="text-muted small text-uppercase">Over budget (<t t-esc="state.thresholds.block"/>%+)</div>
                                 <div class="display-6 text-danger">
                                     <t t-esc="state.counts.overBudget"/>
                                 </div>
@@ -81,41 +81,39 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr> 
-                                <t t-foreach="state.budgets" t-as="budget" t-key="budget.id"
-                                    t-on-click="() => this.openBudget(budget)"
-                                    class="budget-row">
-                                    <td><strong><t t-esc="budget.name"/></strong></td>
-                                    <td>
-                                        <t t-esc="budget.project_id ? budget.project_id[1] : ''"/>
-                                    </td>
-                                    <td>
-                                        <span t-attf-class="badge {{ stateClass(budget.state) }}">
-                                            <t t-esc="budget.state"/>
-                                        </span>
-                                    </td>
-                                    <td class="text-end">
-                                        <t t-esc="formatAmount(budget.total_planned, budget)"/>
-                                    </td>
-                                    <td class="text-end">
-                                        <t t-esc="formatAmount(budget.total_committed, budget)"/>
-                                    </td>
-                                    <td class="text-end">
-                                        <t t-esc="formatAmount(budget.total_actual, budget)"/>
-                                    </td>
-                                    <td class="text-end">
-                                        <t t-esc="formatAmount(budget.total_available, budget)"/>
-                                    </td>
-                                    <td>
-                                        <div class="progress" style="height: 8px;">
-                                            <div t-attf-class="progress-bar {{ progressClass(budget) }}"
-                                                t-attf-style="width: {{ progressWidth(budget) }}%"/>
-                                        </div>
-                                        <small class="text-muted">
-                                            <t t-esc="roundedPct(budget)"/>%
-                                        </small>
-                                    </td>
-                                </t>
+                            <tr t-foreach="state.budgets" t-as="budget" t-key="budget.id"
+                                t-on-click="() => this.openBudget(budget)"
+                                class="budget-row">
+                                <td><strong><t t-esc="budget.name"/></strong></td>
+                                <td>
+                                    <t t-esc="budget.project_id ? budget.project_id[1] : ''"/>
+                                </td>
+                                <td>
+                                    <span t-attf-class="badge {{ stateClass(budget.state) }}">
+                                        <t t-esc="budget.state"/>
+                                    </span>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_planned, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_committed, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_actual, budget)"/>
+                                </td>
+                                <td class="text-end">
+                                    <t t-esc="formatAmount(budget.total_available, budget)"/>
+                                </td>
+                                <td>
+                                    <div class="progress" style="height: 8px;">
+                                        <div t-attf-class="progress-bar {{ progressClass(budget) }}"
+                                            t-attf-style="width: {{ progressWidth(budget) }}%"/>
+                                    </div>
+                                    <small class="text-muted">
+                                        <t t-esc="roundedPct(budget)"/>%
+                                    </small>
+                                </td>
                             </tr>
                         </tbody>
                     </table>
