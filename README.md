@@ -7,76 +7,76 @@
 
 <img src="project_budget_governance/static/description/icon.png" alt="Budget Governance icon" width="96" align="right"/>
 
-Módulo de Odoo 18 para **gobernar el presupuesto de cada proyecto**: planificar cuánto
-se puede gastar, controlar lo comprometido y lo ejecutado, aprobar cambios y bloquear
-operaciones cuando el presupuesto llega a su límite.
+Odoo 18 module to **govern each project's budget**: plan how much can be spent, track
+committed and actual spending, approve scope changes, and block operations when the
+budget reaches its limit.
 
-No es un CRUD de presupuestos: conecta compras, facturación de proveedor, contabilidad
-analítica, seguridad multi-compañía, alertas y reportería en un solo flujo.
+It is not a budget CRUD: it connects purchases, vendor invoicing, analytic accounting,
+multi-company security, alerts and reporting into a single flow.
 
-## Qué resuelve
+## What it solves
 
-| Problema | Solución |
+| Problem | Solution |
 |---|---|
-| El presupuesto vive en una hoja de cálculo y nadie lo controla | Presupuesto por proyecto y periodo, con líneas por cuenta analítica |
-| No se sabe cuánto está comprometido antes de facturar | Comprometido = pedidos confirmados pendientes de facturar |
-| El ejecutado se duplica o se cuenta mal con rectificativas | Ejecutado = facturas y rectificativas publicadas, con signo |
-| Cualquiera puede gastar sin límite | Bloqueo configurable al alcanzar el umbral de consumo |
-| Los cambios de alcance se aprueban por correo | Órdenes de cambio con flujo de aprobación y trazabilidad |
-| Los usuarios ven presupuestos de otras compañías | Regla de compañía **y** participante en una sola regla |
-| No hay visibilidad global | Cockpit OWL, actividades y reporte PDF con desviaciones |
+| The budget lives in a spreadsheet and nobody controls it | Budget per project and period, with lines by analytic account |
+| Committed spending is unknown before invoicing | Committed = confirmed purchase orders pending invoicing |
+| Actual spending is double-counted or wrong with refunds | Actual = posted vendor bills and refunds, with sign |
+| Anyone can spend without a limit | Configurable blocking when the consumption threshold is reached |
+| Scope changes are approved by email | Change orders with an approval workflow and traceability |
+| Users see budgets from other companies | Company **and** participant rule in a single record rule |
+| No global visibility | OWL cockpit, activities and a PDF report with deviations |
 
-## Características
+## Features
 
-- **Presupuestos por proyecto y periodo** (`project.budget`) con estados
+- **Budgets by project and period** (`project.budget`) with states
   `draft → submitted → approved → canceled`.
-- **Líneas por cuenta analítica** (`project.budget.line`) con planificado,
-  comprometido, ejecutado y disponible.
-- **Totales almacenados** (`store=True`) para ordenar y agrupar, refrescados por hooks
-  de compras y contabilidad, más un cron diario como red de seguridad.
-- **Comprometido** desde pedidos de compra `purchase`/`done`, convertido a la moneda de
-  la compañía, descontando la parte ya facturada.
-- **Ejecutado** desde facturas de proveedor y rectificativas publicadas, usando el
-  `balance` con signo.
-- **Bloqueo de sobregiro configurable** al confirmar pedidos, publicar facturas o
-  modificar líneas confirmadas/publicadas. Las rectificativas nunca se bloquean.
-- **Órdenes de cambio** con aprobación, rechazo, reset y bloqueo de edición aprobada.
-- **Seguridad multi-compañía**: usuario ve solo presupuestos de su compañía donde es
-  participante; manager ve toda su compañía.
-- **Cockpit OWL** con KPIs, listado y barras de consumo.
-- **Reporte PDF** con líneas, barras, análisis de desviaciones, órdenes de cambio,
-  totales y firmas.
-- **Actividades** automáticas al superar el umbral de alerta y el de bloqueo.
-- **Datos demo**, **traducción al español** y **24 pruebas automatizadas**.
-- **Migraciones** para bases existentes (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`, `18.0.1.4.0`).
+- **Lines by analytic account** (`project.budget.line`) with planned, committed, actual
+  and available amounts.
+- **Stored totals** (`store=True`) for sorting and grouping, refreshed by purchase and
+  accounting hooks, plus a daily cron as a safety net.
+- **Committed** from confirmed purchase orders (`purchase`/`done`), converted to the
+  company currency and net of the invoiced part.
+- **Actual** from posted vendor bills and refunds, using the signed `balance`.
+- **Configurable overrun blocking** when confirming orders, posting bills or editing
+  confirmed/posted lines. Refunds are never blocked.
+- **Change orders** with approval, rejection, reset and locked approved lines.
+- **Multi-company security**: users see budgets from their company where they are
+  participants; managers see the whole company.
+- **OWL cockpit** with KPIs, budget list and consumption bars.
+- **PDF report** with lines, bars, deviation analysis, change orders, totals and
+  signatures.
+- **Automatic activities** when the alert or block threshold is reached.
+- **Demo data**, **Spanish translation** and **24 automated tests**.
+- **Migrations** for existing databases (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`,
+  `18.0.1.4.0`).
 
-## Arquitectura
+## Architecture
 
 ```mermaid
 flowchart LR
-    PO[Pedidos de compra] -->|confirmar / editar / borrar| Hooks[Modelos extendidos]
-    AM[Facturas y rectificativas] -->|publicar / cancelar / editar| Hooks
-    Hooks -->|recalcula solo cuentas afectadas| Budget[project.budget]
-    Budget --> Cockpit[Cockpit OWL]
-    Budget --> Report[Reporte PDF]
-    Cron[Cron diario] -->|red de seguridad| Budget
-    Cron --> Activities[Actividades]
-    Settings[Ajustes por compañía] --> Budget
+    PO[Purchase orders] -->|confirm / edit / delete| Hooks[Extended models]
+    AM[Vendor bills and refunds] -->|post / cancel / edit| Hooks
+    Hooks -->|recompute affected accounts only| Budget[project.budget]
+    Budget --> Cockpit[OWL cockpit]
+    Budget --> Report[PDF report]
+    Cron[Daily cron] -->|safety net| Budget
+    Cron --> Activities[Activities]
+    Settings[Per-company settings] --> Budget
 ```
 
-Los hooks viven en `purchase.order`, `purchase.order.line`, `account.move` y
-`account.move.line`. Invalidan las líneas afectadas, recalculan los totales
-almacenados y, cuando corresponde, validan el umbral de bloqueo.
+The hooks live in `purchase.order`, `purchase.order.line`, `account.move` and
+`account.move.line`. They invalidate the affected lines, recompute the stored totals and,
+when applicable, validate the block threshold.
 
-## Modelo de datos
+## Data model
 
 ```mermaid
 erDiagram
-    PROJECT ||--o{ PROJECT_BUDGET : tiene
-    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_LINE : contiene
-    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_CHANGE_ORDER : solicita
-    ACCOUNT_ANALYTIC_ACCOUNT ||--o{ PROJECT_BUDGET_LINE : clasifica
-    RES_COMPANY ||--o{ PROJECT_BUDGET : posee
+    PROJECT ||--o{ PROJECT_BUDGET : has
+    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_LINE : contains
+    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_CHANGE_ORDER : requests
+    ACCOUNT_ANALYTIC_ACCOUNT ||--o{ PROJECT_BUDGET_LINE : classifies
+    RES_COMPANY ||--o{ PROJECT_BUDGET : owns
 
     PROJECT_BUDGET {
         char name
@@ -103,162 +103,151 @@ erDiagram
     }
 ```
 
-## Seguridad
+## Security
 
-| Rol | Alcance | Puede |
+| Role | Scope | Can |
 |---|---|---|
-| **Budget User** | Su compañía **y** presupuestos donde es participante | Crear/editar presupuestos y órdenes; no borrar |
-| **Budget Manager** | Toda su compañía | Todo lo anterior + aprobar, rechazar, cancelar y borrar |
-| **Ajustes** | Administrador del sistema | Configurar umbrales y bloqueo por compañía |
+| **Budget User** | Own company **and** budgets where the user is a participant | Create/edit budgets and change orders; cannot delete |
+| **Budget Manager** | Whole company | All of the above plus approve, reject, cancel and delete |
+| **Settings** | System administrator | Configure thresholds and blocking per company |
 
-La regla de compañía y participante está en una **sola** regla con `AND`. En Odoo 18
-las reglas de grupo se combinan con `OR`; separarlas ampliaría el acceso en lugar de
-restringirlo.
+The company and participant rule lives in a **single** rule with `AND`. In Odoo 18 group
+rules are combined with `OR`; splitting them would widen access instead of restricting
+it.
 
-## Configuración
+## Configuration
 
-**Ajustes → Presupuestos → Control de consumo** (por compañía):
+**Settings → Budgets → Consumption control** (per company):
 
-| Ajuste | Campo | Default |
+| Setting | Field | Default |
 |---|---|---|
-| Umbral de alerta | `budget_alert_threshold` | 80 % |
-| Umbral de bloqueo | `budget_block_threshold` | 100 % |
-| Bloquear sobregiro | `budget_block_overrun` | Sí |
+| Alert threshold | `budget_alert_threshold` | 80 % |
+| Block threshold | `budget_block_threshold` | 100 % |
+| Block overrun | `budget_block_overrun` | Yes |
 
-El bloqueo se evalúa **después** de aplicar el cambio. Si el consumo queda en el
-umbral (por defecto 100 %), la operación se bloquea: siempre debe quedar margen. Las
-rectificativas de proveedor se permiten siempre porque reducen el ejecutado.
+The limit is evaluated **after** applying the change. If consumption lands exactly on
+the threshold (100 % by default), the operation is blocked: there must always be
+remaining budget. Vendor refunds are always allowed because they reduce actual spending.
 
-## Instalación rápida con Docker
+To enter the **analytic distribution** on purchase order lines, users need the standard
+**Analytic Accounting** group (`analytic.group_analytic_accounting`). Odoo 18 provides
+the field; this module reads it to update the budget.
+
+## Quick installation with Docker
 
 ```bash
 git clone https://github.com/MelissaBeritan/project_budget_governance.git
 cd project_budget_governance
-cp .env.example .env   # opcional: cambia credenciales y puerto
+cp .env.example .env   # optional: change credentials and port
 docker compose up -d
 ```
 
-Abrir <http://localhost:8069> (o el valor de `ODOO_PORT` en `.env`) y crear una base
-de datos, o usar la base `odoo` que el servicio instala con el módulo y los datos demo.
-Para ver los logs:
+Open <http://localhost:8069> (or the `ODOO_PORT` value in `.env`) and create a database,
+or use the `odoo` database that the service installs with the module and demo data. To
+follow the logs:
 
 ```bash
 docker compose logs -f odoo
 ```
 
-## Instalación desde código
+## Installation from source
 
 ```bash
-odoo-bin -d <base_de_datos> \
-  --addons-path=<ruta_addons>,/ruta/a/project_budget_governance \
+odoo-bin -d <database> \
+  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
   -i project_budget_governance --stop-after-init
 ```
 
-En Odoo 18 los datos demo se cargan por defecto al instalar; usa
-`--without-demo=project_budget_governance` si no los quieres.
+Odoo 18 loads demo data by default when installing; use `--without-demo=all` if you do
+not want it.
 
-Para actualizar un módulo ya instalado:
+To upgrade an already installed module:
 
 ```bash
-odoo-bin -d <base_de_datos> \
-  --addons-path=<ruta_addons>,/ruta/a/project_budget_governance \
+odoo-bin -d <database> \
+  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
   -u project_budget_governance --stop-after-init
 ```
 
-## Uso
+## Usage
 
-1. Ir a **Budget Governance → Project Budget** y crear un presupuesto.
-2. Añadir líneas con importe planificado y cuenta analítica.
-3. Enviar a aprobación; un **Budget Manager** aprueba o rechaza.
-4. Con el presupuesto aprobado se pueden crear órdenes de cambio.
-5. Consultar **Budget Governance → Cockpit** para ver KPIs y consumo.
-6. El comprometido y el ejecutado se refrescan al confirmar pedidos, publicar facturas,
-   cambiarlas de estado o modificar sus líneas.
-7. Si el consumo llega al umbral de bloqueo, Odoo impide seguir operando hasta aprobar
-   una orden de cambio que amplíe el presupuesto.
+1. Go to **Budget Governance → Project Budget** and create a budget.
+2. Add lines with a planned amount and an analytic account.
+3. Submit it for approval; a **Budget Manager** approves or rejects it.
+4. With an approved budget, change orders can be created.
+5. Use **Budget Governance → Cockpit** for KPIs and consumption.
+6. Committed and actual amounts are refreshed when orders are confirmed, bills are
+   posted, their state changes, or their lines are edited.
+7. If consumption reaches the block threshold, Odoo prevents further operations until
+   an approved change order increases the budget.
 
-## Pruebas y CI
+## Tests and CI
 
 ```bash
 # Local
-odoo-bin -d <base_de_datos> \
-  --addons-path=<ruta_addons>,/ruta/a/project_budget_governance \
+odoo-bin -d <database> \
+  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
   -u project_budget_governance --test-enable \
   --test-tags /project_budget_governance --stop-after-init
 
-# Docker, base limpia (los datos demo se cargan por defecto en Odoo 18)
+# Docker, clean database (Odoo 18 loads demo data by default)
 make docker-test
 ```
 
-Las 24 pruebas cubren:
+The 24 tests cover:
 
-- totales, orden de cambio aprobada y bloqueo de líneas;
-- comprometido, factura y rectificativa;
-- límites exactos (99.99 %, 100 %, sobregiro) en pedidos y facturas;
-- edición de líneas confirmadas/publicadas;
-- filtro por periodo;
-- distribución analítica con cuentas del mismo plan y de planes distintos;
-- reglas de participante, manager y multi-compañía;
-- cron de actividades y render del reporte.
+- totals, approved change orders and locked lines;
+- committed amounts, bills and refunds;
+- exact limits (99.99 %, 100 %, overrun) on orders and bills;
+- editing confirmed/posted lines;
+- period filtering;
+- analytic distribution with accounts from the same plan and from different plans;
+- participant, manager and multi-company rules;
+- the activity cron and report rendering.
 
-El workflow de GitHub Actions (`/.github/workflows/ci.yml`) se ejecuta en la rama
-`18.0`, valida lint y traducción, hace una **instalación limpia sin datos demo** (el
-escenario del App Store) y ejecuta las pruebas. Después valida una segunda instalación
-con datos demo para comprobar `demo/budget_demo.xml`.
+The GitHub Actions workflow (`/.github/workflows/ci.yml`) runs on the `18.0` branch,
+validates lint and translations, performs a **clean install without demo data** and runs
+the tests. It then validates a second install with demo data to check
+`demo/budget_demo.xml`.
 
-## Decisiones de diseño
+## Design decisions
 
-- **Totales almacenados + hooks explícitos**, porque Odoo no puede inferir dependencias
-  desde `purchase.order.line` o `account.move.line` hacia el presupuesto. El detalle
-  está en [`docs/decisions.md`](docs/decisions.md).
-- **Comprometido y ejecutado disjuntos**: lo facturado sale del comprometido y entra al
-  ejecutado, sin doble conteo.
-- **Rectificativas con signo**: restan del ejecutado.
-- **Bloqueo al alcanzar el umbral**, no solo al superarlo.
-- **Una sola regla de seguridad** para compañía + participante.
-- **Semántica analítica replicada de Odoo** y aislada en `tools/analytic.py` para que
-  sea testeable y fácil de ajustar si Odoo cambia.
+- **Stored totals + explicit hooks**, because Odoo cannot infer dependencies from
+  `purchase.order.line` or `account.move.line` to the budget. Details are in
+  [`docs/decisions.md`](docs/decisions.md).
+- **Committed and actual are disjoint**: invoiced amounts leave committed and enter
+  actual, with no double counting.
+- **Signed refunds**: they subtract from actual.
+- **Blocking at the threshold**, not only when exceeding it.
+- **A single security rule** for company + participant.
+- **Analytic semantics replicated from Odoo** and isolated in `tools/analytic.py` so it
+  is testable and easy to adjust if Odoo changes.
 
-## Estructura
+## Structure
 
 ```text
 project_budget_governance/
-├── models/              # Presupuesto, líneas, órdenes de cambio y hooks
-├── security/            # Grupos, ACL y reglas de registro
-├── views/               # Formularios, listas, cockpit y ajustes
-├── report/              # Reporte PDF y paperformat
-├── static/src/          # Componente OWL, template y estilos
-├── data/                # Secuencias y cron
-├── demo/                # Datos demo
-├── migrations/          # Migraciones versionadas
-├── i18n/es.po           # Traducción al español
-└── tests/test_budget.py # 24 pruebas
+├── models/              # Budget, lines, change orders and hooks
+├── security/            # Groups, ACLs and record rules
+├── views/               # Forms, lists, cockpit and settings
+├── report/              # PDF report and paperformat
+├── static/src/          # OWL component, template and styles
+├── data/                # Sequences and cron
+├── demo/                # Demo data
+├── migrations/          # Versioned migrations
+├── i18n/es.po           # Spanish translation
+└── tests/test_budget.py # 24 tests
 ```
 
-## Odoo Apps Store
+## Known limits
 
-El repositorio está preparado para registrarse en Odoo Apps Store con la rama `18.0`:
+- Covers purchases and vendor bills; it does not include expenses, timesheets or
+  inventory commitments.
+- Overrun blocking applies to everyone, including managers. To continue operating, an
+  approved change order must increase the budget.
+- Canceling a budget with approved change orders is blocked on purpose.
+- The report shows a deviation table and bar, not a cumulative historical chart.
 
-- **URL del repositorio:** `ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0`
-- **Carpeta del módulo:** `project_budget_governance/`
-- **Icono:** `project_budget_governance/static/description/icon.png` (256 × 256)
-- **Ficha de la tienda:** `project_budget_governance/static/description/index.html`
-- **Licencia:** AGPL-3
-- **Versión:** `18.0.1.4.0`
+## License
 
-El repositorio debe ser **público** para que Odoo pueda clonarlo. La guía de registro y
-los metadatos listos para copiar están en
-[`docs/appstore_submission.md`](docs/appstore_submission.md).
-
-## Límites conocidos
-
-- Cubre compras y facturas de proveedor; no incluye gastos, partes de horas ni
-  compromisos de inventario.
-- El bloqueo de sobregiro aplica a todos los usuarios, incluidos managers. Para seguir
-  operando hay que aprobar una orden de cambio.
-- Cancelar un presupuesto con órdenes de cambio aprobadas está bloqueado a propósito.
-- El reporte muestra tabla y barra de desviaciones, no un gráfico histórico acumulado.
-
-## Licencia
-
-AGPL-3. Ver [`LICENSE`](LICENSE).
+AGPL-3. See [`LICENSE`](LICENSE).
