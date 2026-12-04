@@ -1,0 +1,216 @@
+<section class="oe_container">
+  <div class="row">
+    <div class="col-md-12 text-center">
+      <img src="icon.png" alt="Budget Governance by Project" style="max-width: 128px; margin-bottom: 16px;"/>
+      <h2 class="oe_slogan">Budget Governance by Project</h2>
+      <h3 class="oe_slogan" style="margin-top: 0;">Control project budgets from planning to vendor invoices.</h3>
+    </div>
+  </div>
+
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <p class="oe_mt32">
+        <strong>Budget Governance by Project</strong> connects projects, analytic accounting,
+        purchase orders and vendor bills into a single budget-control flow. Plan how much each
+        project can spend, track what is committed and what has actually been invoiced, approve
+        scope changes, and block new spending when the configured limit is reached.
+      </p>
+      <p>
+        This is not a simple budget CRUD: the module calculates commitments from confirmed
+        purchase orders, calculates actual spending from posted vendor bills and refunds, and
+        refreshes the budget automatically through purchase and accounting hooks plus a daily
+        safety-net cron.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">What it solves</h2>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Problem</th>
+            <th>Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>The budget lives in a spreadsheet and nobody controls it</td>
+            <td>Budget per project and period, with lines by analytic account</td>
+          </tr>
+          <tr>
+            <td>Committed spending is unknown before invoicing</td>
+            <td>Committed = confirmed purchase orders pending invoicing</td>
+          </tr>
+          <tr>
+            <td>Actual spending is double-counted or wrong with refunds</td>
+            <td>Actual = posted vendor bills and refunds, with sign</td>
+          </tr>
+          <tr>
+            <td>Anyone can spend without a limit</td>
+            <td>Configurable blocking when the consumption threshold is reached</td>
+          </tr>
+          <tr>
+            <td>Scope changes are approved by email</td>
+            <td>Change orders with an approval workflow and traceability</td>
+          </tr>
+          <tr>
+            <td>Users see budgets from other companies</td>
+            <td>Company <strong>and</strong> participant rule in a single record rule</td>
+          </tr>
+          <tr>
+            <td>No global visibility</td>
+            <td>OWL cockpit, activities and a PDF report with deviations</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">Key features</h2>
+      <ul class="list-unstyled">
+        <li><i class="fa fa-check text-primary"/> <strong>Budgets by project and period</strong> with states <code>draft &rarr; submitted &rarr; approved &rarr; canceled</code>.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Budget lines by analytic account</strong> with planned, committed, actual and available amounts.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Stored totals</strong> for sorting and grouping, refreshed by purchase and accounting hooks.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Committed</strong> from confirmed purchase orders, converted to company currency and net of the invoiced part.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Actual</strong> from posted vendor bills and refunds, using the signed balance.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Configurable overrun blocking</strong> when confirming orders, posting bills or editing confirmed/posted lines. Refunds are never blocked.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Change orders</strong> with approval, rejection, reset and locked approved lines.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Multi-company security</strong>: users see budgets from their company where they are participants; managers see the whole company.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>OWL cockpit</strong> with KPIs, budget list and consumption bars.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>PDF report</strong> with lines, bars, deviation analysis, change orders, totals and signatures.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Automatic activities</strong> when the alert or block threshold is reached.</li>
+        <li><i class="fa fa-check text-primary"/> <strong>Demo data</strong>, <strong>Spanish translation</strong> and <strong>automated tests</strong>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">How it works</h2>
+      <ol>
+        <li>Create a budget for a project and period, and add lines with a planned amount and an analytic account.</li>
+        <li>Submit the budget; a <strong>Budget Manager</strong> approves or rejects it.</li>
+        <li>Create purchase orders and fill the <strong>analytic distribution</strong> on the order lines.</li>
+        <li>When the order is confirmed, the module recalculates the affected budgets and adds the pending amount to <strong>committed</strong>.</li>
+        <li>When the vendor bill is posted, the amount moves from committed to <strong>actual</strong>. Refunds reduce actual spending.</li>
+        <li>If consumption reaches the configured block threshold, Odoo blocks the operation until an approved change order increases the budget.</li>
+        <li>Use the cockpit for global visibility and the PDF report for formal budget reviews.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">Configuration</h2>
+      <p>
+        Go to <strong>Settings &rarr; Budgets &rarr; Consumption control</strong>. The policy is
+        configured per company:
+      </p>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Setting</th>
+            <th>Field</th>
+            <th>Default</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Alert threshold</td>
+            <td><code>budget_alert_threshold</code></td>
+            <td>80 %</td>
+          </tr>
+          <tr>
+            <td>Block threshold</td>
+            <td><code>budget_block_threshold</code></td>
+            <td>100 %</td>
+          </tr>
+          <tr>
+            <td>Block overrun</td>
+            <td><code>budget_block_overrun</code></td>
+            <td>Yes</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The limit is evaluated <strong>after</strong> applying the change. If consumption lands
+        exactly on the threshold (100 % by default), the operation is blocked: there must always
+        be remaining budget. Vendor refunds are always allowed because they reduce actual spending.
+      </p>
+      <p>
+        To enter the analytic distribution on purchase order lines, users need the standard
+        <strong>Analytic Accounting</strong> group (<code>analytic.group_analytic_accounting</code>).
+        The field is provided by Odoo 18 and this module reads it to update the budget.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container oe_dark">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">Security</h2>
+      <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Scope</th>
+            <th>Can</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Budget User</strong></td>
+            <td>Own company <strong>and</strong> budgets where the user is a participant</td>
+            <td>Create/edit budgets and change orders; cannot delete</td>
+          </tr>
+          <tr>
+            <td><strong>Budget Manager</strong></td>
+            <td>Whole company</td>
+            <td>All of the above plus approve, reject, cancel and delete</td>
+          </tr>
+          <tr>
+            <td><strong>Settings</strong></td>
+            <td>System administrator</td>
+            <td>Configure thresholds and blocking per company</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The company and participant conditions live in a single record rule with <code>AND</code>.
+        In Odoo 18 group rules are combined with <code>OR</code>; splitting them would widen access
+        instead of restricting it.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="row oe_spaced">
+    <div class="col-md-12">
+      <h2 class="oe_slogan">Compatibility and support</h2>
+      <ul>
+        <li><strong>Odoo 18.0</strong></li>
+        <li>Depends on the standard modules <code>project</code>, <code>purchase</code>, <code>account</code>, <code>analytic</code>, <code>mail</code> and <code>web</code>.</li>
+        <li>No external Python dependencies.</li>
+        <li>Includes migrations for existing databases, demo data, Spanish translation and automated tests.</li>
+        <li>Source code and issue tracker: <a href="https://github.com/MelissaBeritan/project_budget_governance" target="_blank" rel="noopener">github.com/MelissaBeritan/project_budget_governance</a></li>
+      </ul>
+      <p>
+        <strong>License:</strong> AGPL-3. See the <code>LICENSE</code> file in the repository.
+      </p>
+    </div>
+  </div>
+</section>

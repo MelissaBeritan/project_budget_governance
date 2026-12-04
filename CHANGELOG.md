@@ -2,6 +2,12 @@
 
 Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
 
+## Unreleased
+
+- Preparación para Odoo Apps Store: ficha `static/description/index.html`, licencia
+  AGPL-3 alineada con `LICENSE`, categoría `Project`, `website` y CI en la rama `18.0`.
+- Instalación limpia sin datos demo validada (escenario del App Store).
+
 ## 18.0.1.4.0 — 2026-12-03
 
 - Scripts de migración `pre-migrate` y `post-migrate` para el release `18.0.1.4.0`.

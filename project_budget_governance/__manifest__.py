@@ -2,17 +2,18 @@
 {
     'name': 'Budget Governance by Project',
     'version': '18.0.1.4.0',
-    'category': 'Project/Accounting',
-    'summary': 'Project budget control with change orders, approvals and deviation tracking',
+    'category': 'Project',
+    'summary': 'Project budget control with change orders, approvals and overrun blocking',
     'description': """
-Budget Governance (project_budget_governance)
-=======================================
+Budget Governance by Project
+============================
 
-Enforces project budget control with change orders and approval workflow.
+Control project budgets with analytic lines, purchase commitments, vendor bills,
+change orders, configurable overrun blocking, a cockpit and a PDF report.
     """,
     'author': 'Melissa Ferrer',
-    'website': '',
-    'license': 'LGPL-3',
+    'website': 'https://github.com/MelissaBeritan/project_budget_governance',
+    'license': 'AGPL-3',
     'depends': [
         'base',
         'project',

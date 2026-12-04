@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml/badge.svg)](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml)
 [![Odoo](https://img.shields.io/badge/Odoo-18.0-875A7B)](https://www.odoo.com/)
-[![License: LGPL-3](https://img.shields.io/badge/License-LGPL--3-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-21%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
+[![License: AGPL-3](https://img.shields.io/badge/License-AGPL--3-blue.svg)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-24%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
 
 <img src="project_budget_governance/static/description/icon.png" alt="Budget Governance icon" width="96" align="right"/>
 
@@ -47,8 +47,8 @@ analítica, seguridad multi-compañía, alertas y reportería en un solo flujo.
 - **Reporte PDF** con líneas, barras, análisis de desviaciones, órdenes de cambio,
   totales y firmas.
 - **Actividades** automáticas al superar el umbral de alerta y el de bloqueo.
-- **Datos demo**, **traducción al español** y **21 pruebas automatizadas**.
-- **Migraciones** para bases existentes (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`).
+- **Datos demo**, **traducción al español** y **24 pruebas automatizadas**.
+- **Migraciones** para bases existentes (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`, `18.0.1.4.0`).
 
 ## Arquitectura
 
@@ -190,7 +190,7 @@ odoo-bin -d <base_de_datos> \
 make docker-test
 ```
 
-Las 21 pruebas cubren:
+Las 24 pruebas cubren:
 
 - totales, orden de cambio aprobada y bloqueo de líneas;
 - comprometido, factura y rectificativa;
@@ -201,9 +201,10 @@ Las 21 pruebas cubren:
 - reglas de participante, manager y multi-compañía;
 - cron de actividades y render del reporte.
 
-El workflow de GitHub Actions (`/.github/workflows/ci.yml`) ejecuta lint, valida la
-traducción y hace una **instalación limpia** en Odoo 18 + PostgreSQL 16. Odoo 18 carga
-los datos demo por defecto; el workflow no los desactiva.
+El workflow de GitHub Actions (`/.github/workflows/ci.yml`) se ejecuta en la rama
+`18.0`, valida lint y traducción, hace una **instalación limpia sin datos demo** (el
+escenario del App Store) y ejecuta las pruebas. Después valida una segunda instalación
+con datos demo para comprobar `demo/budget_demo.xml`.
 
 ## Decisiones de diseño
 
@@ -231,8 +232,23 @@ project_budget_governance/
 ├── demo/                # Datos demo
 ├── migrations/          # Migraciones versionadas
 ├── i18n/es.po           # Traducción al español
-└── tests/test_budget.py # 21 pruebas
+└── tests/test_budget.py # 24 pruebas
 ```
+
+## Odoo Apps Store
+
+El repositorio está preparado para registrarse en Odoo Apps Store con la rama `18.0`:
+
+- **URL del repositorio:** `ssh://git@github.com/MelissaBeritan/project_budget_governance.git#18.0`
+- **Carpeta del módulo:** `project_budget_governance/`
+- **Icono:** `project_budget_governance/static/description/icon.png` (256 × 256)
+- **Ficha de la tienda:** `project_budget_governance/static/description/index.html`
+- **Licencia:** AGPL-3
+- **Versión:** `18.0.1.4.0`
+
+El repositorio debe ser **público** para que Odoo pueda clonarlo. La guía de registro y
+los metadatos listos para copiar están en
+[`docs/appstore_submission.md`](docs/appstore_submission.md).
 
 ## Límites conocidos
 
@@ -245,4 +261,4 @@ project_budget_governance/
 
 ## Licencia
 
-LGPL-3. Ver [`LICENSE`](LICENSE).
+AGPL-3. Ver [`LICENSE`](LICENSE).

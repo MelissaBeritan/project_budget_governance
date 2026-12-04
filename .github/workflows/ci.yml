@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [18.0, main]
   pull_request:
   workflow_dispatch:
 
@@ -57,6 +57,7 @@ jobs:
             odoo:18.0 odoo \
             -d odoo_test \
             -i project_budget_governance \
+            --without-demo=all \
             --test-enable \
             --test-tags /project_budget_governance \
             --stop-after-init \
@@ -65,3 +66,16 @@ jobs:
             --db_user=odoo \
             --db_password=odoo \
             --log-level=test
+      - name: Install with demo data
+        run: |
+          docker run --rm --network host \
+            -v "$GITHUB_WORKSPACE/project_budget_governance:/mnt/extra-addons/project_budget_governance" \
+            odoo:18.0 odoo \
+            -d odoo_demo \
+            -i project_budget_governance \
+            --stop-after-init \
+            --db_host=127.0.0.1 \
+            --db_port=5432 \
+            --db_user=odoo \
+            --db_password=odoo \
+            --log-level=warn
