@@ -64,6 +64,12 @@ class ProjectBudget(models.Model):
     total_actual = fields.Monetary(
         compute='_compute_totals', store=True, currency_field='currency_id', string='Total Actual'
     )
+    approved_change_amount = fields.Monetary(
+        compute='_compute_totals',
+        store=True,
+        currency_field='currency_id',
+        string='Approved Change Orders',
+    )
     consumed_pct = fields.Float(compute='_compute_totals', store=True, string='Consumed %')
 
     hide_cancel_button = fields.Boolean(compute='_compute_hide_cancel_button')
@@ -94,9 +100,8 @@ class ProjectBudget(models.Model):
     def _compute_totals(self):
         for budget in self:
             approved_changes = budget.change_order_ids.filtered(lambda co: co.state == 'approved')
-            budget.total_planned = sum(budget.line_ids.mapped('planned_amount')) + sum(
-                approved_changes.mapped('amount')
-            )
+            budget.approved_change_amount = sum(approved_changes.mapped('amount'))
+            budget.total_planned = sum(budget.line_ids.mapped('planned_amount')) + budget.approved_change_amount
             budget.total_committed = sum(budget.line_ids.mapped('committed_amount'))
             budget.total_actual = sum(budget.line_ids.mapped('actual_amount'))
             budget.total_available = budget.total_planned - budget.total_committed - budget.total_actual
@@ -124,6 +129,7 @@ class ProjectBudget(models.Model):
                 'total_committed',
                 'total_actual',
                 'total_available',
+                'approved_change_amount',
                 'consumed_pct',
             ]
         )

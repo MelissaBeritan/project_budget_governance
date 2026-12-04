@@ -159,6 +159,7 @@ class TestProjectBudget(TransactionCase):
         change.action_approve()
 
         self.assertEqual(change.state, 'approved')
+        self.assertEqual(budget.approved_change_amount, 200.0)
         self.assertEqual(budget.total_planned, 1200.0)
         self.assertEqual(budget.total_available, 1200.0)
 
@@ -532,8 +533,10 @@ class TestProjectBudget(TransactionCase):
         report = self.env.ref('project_budget_governance.report_project_budget')
         html = self.env['ir.actions.report']._render_qweb_html(report.id, [budget.id])[0]
         self.assertIn(b'Report line', html)
-        self.assertIn(b'Total Planned', html)
-        self.assertIn(b'Deviation Analysis', html)
+        self.assertIn(b'Lines total', html)
+        self.assertIn(b'Total planned', html)
+        self.assertIn(b'Deviation analysis', html)
+        self.assertIn(b'Control policy', html)
 
     def test_rejected_budget_stays_rejected_and_only_submitter_resets(self):
         budget = self._create_budget()

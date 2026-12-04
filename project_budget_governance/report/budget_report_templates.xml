@@ -4,129 +4,290 @@
         <t t-call="web.html_container">
             <t t-foreach="docs" t-as="o">
                 <t t-call="web.external_layout">
-                    <div class="page">
-                        <h2>
-                            <span t-field="o.name"/>
-                        </h2>
-                        <p>
-                            <strong>Project:</strong> <span t-field="o.project_id"/>
-                        </p>
-                        <p>
-                            <strong>From:</strong> <span t-field="o.date_from"/>
-                            <strong>To:</strong> <span t-field="o.date_to"/>
-                        </p>
-                        <p>
-                            <strong>State:</strong> <span t-esc="dict(o._fields['state'].selection).get(o.state)"/>
-                        </p>
+                    <t t-set="consumed" t-value="o.total_committed + o.total_actual"/>
+                    <t t-set="deviation" t-value="o.total_planned - consumed"/>
+                    <t t-set="pct" t-value="o.consumed_pct or 0"/>
+                    <t t-set="bar_pct" t-value="pct if pct &lt; 100 else 100"/>
+                    <t t-set="state_label" t-value="dict(o._fields['state'].selection).get(o.state)"/>
+                    <t t-set="state_bg" t-value="{'draft': '#6B7480', 'submitted': '#1565C0', 'approved': '#2E7D32', 'rejected': '#C62828', 'canceled': '#37474F'}.get(o.state, '#6B7480')"/>
+                    <t t-set="bar_color" t-value="'#C62828' if pct >= 100 else '#B26A00' if pct >= 80 else '#2E7D32'"/>
+                    <t t-set="over_budget" t-value="deviation &lt; 0"/>
+                    <t t-set="lines_planned" t-value="sum(o.line_ids.mapped('planned_amount'))"/>
+                    <t t-set="lines_committed" t-value="sum(o.line_ids.mapped('committed_amount'))"/>
+                    <t t-set="lines_actual" t-value="sum(o.line_ids.mapped('actual_amount'))"/>
+                    <t t-set="lines_available" t-value="sum(o.line_ids.mapped('available_amount'))"/>
 
-                        <table class="table table-sm">
+                    <div class="page" style="font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #2B2233; font-size: 12px; line-height: 1.45;">
+
+                        <!-- ============ cover band ============ -->
+                        <table style="width: 100%; border-collapse: collapse; background-color: #2B2233; color: #FFFFFF;">
+                            <tr>
+                                <td style="padding: 22px 24px 20px 24px; vertical-align: top;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 2.4px; text-transform: uppercase; color: #C9B8C4;">Budget report</div>
+                                    <div style="font-size: 27px; font-weight: bold; letter-spacing: -0.4px; margin-top: 5px;"><span t-field="o.name"/></div>
+                                    <div style="font-size: 13px; color: #E8DFEC; margin-top: 5px;">
+                                        <t t-if="o.project_id"><span t-field="o.project_id"/></t>
+                                        <t t-else="">No project assigned</t>
+                                    </div>
+                                </td>
+                                <td style="padding: 22px 24px 20px 24px; vertical-align: top; text-align: right; width: 34%;">
+                                    <span t-attf-style="display: inline-block; background-color: {{ state_bg }}; color: #FFFFFF; border-radius: 20px; padding: 4px 14px; font-size: 10px; font-weight: bold; letter-spacing: 1.4px; text-transform: uppercase;">
+                                        <t t-esc="state_label"/>
+                                    </span>
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.4px; text-transform: uppercase; color: #C9B8C4; margin-top: 14px;">Budget period</div>
+                                    <div style="font-size: 12px; color: #FFFFFF; margin-top: 2px;">
+                                        <span t-field="o.date_from"/> &#160;&#8211;&#160; <span t-field="o.date_to"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- ============ KPI strip ============ -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 14px; border: 1px solid #E6E2E8;">
+                            <tr>
+                                <td style="width: 25%; padding: 14px 16px; border-right: 1px solid #E6E2E8; vertical-align: top;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #6B7480;">Planned</div>
+                                    <div style="font-size: 17px; font-weight: bold; margin-top: 4px;"><span t-esc="o.currency_id.format(o.total_planned)"/></div>
+                                    <t t-if="o.approved_change_amount">
+                                        <div style="font-size: 9px; color: #8A94A3; margin-top: 2px;">incl. approved change orders</div>
+                                    </t>
+                                </td>
+                                <td style="width: 25%; padding: 14px 16px; border-right: 1px solid #E6E2E8; vertical-align: top;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #6B7480;">Committed</div>
+                                    <div style="font-size: 17px; font-weight: bold; margin-top: 4px; color: #714B67;"><span t-esc="o.currency_id.format(o.total_committed)"/></div>
+                                </td>
+                                <td style="width: 25%; padding: 14px 16px; border-right: 1px solid #E6E2E8; vertical-align: top;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #6B7480;">Actual</div>
+                                    <div style="font-size: 17px; font-weight: bold; margin-top: 4px; color: #017E84;"><span t-esc="o.currency_id.format(o.total_actual)"/></div>
+                                </td>
+                                <td style="width: 25%; padding: 14px 16px; vertical-align: top;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #6B7480;">Available</div>
+                                    <div t-attf-style="font-size: 17px; font-weight: bold; margin-top: 4px; color: {{ '#C62828' if over_budget else '#2E7D32' }};">
+                                        <span t-esc="o.currency_id.format(o.total_available)"/>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- ============ consumption bar ============ -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 16px;">
+                            <tr>
+                                <td style="vertical-align: bottom; padding-bottom: 6px;">
+                                    <div style="font-size: 10px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #6B7480;">Consumption</div>
+                                </td>
+                                <td style="text-align: right; vertical-align: bottom; padding-bottom: 6px;">
+                                    <span t-attf-style="font-size: 20px; font-weight: bold; color: {{ bar_color }};"><t t-esc="round(pct, 1)"/>%</span>
+                                    <span style="font-size: 11px; color: #6B7480;"> of planned</span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <div style="width: 100%; height: 12px; background-color: #EDE7EF; border-radius: 6px;">
+                                        <div t-attf-style="width: {{ bar_pct }}%; height: 12px; background-color: {{ bar_color }}; border-radius: 6px;"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" style="padding-top: 6px; font-size: 9.5px; color: #8A94A3;">
+                                    Alert at <b><t t-esc="int(round(o.company_id.budget_alert_threshold))"/>%</b>
+                                    &#160;&#183;&#160;
+                                    Block at <b><t t-esc="int(round(o.company_id.budget_block_threshold))"/>%</b>
+                                    <t t-if="not o.company_id.budget_block_overrun">&#160;&#183;&#160; blocking disabled</t>
+                                    &#160;&#183;&#160; Committed + actual = <b><t t-esc="o.currency_id.format(consumed)"/></b>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- ============ lines ============ -->
+                        <div style="font-size: 15px; font-weight: bold; margin: 22px 0 8px 0;">Budget lines</div>
+                        <table style="width: 100%; border-collapse: collapse;">
                             <thead>
-                                <tr>
-                                    <th>Line</th>
-                                    <th class="text-end">Planned</th>
-                                    <th class="text-end">Committed</th>
-                                    <th class="text-end">Actual</th>
-                                    <th class="text-end">Available</th>
-                                    <th class="text-end">Consumed Percentage</th>
+                                <tr style="background-color: #F5F2F4;">
+                                    <th style="text-align: left; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Line</th>
+                                    <th style="text-align: right; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Planned</th>
+                                    <th style="text-align: right; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Committed</th>
+                                    <th style="text-align: right; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Actual</th>
+                                    <th style="text-align: right; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Available</th>
+                                    <th style="text-align: right; padding: 8px 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC; width: 15%;">Consumption</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <t t-foreach="o.line_ids" t-as="line">
-                                    <t t-set="line_consumed_pct" t-value="(line.committed_amount + line.actual_amount) / line.planned_amount * 100 if line.planned_amount else 0"></t>
-
-                                    <tr t-att-class="'table-danger' if line_consumed_pct >= 100 else 'table-warning' if 80 &lt;= line_consumed_pct &lt; 100 else ''">
-                                        <td><span t-field="line.name"/></td>
-                                        <td class="text-end"><span t-field="line.planned_amount" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></td>
-                                        <td class="text-end"><span t-field="line.committed_amount" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></td>
-                                        <td class="text-end"><span t-field="line.actual_amount" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></td>
-                                        <td class="text-end"><span t-field="line.available_amount" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></td>
-                                        <td class="text-end">
-                                            <t t-set="line_bar_pct" t-value="line_consumed_pct if line_consumed_pct &lt; 100 else 100"/>
-                                            <div class="progress" style="height: 8px;">
-                                                <div t-attf-class="progress-bar {{ 'bg-danger' if line_consumed_pct >= 100 else 'bg-warning' if line_consumed_pct >= 80 else 'bg-success' }}"
-                                                     t-attf-style="width: {{ line_bar_pct }}%"/>
-                                            </div>
-                                            <small><span t-esc="round(line_consumed_pct, 2)"/>%</small>
-                                        </td>
+                                <t t-if="o.line_ids">
+                                    <t t-foreach="o.line_ids" t-as="line">
+                                        <t t-set="line_consumed_pct" t-value="(line.committed_amount + line.actual_amount) / line.planned_amount * 100 if line.planned_amount else 0"/>
+                                        <t t-set="line_bar_pct" t-value="line_consumed_pct if line_consumed_pct &lt; 100 else 100"/>
+                                        <t t-set="line_bar_color" t-value="'#C62828' if line_consumed_pct >= 100 else '#B26A00' if line_consumed_pct >= 80 else '#2E7D32'"/>
+                                        <tr t-attf-style="background-color: {{ '#FDF4F4' if line_consumed_pct >= 100 else '#FFFBF0' if line_consumed_pct >= 80 else '#FFFFFF' }};">
+                                            <td style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; vertical-align: top;">
+                                                <div style="font-weight: bold;"><span t-field="line.name"/></div>
+                                                <div style="font-size: 10px; color: #8A94A3;">
+                                                    <t t-if="line.analytic_account_id"><span t-field="line.analytic_account_id"/></t>
+                                                    <t t-else="">No analytic account</t>
+                                                </div>
+                                            </td>
+                                            <td style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; text-align: right; vertical-align: top;"><span t-esc="o.currency_id.format(line.planned_amount)"/></td>
+                                            <td style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; text-align: right; vertical-align: top;"><span t-esc="o.currency_id.format(line.committed_amount)"/></td>
+                                            <td style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; text-align: right; vertical-align: top;"><span t-esc="o.currency_id.format(line.actual_amount)"/></td>
+                                            <td t-attf-style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; text-align: right; vertical-align: top; color: {{ '#C62828' if line.available_amount &lt; 0 else '#2E7D32' }}; font-weight: bold;">
+                                                <span t-esc="o.currency_id.format(line.available_amount)"/>
+                                            </td>
+                                            <td style="padding: 9px 8px; border-bottom: 1px solid #EFEBF0; text-align: right; vertical-align: top;">
+                                                <div style="width: 100%; height: 7px; background-color: #EDE7EF; border-radius: 4px;">
+                                                    <div t-attf-style="width: {{ line_bar_pct }}%; height: 7px; background-color: {{ line_bar_color }}; border-radius: 4px;"></div>
+                                                </div>
+                                                <div t-attf-style="font-size: 10px; font-weight: bold; color: {{ line_bar_color }}; margin-top: 3px;"><t t-esc="round(line_consumed_pct, 1)"/>%</div>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <t t-else="">
+                                    <tr>
+                                        <td colspan="6" style="padding: 16px 8px; color: #8A94A3; text-align: center; border-bottom: 1px solid #EFEBF0;">This budget has no lines yet.</td>
                                     </tr>
                                 </t>
                             </tbody>
+                            <tfoot>
+                                <tr style="background-color: #F5F2F4; font-weight: bold;">
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC;">Lines total</td>
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC; text-align: right;"><span t-esc="o.currency_id.format(lines_planned)"/></td>
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC; text-align: right;"><span t-esc="o.currency_id.format(lines_committed)"/></td>
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC; text-align: right;"><span t-esc="o.currency_id.format(lines_actual)"/></td>
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC; text-align: right;"><span t-esc="o.currency_id.format(lines_available)"/></td>
+                                    <td style="padding: 9px 8px; border-top: 1px solid #D9D2DC;"></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <t t-if="o.approved_change_amount">
+                            <div style="font-size: 9.5px; color: #8A94A3; margin-top: 4px;">
+                                Approved change orders add <b><t t-esc="o.currency_id.format(o.approved_change_amount)"/></b> to the total planned.
+                            </div>
+                        </t>
+
+                        <!-- ============ deviation ============ -->
+                        <div style="font-size: 15px; font-weight: bold; margin: 22px 0 8px 0;">Deviation analysis</div>
+                        <table style="width: 100%; border-collapse: collapse;">
+                            <tr>
+                                <td style="width: 62%; vertical-align: top; padding-right: 16px;">
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; color: #6B7480;">Planned lines</td>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold;"><span t-esc="o.currency_id.format(lines_planned)"/></td>
+                                        </tr>
+                                        <t t-if="o.approved_change_amount">
+                                            <tr>
+                                                <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; color: #6B7480;">Approved change orders</td>
+                                                <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold;"><span t-esc="o.currency_id.format(o.approved_change_amount)"/></td>
+                                            </tr>
+                                        </t>
+                                        <tr>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; color: #3E2D4F; font-weight: bold;">Total planned</td>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold;"><span t-esc="o.currency_id.format(o.total_planned)"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; color: #6B7480;">Committed + actual</td>
+                                            <td style="padding: 7px 0; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold;"><span t-esc="o.currency_id.format(consumed)"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; border-bottom: 1px solid #D9D2DC; font-weight: bold;">Deviation</td>
+                                            <td t-attf-style="padding: 8px 0; border-bottom: 1px solid #D9D2DC; text-align: right; font-weight: bold; color: {{ '#C62828' if over_budget else '#2E7D32' }};">
+                                                <span t-esc="o.currency_id.format(deviation)"/>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td style="width: 38%; vertical-align: top;">
+                                    <t t-if="over_budget">
+                                        <div style="border-left: 4px solid #C62828; background-color: #FDF4F4; padding: 12px 14px;">
+                                            <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #C62828;">Over budget</div>
+                                            <div style="font-size: 16px; font-weight: bold; color: #C62828; margin-top: 3px;"><span t-esc="o.currency_id.format(-deviation)"/></div>
+                                            <div style="font-size: 10.5px; color: #6B7480; margin-top: 3px;">above the planned amount</div>
+                                        </div>
+                                    </t>
+                                    <t t-else="">
+                                        <div style="border-left: 4px solid #2E7D32; background-color: #F2F8F2; padding: 12px 14px;">
+                                            <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #2E7D32;">Available</div>
+                                            <div style="font-size: 16px; font-weight: bold; color: #2E7D32; margin-top: 3px;"><span t-esc="o.currency_id.format(deviation)"/></div>
+                                            <div style="font-size: 10.5px; color: #6B7480; margin-top: 3px;">left before the limit</div>
+                                        </div>
+                                    </t>
+                                </td>
+                            </tr>
                         </table>
 
-                        <t t-set="total_consumed" t-value="o.total_committed + o.total_actual"/>
-                        <t t-set="total_deviation" t-value="o.total_planned - total_consumed"/>
-                        <t t-set="total_bar_pct" t-value="o.consumed_pct if o.consumed_pct &lt; 100 else 100"/>
-                        <h3>Deviation Analysis</h3>
-                        <table class="table table-sm">
-                            <thead>
-                                <tr>
-                                    <th>Concept</th>
-                                    <th class="text-end">Amount</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Planned</td>
-                                    <td class="text-end"><span t-esc="o.currency_id.format(o.total_planned)"/></td>
-                                </tr>
-                                <tr>
-                                    <td>Committed + actual</td>
-                                    <td class="text-end"><span t-esc="o.currency_id.format(total_consumed)"/></td>
-                                </tr>
-                                <tr t-att-class="'table-danger' if total_deviation &lt; 0 else ''">
-                                    <td>Deviation (available)</td>
-                                    <td class="text-end"><span t-esc="o.currency_id.format(total_deviation)"/></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <div class="progress" style="height: 18px;">
-                            <div t-attf-class="progress-bar {{ 'bg-danger' if o.consumed_pct >= 100 else 'bg-warning' if o.consumed_pct >= 80 else 'bg-success' }}"
-                                 t-attf-style="width: {{ total_bar_pct }}%"/>
-                        </div>
-                        <p class="text-muted small">
-                            Consumption: <span t-esc="round(o.consumed_pct or 0, 2)"/>%
-                        </p>
-
+                        <!-- ============ change orders ============ -->
                         <t t-if="o.change_order_ids">
-                            <h3>Change Orders</h3>
-                            <table class="table table-sm">
+                            <div style="font-size: 15px; font-weight: bold; margin: 22px 0 8px 0;">Change orders</div>
+                            <table style="width: 100%; border-collapse: collapse;">
                                 <thead>
-                                    <tr>
-                                        <th>Reference</th>
-                                        <th>Description</th>
-                                        <th class="text-end">Amount</th>
-                                        <th>State</th>
+                                    <tr style="background-color: #F5F2F4;">
+                                        <th style="text-align: left; padding: 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Reference</th>
+                                        <th style="text-align: left; padding: 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Description</th>
+                                        <th style="text-align: right; padding: 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">Amount</th>
+                                        <th style="text-align: right; padding: 8px; font-size: 9px; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: #6B7480; border-bottom: 1px solid #D9D2DC;">State</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <t t-foreach="o.change_order_ids" t-as="change">
+                                        <t t-set="change_label" t-value="dict(change._fields['state'].selection).get(change.state)"/>
+                                        <t t-set="change_color" t-value="{'draft': '#6B7480', 'submitted': '#1565C0', 'approved': '#2E7D32', 'rejected': '#C62828', 'canceled': '#37474F'}.get(change.state, '#6B7480')"/>
                                         <tr>
-                                            <td><span t-field="change.name"/></td>
-                                            <td><span t-field="change.description"/></td>
-                                            <td class="text-end"><span t-field="change.amount" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></td>
-                                            <td><span t-esc="dict(change._fields['state'].selection).get(change.state)"/></td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #EFEBF0; font-weight: bold;"><span t-field="change.name"/></td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #EFEBF0; color: #4B4453;"><span t-field="change.description"/></td>
+                                            <td style="padding: 8px; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold;"><span t-esc="o.currency_id.format(change.amount)"/></td>
+                                            <td t-attf-style="padding: 8px; border-bottom: 1px solid #EFEBF0; text-align: right; font-weight: bold; color: {{ change_color }};"><t t-esc="change_label"/></td>
                                         </tr>
                                     </t>
                                 </tbody>
                             </table>
-                            <p class="text-muted small">
-                                Only approved change orders are included in Total Planned.
-                            </p>
+                            <div style="font-size: 9.5px; color: #8A94A3; margin-top: 4px;">Only approved change orders are included in the planned total.</div>
                         </t>
 
-                        <div class="row mt-3">
-                            <div class="col-6">
-                                <p><strong>Total Planned:</strong> <span t-field="o.total_planned" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></p>
-                                <p><strong>Total Committed:</strong> <span t-field="o.total_committed" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></p>
-                                <p><strong>Total Actual:</strong> <span t-field="o.total_actual" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></p>
-                                <p><strong>Total Available:</strong> <span t-field="o.total_available" t-options='{"widget":"monetary", "display_currency": o.currency_id}'/></p>
-                                <p><strong>Consumed %:</strong> <span t-esc="round(o.consumed_pct or 0, 2)"/>%</p>
-                            </div>
-                        </div>
+                        <!-- ============ policy ============ -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 20px; background-color: #F7F4F8; border-left: 4px solid #714B67;">
+                            <tr>
+                                <td style="padding: 12px 14px;">
+                                    <div style="font-size: 9px; font-weight: bold; letter-spacing: 1.2px; text-transform: uppercase; color: #714B67;">Control policy</div>
+                                    <div style="font-size: 11px; color: #4B4453; margin-top: 3px;">
+                                        Warning at <b><t t-esc="int(round(o.company_id.budget_alert_threshold))"/>%</b>
+                                        &#160;&#183;&#160;
+                                        <t t-if="o.company_id.budget_block_overrun">
+                                            operations blocked at <b><t t-esc="int(round(o.company_id.budget_block_threshold))"/>%</b>
+                                        </t>
+                                        <t t-else="">
+                                            overrun blocking is disabled for this company
+                                        </t>
+                                        &#160;&#183;&#160; The rule applies to every user, including managers.
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
 
-                        <div class="row mt-5">
-                            <div class="col-6"><p>Prepared by: ____________________</p></div>
-                            <div class="col-6"><p>Approved by: ____________________</p></div>
+                        <!-- ============ signatures ============ -->
+                        <table style="width: 100%; border-collapse: collapse; margin-top: 34px;">
+                            <tr>
+                                <td style="width: 33%; padding-right: 18px; vertical-align: bottom;">
+                                    <div style="border-top: 1px solid #2B2233; padding-top: 6px; font-size: 10px; color: #6B7480;">Prepared by</div>
+                                    <div style="font-size: 10.5px; color: #2B2233; margin-top: 2px;"><span t-field="o.create_uid"/></div>
+                                </td>
+                                <td style="width: 33%; padding-right: 18px; vertical-align: bottom;">
+                                    <div style="border-top: 1px solid #2B2233; padding-top: 6px; font-size: 10px; color: #6B7480;">Approved by</div>
+                                    <div style="font-size: 10.5px; color: #2B2233; margin-top: 2px;">
+                                        <t t-if="o.approved_by"><span t-field="o.approved_by"/></t>
+                                        <t t-else="">&#160;</t>
+                                    </div>
+                                </td>
+                                <td style="width: 34%; vertical-align: bottom;">
+                                    <div style="border-top: 1px solid #2B2233; padding-top: 6px; font-size: 10px; color: #6B7480;">Date</div>
+                                    <div style="font-size: 10.5px; color: #2B2233; margin-top: 2px;">
+                                        <t t-if="o.date_approval"><span t-field="o.date_approval"/></t>
+                                        <t t-else="">&#160;</t>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+
+                        <div style="margin-top: 18px; border-top: 1px solid #EFEBF0; padding-top: 7px; font-size: 9px; color: #8A94A3; text-align: center;">
+                            <span t-field="o.name"/> &#160;&#183;&#160; <span t-field="o.company_id"/> &#160;&#183;&#160; Budget Governance by Project &#160;&#183;&#160; Odoo 18.0
                         </div>
                     </div>
                 </t>

@@ -16,18 +16,16 @@
             <field name="arch" type="xml">
                 <list>
                     <field name="name"/>
-                    <field name="budget_id"/>
+                    <field name="budget_id" string="Budget"/>
                     <field name="amount" sum="Total"/>
-                    <field name="currency_id"/>
                     <field name="state" widget="badge"
                            decoration-success="state == 'approved'"
                            decoration-info="state == 'submitted'"
                            decoration-danger="state == 'rejected'"
                            decoration-muted="state == 'canceled'"/>
-                    <field name="requested_by"/>
-                    <field name="date_request"/>
-                    <field name="rejected_by"/>
-                    <field name="date_rejected"/>
+                    <field name="requested_by" string="Requested by"/>
+                    <field name="date_request" string="Date"/>
+                    <field name="currency_id" column_invisible="1"/>
                 </list>
             </field>
         </record>
