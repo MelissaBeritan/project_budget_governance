@@ -216,9 +216,7 @@ class ProjectBudgetChangeOrder(models.Model):
             if submitter != self.env.user and not self.env.user.has_group(
                 'project_budget_governance.group_budget_manager'
             ):
-                raise UserError(
-                    _('Only the user who submitted the change order or a manager can reset it to draft.')
-                )
+                raise UserError(_('Only the user who submitted the change order or a manager can reset it to draft.'))
             order.state = 'draft'
             order.date_submitted = False
             order.date_rejected = False
@@ -237,7 +235,9 @@ class ProjectBudgetChangeOrder(models.Model):
                 raise UserError(_('This change order is read-only. Reset it to draft to edit it.'))
             if order.state in ('approved', 'canceled') and protected.intersection(vals):
                 raise UserError(
-                    _('An approved or canceled change order cannot be modified. '
-                      'Create a reduction change order instead.')
+                    _(
+                        'An approved or canceled change order cannot be modified. '
+                        'Create a reduction change order instead.'
+                    )
                 )
         return super().write(vals)

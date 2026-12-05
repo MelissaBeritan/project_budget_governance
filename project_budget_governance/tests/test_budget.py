@@ -566,9 +566,7 @@ class TestProjectBudget(TransactionCase):
         self.assertTrue(budget.date_rejected)
         self.assertEqual(budget.rejection_reason, 'Scope not approved by the client')
         self.assertTrue(
-            budget.message_ids.filtered(
-                lambda message: 'Scope not approved by the client' in (message.body or '')
-            )
+            budget.message_ids.filtered(lambda message: 'Scope not approved by the client' in (message.body or ''))
         )
 
         with self.assertRaises(UserError):
@@ -631,9 +629,7 @@ class TestProjectBudget(TransactionCase):
         self.assertTrue(order.date_rejected)
         self.assertEqual(order.rejection_reason, 'The vendor quote is too high')
         self.assertTrue(
-            order.message_ids.filtered(
-                lambda message: 'The vendor quote is too high' in (message.body or '')
-            )
+            order.message_ids.filtered(lambda message: 'The vendor quote is too high' in (message.body or ''))
         )
 
         with self.assertRaises(UserError):
@@ -806,17 +802,13 @@ class TestProjectBudget(TransactionCase):
         budget.with_user(submitter).action_submit()
 
         with self.assertRaises(UserError):
-            budget.with_user(submitter).write(
-                {'date_to': date.today() + timedelta(days=60)}
-            )
+            budget.with_user(submitter).write({'date_to': date.today() + timedelta(days=60)})
         with self.assertRaises(UserError):
             budget.line_ids.with_user(submitter).write({'planned_amount': 2000.0})
 
         budget.with_user(submitter).action_reset_draft()
         self.assertEqual(budget.state, 'draft')
-        budget.with_user(submitter).write(
-            {'date_to': date.today() + timedelta(days=60)}
-        )
+        budget.with_user(submitter).write({'date_to': date.today() + timedelta(days=60)})
         self.assertEqual(budget.date_to, date.today() + timedelta(days=60))
 
     def test_configuration_menu_opens_module_settings(self):

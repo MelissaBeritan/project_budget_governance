@@ -14,8 +14,7 @@ class ProjectBudgetRejectWizard(models.TransientModel):
     reason = fields.Text(
         string='Rejection Reason',
         required=True,
-        help='Explain why the proposal is rejected. The reason is stored on the '
-        'record and posted in the chatter.',
+        help='Explain why the proposal is rejected. The reason is stored on the record and posted in the chatter.',
     )
 
     @api.depends('res_model', 'res_id')
