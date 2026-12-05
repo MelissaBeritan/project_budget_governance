@@ -9,6 +9,7 @@
             <field name="project_id" ref="demo_project_budget"/>
             <field name="date_from" eval="(DateTime.today() - relativedelta(months=1)).date()"/>
             <field name="date_to" eval="(DateTime.today() + relativedelta(months=2)).date()"/>
+            <field name="approver_ids" eval="[(4, ref('base.user_admin'))]"/>
             <field name="state">draft</field>
         </record>
 

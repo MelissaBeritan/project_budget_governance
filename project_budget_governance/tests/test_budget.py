@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests.common import TransactionCase, tagged
 
 
@@ -65,6 +65,7 @@ class TestProjectBudget(TransactionCase):
         analytic=None,
         planned=1000.0,
         project=None,
+        approvers=None,
     ):
         today = date.today()
         budget = self.env['project.budget'].create(
@@ -74,6 +75,9 @@ class TestProjectBudget(TransactionCase):
                 'date_to': date_to or (today + timedelta(days=30)),
             }
         )
+        if approvers is None:
+            approvers = [self.env.ref('base.user_admin')]
+        budget.approver_ids = [(6, 0, [user.id for user in approvers])]
         self.env['project.budget.line'].create(
             {
                 'budget_id': budget.id,
@@ -539,21 +543,34 @@ class TestProjectBudget(TransactionCase):
         self.assertIn(b'Control policy', html)
 
     def test_rejected_budget_stays_rejected_and_only_submitter_resets(self):
-        budget = self._create_budget()
-        budget.action_submit()
-        self.env.user.groups_id = [(4, self.manager_group.id)]
-        budget.action_reject()
-
-        self.assertEqual(budget.state, 'rejected')
-        self.assertEqual(budget.rejected_by, self.env.user)
-        self.assertTrue(budget.date_rejected)
-
         other = self._create_internal_user(
             'Other Budget User',
             'other_budget_reset',
             [self.base_user_group.id, self.user_group.id],
         )
+        budget = self._create_budget()
         budget.participant_ids = [(4, other.partner_id.id)]
+        budget.action_submit()
+
+        wizard = self.env['project.budget.reject.wizard'].create(
+            {
+                'res_model': 'project.budget',
+                'res_id': budget.id,
+                'reason': 'Scope not approved by the client',
+            }
+        )
+        wizard.action_confirm()
+
+        self.assertEqual(budget.state, 'rejected')
+        self.assertEqual(budget.rejected_by, self.env.user)
+        self.assertTrue(budget.date_rejected)
+        self.assertEqual(budget.rejection_reason, 'Scope not approved by the client')
+        self.assertTrue(
+            budget.message_ids.filtered(
+                lambda message: 'Scope not approved by the client' in (message.body or '')
+            )
+        )
+
         with self.assertRaises(UserError):
             budget.with_user(other).action_reset_draft()
 
@@ -561,11 +578,35 @@ class TestProjectBudget(TransactionCase):
         self.assertEqual(budget.state, 'draft')
         self.assertFalse(budget.rejected_by)
         self.assertFalse(budget.date_rejected)
+        self.assertFalse(budget.rejection_reason)
 
-    def test_rejected_change_order_stays_rejected_and_only_submitter_resets(self):
+    def test_rejection_requires_a_reason(self):
         budget = self._create_budget()
         budget.action_submit()
-        self.env.user.groups_id = [(4, self.manager_group.id)]
+
+        with self.assertRaises(UserError):
+            budget.action_reject_with_reason('   ')
+        self.assertEqual(budget.state, 'submitted')
+        self.assertFalse(budget.rejection_reason)
+
+    def test_reject_button_opens_the_wizard(self):
+        budget = self._create_budget()
+        budget.action_submit()
+
+        action = budget.action_reject()
+        self.assertEqual(action['res_model'], 'project.budget.reject.wizard')
+        self.assertEqual(action['context']['default_res_model'], 'project.budget')
+        self.assertEqual(action['context']['default_res_id'], budget.id)
+
+    def test_rejected_change_order_stays_rejected_and_only_submitter_resets(self):
+        other = self._create_internal_user(
+            'Other Order User',
+            'other_order_reset',
+            [self.base_user_group.id, self.user_group.id],
+        )
+        budget = self._create_budget()
+        budget.participant_ids = [(4, other.partner_id.id)]
+        budget.action_submit()
         budget.action_approve()
         order = self.env['project.budget.change.order'].create(
             {
@@ -575,18 +616,26 @@ class TestProjectBudget(TransactionCase):
             }
         )
         order.action_submit()
-        order.action_reject()
+
+        wizard = self.env['project.budget.reject.wizard'].create(
+            {
+                'res_model': 'project.budget.change.order',
+                'res_id': order.id,
+                'reason': 'The vendor quote is too high',
+            }
+        )
+        wizard.action_confirm()
 
         self.assertEqual(order.state, 'rejected')
         self.assertEqual(order.rejected_by, self.env.user)
         self.assertTrue(order.date_rejected)
-
-        other = self._create_internal_user(
-            'Other Order User',
-            'other_order_reset',
-            [self.base_user_group.id, self.user_group.id],
+        self.assertEqual(order.rejection_reason, 'The vendor quote is too high')
+        self.assertTrue(
+            order.message_ids.filtered(
+                lambda message: 'The vendor quote is too high' in (message.body or '')
+            )
         )
-        budget.participant_ids = [(4, other.partner_id.id)]
+
         with self.assertRaises(UserError):
             order.with_user(other).action_reset_draft()
 
@@ -594,6 +643,181 @@ class TestProjectBudget(TransactionCase):
         self.assertEqual(order.state, 'draft')
         self.assertFalse(order.rejected_by)
         self.assertFalse(order.date_rejected)
+        self.assertFalse(order.rejection_reason)
+
+    def test_only_assigned_approvers_can_approve_a_budget(self):
+        approver = self._create_internal_user(
+            'Assigned Approver',
+            'assigned_approver',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        other_manager = self._create_internal_user(
+            'Other Manager',
+            'other_manager',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        budget = self._create_budget(approvers=[approver])
+        budget.action_submit()
+
+        budget.with_user(approver).invalidate_recordset(['can_approve'])
+        self.assertTrue(budget.with_user(approver).can_approve)
+        budget.with_user(other_manager).invalidate_recordset(['can_approve'])
+        self.assertFalse(budget.with_user(other_manager).can_approve)
+        with self.assertRaises(UserError):
+            budget.with_user(other_manager).action_approve()
+
+        budget.with_user(approver).action_approve()
+        self.assertEqual(budget.state, 'approved')
+        self.assertEqual(budget.approved_by, approver)
+
+    def test_submitter_cannot_approve_own_proposal(self):
+        submitter = self._create_internal_user(
+            'Budget Submitter',
+            'budget_submitter',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        budget = self._create_budget(approvers=[submitter])
+        budget.with_user(submitter).action_submit()
+
+        budget.with_user(submitter).invalidate_recordset(['can_approve'])
+        self.assertFalse(budget.with_user(submitter).can_approve)
+        with self.assertRaises(UserError):
+            budget.with_user(submitter).action_approve()
+
+        # The administrator remains the safety valve.
+        budget.action_approve()
+        self.assertEqual(budget.state, 'approved')
+
+    def test_change_order_uses_the_budget_approvers(self):
+        approver = self._create_internal_user(
+            'Order Approver',
+            'order_approver',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        other_manager = self._create_internal_user(
+            'Order Other Manager',
+            'order_other_manager',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        budget = self._create_budget(approvers=[approver])
+        budget.state = 'approved'
+        order = self.env['project.budget.change.order'].create(
+            {
+                'budget_id': budget.id,
+                'description': 'Approver routing',
+                'amount': 100.0,
+            }
+        )
+        order.action_submit()
+
+        order.with_user(approver).invalidate_recordset(['can_approve'])
+        self.assertTrue(order.with_user(approver).can_approve)
+        order.with_user(other_manager).invalidate_recordset(['can_approve'])
+        self.assertFalse(order.with_user(other_manager).can_approve)
+        with self.assertRaises(UserError):
+            order.with_user(other_manager).action_approve()
+
+        order.with_user(approver).action_approve()
+        self.assertEqual(order.state, 'approved')
+        self.assertEqual(order.approved_by, approver)
+
+    def test_only_admin_can_assign_approvers(self):
+        manager = self._create_internal_user(
+            'Approver Assigner',
+            'approver_assigner',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        budget = self._create_budget()
+
+        with self.assertRaises(UserError):
+            budget.with_user(manager).write({'approver_ids': [(6, 0, [manager.id])]})
+        with self.assertRaises(UserError):
+            self.env['project.budget'].with_user(manager).create(
+                {
+                    'date_from': date.today(),
+                    'date_to': date.today() + timedelta(days=30),
+                    'approver_ids': [(6, 0, [manager.id])],
+                }
+            )
+
+    def test_approvers_must_be_budget_managers(self):
+        plain_user = self._create_internal_user(
+            'Plain Budget User',
+            'plain_budget_user',
+            [self.base_user_group.id, self.user_group.id],
+        )
+        budget = self._create_budget()
+
+        with self.assertRaises(ValidationError):
+            budget.write({'approver_ids': [(6, 0, [plain_user.id])]})
+
+    def test_company_default_approvers_are_applied(self):
+        approver = self._create_internal_user(
+            'Default Approver',
+            'default_approver',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        self.env.company.budget_default_approver_ids = [(6, 0, [approver.id])]
+        budget = self.env['project.budget'].create(
+            {
+                'date_from': date.today(),
+                'date_to': date.today() + timedelta(days=30),
+            }
+        )
+        self.assertEqual(budget.approver_ids, approver)
+
+    def test_settings_can_assign_default_approvers(self):
+        approver = self._create_internal_user(
+            'Settings Approver',
+            'settings_approver',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        settings = self.env['res.config.settings'].create(
+            {
+                'budget_default_approver_ids': [(6, 0, [approver.id])],
+            }
+        )
+        settings.execute()
+        self.assertEqual(self.env.company.budget_default_approver_ids, approver)
+
+    def test_total_planned_can_be_entered_on_an_empty_proposal(self):
+        budget = self.env['project.budget'].create(
+            {
+                'date_from': date.today(),
+                'date_to': date.today() + timedelta(days=30),
+            }
+        )
+        self.assertTrue(budget.can_edit_total)
+        budget.total_planned = 1500.0
+
+        self.assertEqual(budget.total_planned, 1500.0)
+        self.assertEqual(len(budget.line_ids), 1)
+        self.assertEqual(budget.line_ids.name, 'General')
+        self.assertEqual(budget.line_ids.planned_amount, 1500.0)
+        self.assertFalse(budget.can_edit_total)
+
+    def test_submitted_proposal_is_read_only_until_reset(self):
+        submitter = self._create_internal_user(
+            'Proposal Submitter',
+            'proposal_submitter',
+            [self.base_user_group.id, self.manager_group.id],
+        )
+        budget = self._create_budget(approvers=[self.env.ref('base.user_admin')])
+        budget.with_user(submitter).action_submit()
+
+        with self.assertRaises(UserError):
+            budget.with_user(submitter).write(
+                {'date_to': date.today() + timedelta(days=60)}
+            )
+        with self.assertRaises(UserError):
+            budget.line_ids.with_user(submitter).write({'planned_amount': 2000.0})
+
+        budget.with_user(submitter).action_reset_draft()
+        self.assertEqual(budget.state, 'draft')
+        budget.with_user(submitter).write(
+            {'date_to': date.today() + timedelta(days=60)}
+        )
+        self.assertEqual(budget.date_to, date.today() + timedelta(days=60))
 
     def test_configuration_menu_opens_module_settings(self):
         action = self.env.ref('project_budget_governance.action_budget_config_settings')
@@ -603,3 +827,4 @@ class TestProjectBudget(TransactionCase):
         self.assertEqual(action.res_model, 'res.config.settings')
         self.assertEqual(menu.action, action)
         self.assertEqual(menu.parent_id, parent)
+        self.assertIn(self.env.ref('base.group_system'), parent.groups_id)

@@ -2,6 +2,27 @@
 
 Todas las versiones siguen el esquema de Odoo `18.0.x.y.z`.
 
+## 18.0.1.7.0 — 2026-12-05
+
+- **Motivo de rechazo obligatorio:** presupuestos y órdenes de cambio se rechazan desde
+  un asistente (`project.budget.reject.wizard`). El motivo se guarda en
+  `rejection_reason`, se publica en el chatter y se borra al restablecer a borrador.
+- **Aprobadores por propuesta:** cada presupuesto define quién puede aprobarlo o
+  rechazarlo. Solo los aprobadores asignados (o un administrador como válvula de
+  seguridad) pueden hacerlo; nadie puede aprobar su propia propuesta.
+- **Aprobadores por defecto por compañía** en Ajustes, heredados por las propuestas
+  nuevas. La asignación de aprobadores es exclusiva del administrador.
+- **Importe editable en la propuesta:** el total planificado se puede escribir mientras
+  no haya líneas; al guardar se crea la línea **General**. Con líneas, se edita desde
+  ellas.
+- **Menús separados:** **Budget Proposals** (`draft`, `submitted`, `rejected`) y
+  **Budgets** (`approved`, `canceled`), como en Compras. Las propuestas enviadas son de
+  solo lectura y se editan tras **Reset to Draft**.
+- Filtros **Awaiting my approval** en propuestas y órdenes de cambio.
+- Configuración del módulo visible solo para el administrador.
+- 38 pruebas automatizadas en verde, incluyendo motivo de rechazo, aprobadores,
+  autoaprobación, importe editable y solo lectura.
+
 ## 18.0.1.6.0 — 2026-12-04
 
 - Reporte PDF rediseñado: cabecera, tira de KPIs, barra de consumo, tabla de líneas

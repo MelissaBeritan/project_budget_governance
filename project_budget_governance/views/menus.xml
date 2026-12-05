@@ -2,10 +2,17 @@
 <odoo>
         <menuitem id="menu_budget_root" name="Budget Governance" sequence="140"
                     groups="project_budget_governance.group_budget_manager,project_budget_governance.group_budget_user,base.group_system"/>
-        <menuitem id="menu_project_budget"
-            name="Project Budget"
+        <menuitem id="menu_budget_proposal"
+            name="Budget Proposals"
             parent="menu_budget_root"
-            action="project_budget_view_action"/>
+            action="project_budget_proposal_action"
+            sequence="10"/>
+
+        <menuitem id="menu_project_budget"
+            name="Budgets"
+            parent="menu_budget_root"
+            action="project_budget_approved_action"
+            sequence="11"/>
 
         <menuitem id="menu_project_budget_line"
             name="Budget Lines"

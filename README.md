@@ -3,7 +3,7 @@
 [![CI](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml/badge.svg)](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml)
 [![Odoo](https://img.shields.io/badge/Odoo-18.0-875A7B)](https://www.odoo.com/)
 [![License: AGPL-3](https://img.shields.io/badge/License-AGPL--3-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
+[![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
 
 <img src="project_budget_governance/static/description/icon.png" alt="Budget Governance icon" width="96" align="right"/>
 
@@ -28,9 +28,20 @@ multi-company security, alerts and reporting into a single flow.
 
 ## Features
 
-- **Budgets by project and period** (`project.budget`) with states
-  `draft → submitted → approved → rejected → canceled`. A rejected budget keeps its
-  state; the user who submitted it (or a manager) can reset it to draft.
+- **Budget proposals and budgets by project and period** (`project.budget`) with
+  states `draft → submitted → approved → rejected → canceled`. The menu separates
+  **Budget Proposals** (`draft`, `submitted`, `rejected`) from **Budgets**
+  (`approved`, `canceled`). Submitted proposals are read-only until **Reset to Draft**.
+- **Rejection with a mandatory reason**: a wizard stores the reason in
+  `rejection_reason`, posts it in the chatter and clears it on reset. Rejected records
+  stay rejected and show a red badge.
+- **Per-proposal approvers**: only the users assigned to a proposal can approve or
+  reject it (system administrators remain a safety valve). Nobody can approve their own
+  proposal. Administrators assign approvers; new proposals inherit the company default
+  approvers configured in Settings.
+- **Editable proposal amount**: enter the total planned amount on an empty proposal and
+  the module creates a **General** line. Once lines exist, the total is edited through
+  them.
 - **Lines by analytic account** (`project.budget.line`) with planned, committed, actual
   and available amounts.
 - **Stored totals** (`store=True`) for sorting and grouping, refreshed by purchase and
@@ -40,7 +51,8 @@ multi-company security, alerts and reporting into a single flow.
 - **Actual** from posted vendor bills and refunds, using the signed `balance`.
 - **Configurable overrun blocking** when confirming orders, posting bills or editing
   confirmed/posted lines. Refunds are never blocked.
-- **Change orders** with approval, rejection, reset and locked approved lines.
+- **Change orders** with approval, rejection (with reason), reset and locked approved
+  lines. Change orders inherit the budget approvers.
 - **Rejected budgets and change orders** stay in `rejected` (red badge); only the
   submitter or a manager can reset them to draft.
 - **Multi-company security**: users see budgets from their company where they are
@@ -49,7 +61,7 @@ multi-company security, alerts and reporting into a single flow.
 - **PDF report** with a KPI strip, consumption bar, lines with totals, deviation
   analysis, change orders, control policy and signatures.
 - **Automatic activities** when the alert or block threshold is reached.
-- **Demo data**, **Spanish translation** and **27 automated tests**.
+- **Demo data**, **Spanish translation** and **38 automated tests**.
 - **Migrations** for existing databases (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`,
   `18.0.1.4.0`).
 
@@ -202,7 +214,7 @@ odoo-bin -d <database> \
 make docker-test
 ```
 
-The 27 tests cover:
+The 38 tests cover:
 
 - totals, approved change orders and locked lines;
 - committed amounts, bills and refunds;
@@ -211,7 +223,11 @@ The 27 tests cover:
 - period filtering;
 - analytic distribution with accounts from the same plan and from different plans;
 - participant, manager and multi-company rules;
-- rejected budgets and change orders, including who may reset them to draft;
+- rejected budgets and change orders, including the mandatory reason and who may
+  reset them to draft;
+- assigned approvers, self-approval prevention, default approvers and admin-only
+  assignment;
+- the editable proposal amount, submitted read-only rules and line guards;
 - the configuration menu, the activity cron and report rendering.
 
 The GitHub Actions workflow (`/.github/workflows/ci.yml`) runs on the `18.0` branch,
@@ -245,7 +261,7 @@ project_budget_governance/
 ├── demo/                # Demo data
 ├── migrations/          # Versioned migrations
 ├── i18n/es.po           # Spanish translation
-└── tests/test_budget.py # 27 tests
+└── tests/test_budget.py # 38 tests
 ```
 
 ## Known limits
