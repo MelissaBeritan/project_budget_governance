@@ -54,7 +54,7 @@ jobs:
           exit 1
       - name: Install module on a clean database and run tests
         run: |
-          set -o pipefail
+          set +e
           docker run --rm --network host \
             -v "$GITHUB_WORKSPACE/project_budget_governance:/mnt/extra-addons/project_budget_governance" \
             odoo:18.0 odoo \
@@ -70,10 +70,11 @@ jobs:
             --db_port=5432 \
             --db_user=odoo \
             --db_password=odoo \
-            --log-level=test 2>&1 | tee /tmp/odoo-test.log
-          status=${PIPESTATUS[0]}
+            --log-level=test > /tmp/odoo-test.log 2>&1
+          status=$?
+          tail -60 /tmp/odoo-test.log
           if [ "$status" -ne 0 ]; then
-            echo "::error title=Odoo test failure::$(tail -8 /tmp/odoo-test.log | tr '\n' ' ' | cut -c1-4000)"
+            echo "::error title=Odoo test failure::$(grep -E 'ERROR|CRITICAL|Traceback|error' /tmp/odoo-test.log | tail -6 | tr '\n' ' ' | cut -c1-4000)"
           fi
           exit "$status"
       - name: Install with demo data
