@@ -60,6 +60,9 @@ jobs:
         run: |
           set +e
           docker run --rm --network host \
+            -e HOST=127.0.0.1 \
+            -e USER=odoo \
+            -e PASSWORD=odoo \
             -v "$GITHUB_WORKSPACE/project_budget_governance:/mnt/extra-addons/project_budget_governance" \
             odoo:18.0 odoo \
             -d odoo_test \
@@ -70,10 +73,6 @@ jobs:
             --stop-after-init \
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             --data-dir=/tmp/odoo-data \
-            --db_host=127.0.0.1 \
-            --db_port=5432 \
-            --db_user=odoo \
-            --db_password=odoo \
             --log-level=test > /tmp/odoo-test.log 2>&1
           status=$?
           tail -60 /tmp/odoo-test.log
@@ -100,6 +99,9 @@ jobs:
       - name: Install with demo data
         run: |
           docker run --rm --network host \
+            -e HOST=127.0.0.1 \
+            -e USER=odoo \
+            -e PASSWORD=odoo \
             -v "$GITHUB_WORKSPACE/project_budget_governance:/mnt/extra-addons/project_budget_governance" \
             odoo:18.0 odoo \
             -d odoo_demo \
@@ -107,8 +109,4 @@ jobs:
             --stop-after-init \
             --addons-path=/mnt/extra-addons,/usr/lib/python3/dist-packages/odoo/addons \
             --data-dir=/tmp/odoo-data \
-            --db_host=127.0.0.1 \
-            --db_port=5432 \
-            --db_user=odoo \
-            --db_password=odoo \
             --log-level=warn
