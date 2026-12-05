@@ -1,8 +1,9 @@
 # Budget Governance by Project
 
+[![CI](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml/badge.svg)](https://github.com/MelissaBeritan/project_budget_governance/actions/workflows/ci.yml)
 [![Odoo](https://img.shields.io/badge/Odoo-18.0-875A7B)](https://www.odoo.com/)
 [![License: AGPL-3](https://img.shields.io/badge/License-AGPL--3-blue.svg)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
+[![Tests](https://img.shields.io/badge/tests-38%20passing-brightgreen)](project_budget_governance/tests/test_budget.py)
 
 <img src="project_budget_governance/static/description/icon.png" alt="Budget Governance icon" width="96" align="right"/>
 
@@ -12,10 +13,6 @@ budget reaches its limit.
 
 It is not a budget CRUD: it connects purchases, vendor invoicing, analytic accounting,
 multi-company security, alerts and reporting into a single flow.
-
-> **Branch `18.0`:** contains only the module and its minimal documentation. The full
-> portfolio documentation, CI, Docker setup and architecture notes live on the
-> [`main`](https://github.com/MelissaBeritan/project_budget_governance/tree/main) branch.
 
 ## What it solves
 
@@ -31,9 +28,20 @@ multi-company security, alerts and reporting into a single flow.
 
 ## Features
 
-- **Budgets by project and period** (`project.budget`) with states
-  `draft → submitted → approved → rejected → canceled`. A rejected budget keeps its
-  state; the user who submitted it (or a manager) can reset it to draft.
+- **Budget proposals and budgets by project and period** (`project.budget`) with
+  states `draft → submitted → approved → rejected → canceled`. The menu separates
+  **Budget Proposals** (`draft`, `submitted`, `rejected`) from **Budgets**
+  (`approved`, `canceled`). Submitted proposals are read-only until **Reset to Draft**.
+- **Rejection with a mandatory reason**: a wizard stores the reason in
+  `rejection_reason`, posts it in the chatter and clears it on reset. Rejected records
+  stay rejected and show a red badge.
+- **Per-proposal approvers**: only the users assigned to a proposal can approve or
+  reject it (system administrators remain a safety valve). Nobody can approve their own
+  proposal. Administrators assign approvers; new proposals inherit the company default
+  approvers configured in Settings.
+- **Editable proposal amount**: enter the total planned amount on an empty proposal and
+  the module creates a **General** line. Once lines exist, the total is edited through
+  them.
 - **Lines by analytic account** (`project.budget.line`) with planned, committed, actual
   and available amounts.
 - **Stored totals** (`store=True`) for sorting and grouping, refreshed by purchase and
@@ -43,7 +51,8 @@ multi-company security, alerts and reporting into a single flow.
 - **Actual** from posted vendor bills and refunds, using the signed `balance`.
 - **Configurable overrun blocking** when confirming orders, posting bills or editing
   confirmed/posted lines. Refunds are never blocked.
-- **Change orders** with approval, rejection, reset and locked approved lines.
+- **Change orders** with approval, rejection (with reason), reset and locked approved
+  lines. Change orders inherit the budget approvers.
 - **Rejected budgets and change orders** stay in `rejected` (red badge); only the
   submitter or a manager can reset them to draft.
 - **Multi-company security**: users see budgets from their company where they are
@@ -52,35 +61,78 @@ multi-company security, alerts and reporting into a single flow.
 - **PDF report** with a KPI strip, consumption bar, lines with totals, deviation
   analysis, change orders, control policy and signatures.
 - **Automatic activities** when the alert or block threshold is reached.
-- **Demo data**, **Spanish translation** and **27 automated tests**.
+- **Demo data**, **Spanish translation** and **38 automated tests**.
 - **Migrations** for existing databases (`18.0.1.1.0`, `18.0.1.2.0`, `18.0.1.3.0`,
   `18.0.1.4.0`).
 
-## Requirements
+## Architecture
 
-- Odoo 18.0.
-- Standard modules: `project`, `purchase`, `account`, `analytic`, `mail` and `web`.
-- No external Python dependencies.
-
-## Installation
-
-```bash
-git clone --branch 18.0 https://github.com/MelissaBeritan/project_budget_governance.git
-odoo-bin -d <database> \
-  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
-  -i project_budget_governance --stop-after-init
+```mermaid
+flowchart LR
+    PO[Purchase orders] -->|confirm / edit / delete| Hooks[Extended models]
+    AM[Vendor bills and refunds] -->|post / cancel / edit| Hooks
+    Hooks -->|recompute affected accounts only| Budget[project.budget]
+    Budget --> Cockpit[OWL cockpit]
+    Budget --> Report[PDF report]
+    Cron[Daily cron] -->|safety net| Budget
+    Cron --> Activities[Activities]
+    Settings[Per-company settings] --> Budget
 ```
 
-Odoo 18 loads demo data by default when installing; use `--without-demo=all` if you do
-not want it.
+The hooks live in `purchase.order`, `purchase.order.line`, `account.move` and
+`account.move.line`. They invalidate the affected lines, recompute the stored totals and,
+when applicable, validate the block threshold.
 
-To upgrade an already installed module:
+## Data model
 
-```bash
-odoo-bin -d <database> \
-  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
-  -u project_budget_governance --stop-after-init
+```mermaid
+erDiagram
+    PROJECT ||--o{ PROJECT_BUDGET : has
+    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_LINE : contains
+    PROJECT_BUDGET ||--o{ PROJECT_BUDGET_CHANGE_ORDER : requests
+    ACCOUNT_ANALYTIC_ACCOUNT ||--o{ PROJECT_BUDGET_LINE : classifies
+    RES_COMPANY ||--o{ PROJECT_BUDGET : owns
+
+    PROJECT_BUDGET {
+        char name
+        date date_from
+        date date_to
+        selection state
+        monetary total_planned
+        monetary total_committed
+        monetary total_actual
+        monetary total_available
+        float consumed_pct
+    }
+    PROJECT_BUDGET_LINE {
+        char name
+        monetary planned_amount
+        monetary committed_amount
+        monetary actual_amount
+        monetary available_amount
+    }
+    PROJECT_BUDGET_CHANGE_ORDER {
+        text description
+        monetary amount
+        selection state
+    }
 ```
+
+## Security
+
+| Role | Scope | Can |
+|---|---|---|
+| **Budget User** | Own company **and** budgets where the user is a participant | Create/edit budgets and change orders; cannot delete |
+| **Budget Manager** | Whole company | All of the above plus approve, reject, cancel and delete |
+| **Settings** | System administrator | Configure thresholds and blocking per company |
+
+The company and participant rule lives in a **single** rule with `AND`. In Odoo 18 group
+rules are combined with `OR`; splitting them would widen access instead of restricting
+it.
+
+A rejected budget or change order keeps its `rejected` state. Only the user who submitted
+it or a manager can reset it to draft; everyone else can read the rejection but cannot
+reopen it.
 
 ## Configuration
 
@@ -101,6 +153,42 @@ To enter the **analytic distribution** on purchase order lines, users need the s
 **Analytic Accounting** group (`analytic.group_analytic_accounting`). Odoo 18 provides
 the field; this module reads it to update the budget.
 
+## Quick installation with Docker
+
+```bash
+git clone https://github.com/MelissaBeritan/project_budget_governance.git
+cd project_budget_governance
+cp .env.example .env   # optional: change credentials and port
+docker compose up -d
+```
+
+Open <http://localhost:8069> (or the `ODOO_PORT` value in `.env`) and create a database,
+or use the `odoo` database that the service installs with the module and demo data. To
+follow the logs:
+
+```bash
+docker compose logs -f odoo
+```
+
+## Installation from source
+
+```bash
+odoo-bin -d <database> \
+  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
+  -i project_budget_governance --stop-after-init
+```
+
+Odoo 18 loads demo data by default when installing; use `--without-demo=all` if you do
+not want it.
+
+To upgrade an already installed module:
+
+```bash
+odoo-bin -d <database> \
+  --addons-path=<odoo_addons>,/path/to/project_budget_governance \
+  -u project_budget_governance --stop-after-init
+```
+
 ## Usage
 
 1. Go to **Budget Governance → Project Budget** and create a budget.
@@ -113,48 +201,77 @@ the field; this module reads it to update the budget.
 7. If consumption reaches the block threshold, Odoo prevents further operations until
    an approved change order increases the budget.
 
-## Security
-
-| Role | Scope | Can |
-|---|---|---|
-| **Budget User** | Own company **and** budgets where the user is a participant | Create/edit budgets and change orders; cannot delete |
-| **Budget Manager** | Whole company | All of the above plus approve, reject, cancel and delete |
-| **Settings** | System administrator | Configure thresholds and blocking per company |
-
-The company and participant conditions live in a **single** rule with `AND`. In Odoo 18
-group rules are combined with `OR`; splitting them would widen access instead of
-restricting it.
-
-A rejected budget or change order keeps its `rejected` state. Only the user who submitted
-it or a manager can reset it to draft; everyone else can read the rejection but cannot
-reopen it.
-
-## Tests
+## Tests and CI
 
 ```bash
+# Local
 odoo-bin -d <database> \
   --addons-path=<odoo_addons>,/path/to/project_budget_governance \
   -u project_budget_governance --test-enable \
   --test-tags /project_budget_governance --stop-after-init
+
+# Docker, clean database (Odoo 18 loads demo data by default)
+make docker-test
 ```
 
-The 27 tests cover totals, change orders, locked lines, committed amounts, bills and
-refunds, exact limits (99.99 %, 100 %, overrun), editing confirmed/posted lines, period
-filtering, analytic distribution with accounts from the same plan and from different
-plans, participant/manager/multi-company rules, rejected budgets and change orders,
-the configuration menu, the activity cron and report rendering.
+The 38 tests cover:
 
-## Full documentation
+- totals, approved change orders and locked lines;
+- committed amounts, bills and refunds;
+- exact limits (99.99 %, 100 %, overrun) on orders and bills;
+- editing confirmed/posted lines;
+- period filtering;
+- analytic distribution with accounts from the same plan and from different plans;
+- participant, manager and multi-company rules;
+- rejected budgets and change orders, including the mandatory reason and who may
+  reset them to draft;
+- assigned approvers, self-approval prevention, default approvers and admin-only
+  assignment;
+- the editable proposal amount, submitted read-only rules and line guards;
+- the configuration menu, the activity cron and report rendering.
 
-The [`main`](https://github.com/MelissaBeritan/project_budget_governance/tree/main)
-branch keeps the complete portfolio:
+The GitHub Actions workflow (`/.github/workflows/ci.yml`) runs on the `18.0` branch,
+validates lint and translations, performs a **clean install without demo data** and runs
+the tests. It then validates a second install with demo data to check
+`demo/budget_demo.xml`.
 
-- [Architecture](https://github.com/MelissaBeritan/project_budget_governance/blob/main/docs/architecture.md)
-- [Design decisions](https://github.com/MelissaBeritan/project_budget_governance/blob/main/docs/decisions.md)
-- [Security](https://github.com/MelissaBeritan/project_budget_governance/blob/main/docs/security.md)
-- [CI](https://github.com/MelissaBeritan/project_budget_governance/blob/main/.github/workflows/ci.yml)
-- [Docker Compose](https://github.com/MelissaBeritan/project_budget_governance/blob/main/docker-compose.yml)
-- [Makefile](https://github.com/MelissaBeritan/project_budget_governance/blob/main/Makefile)
+## Design decisions
+
+- **Stored totals + explicit hooks**, because Odoo cannot infer dependencies from
+  `purchase.order.line` or `account.move.line` to the budget. Details are in
+  [`docs/decisions.md`](docs/decisions.md).
+- **Committed and actual are disjoint**: invoiced amounts leave committed and enter
+  actual, with no double counting.
+- **Signed refunds**: they subtract from actual.
+- **Blocking at the threshold**, not only when exceeding it.
+- **A single security rule** for company + participant.
+- **Analytic semantics replicated from Odoo** and isolated in `tools/analytic.py` so it
+  is testable and easy to adjust if Odoo changes.
+
+## Structure
+
+```text
+project_budget_governance/
+├── models/              # Budget, lines, change orders and hooks
+├── security/            # Groups, ACLs and record rules
+├── views/               # Forms, lists, cockpit and settings
+├── report/              # PDF report and paperformat
+├── static/src/          # OWL component, template and styles
+├── data/                # Sequences and cron
+├── demo/                # Demo data
+├── migrations/          # Versioned migrations
+├── i18n/es.po           # Spanish translation
+└── tests/test_budget.py # 38 tests
+```
+
+## Known limits
+
+- Covers purchases and vendor bills; it does not include expenses, timesheets or
+  inventory commitments.
+- Overrun blocking applies to everyone, including managers. To continue operating, an
+  approved change order must increase the budget.
+- Canceling a budget with approved change orders is blocked on purpose.
+- The report shows a deviation table and bar, not a cumulative historical chart.
 
 ## License
 

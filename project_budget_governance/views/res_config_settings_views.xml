@@ -25,6 +25,12 @@
                             <span class="text-muted">%</span>
                         </setting>
                     </block>
+                    <block title="Approvals" id="budget_approvals">
+                        <setting id="budget_default_approver_setting"
+                                 help="Users assigned by default to approve or reject new budget proposals. They must belong to the Budget Manager group.">
+                            <field name="budget_default_approver_ids" widget="many2many_tags"/>
+                        </setting>
+                    </block>
                 </app>
             </xpath>
         </field>

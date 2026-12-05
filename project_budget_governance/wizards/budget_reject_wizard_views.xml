@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="project_budget_reject_wizard_view_form" model="ir.ui.view">
+            <field name="name">project.budget.reject.wizard.form</field>
+            <field name="model">project.budget.reject.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Reject Proposal">
+                    <p class="text-muted">
+                        Explain why <strong><field name="record_name" readonly="1" nolabel="1"/></strong>
+                        is rejected. The reason is saved on the record and posted in the chatter.
+                    </p>
+                    <group>
+                        <field name="reason" placeholder="e.g. Scope not approved by the client"/>
+                        <field name="res_model" invisible="1"/>
+                        <field name="res_id" invisible="1"/>
+                    </group>
+                    <footer>
+                        <button name="action_confirm" type="object" string="Reject"
+                                class="btn-danger" data-hotkey="q"/>
+                        <button string="Cancel" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="project_budget_reject_wizard_action" model="ir.actions.act_window">
+            <field name="name">Reject Proposal</field>
+            <field name="res_model">project.budget.reject.wizard</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+    </data>
+</odoo>

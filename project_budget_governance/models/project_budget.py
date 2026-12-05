@@ -22,6 +22,18 @@ class ProjectBudget(models.Model):
         string='Participants',
         default=lambda self: self.env.user.partner_id.ids,
     )
+    approver_ids = fields.Many2many(
+        'res.users',
+        'project_budget_approver_rel',
+        'budget_id',
+        'user_id',
+        string='Approvers',
+        domain=[('share', '=', False)],
+        default=lambda self: self.env.company.budget_default_approver_ids.ids,
+        help='Users allowed to approve or reject this budget and its change orders. '
+        'They must belong to the Budget Manager group. System administrators can '
+        'always approve as a safety valve.',
+    )
     line_ids = fields.One2many('project.budget.line', 'budget_id', string='Lines')
     approved_by = fields.Many2one('res.users', string='Approved by', readonly=True)
     submitted_by = fields.Many2one('res.users', string='Submitted By', readonly=True)
@@ -29,12 +41,13 @@ class ProjectBudget(models.Model):
     date_approval = fields.Date(string='Date approval', readonly=True)
     date_submitted = fields.Date(string='Date submitted', readonly=True)
     date_rejected = fields.Date(string='Date Rejected', readonly=True)
+    rejection_reason = fields.Text(string='Rejection Reason', readonly=True, copy=False, tracking=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one('res.currency', string='Currency', readonly=True, related='company_id.currency_id')
 
     state = fields.Selection(
         [
-            ('draft', 'Draft'),
+            ('draft', 'Proposal'),
             ('submitted', 'Submitted'),
             ('approved', 'Approved'),
             ('rejected', 'Rejected'),
@@ -53,7 +66,11 @@ class ProjectBudget(models.Model):
     # Stored totals are required to sort/group the list and to feed the OWL
     # cockpit. Purchase/account hooks refresh them when external data changes.
     total_planned = fields.Monetary(
-        compute='_compute_totals', store=True, currency_field='currency_id', string='Total Planned'
+        compute='_compute_totals',
+        store=True,
+        inverse='_inverse_total_planned',
+        currency_field='currency_id',
+        string='Total Planned',
     )
     total_available = fields.Monetary(
         compute='_compute_totals', store=True, currency_field='currency_id', string='Total Available'
@@ -74,9 +91,16 @@ class ProjectBudget(models.Model):
 
     hide_cancel_button = fields.Boolean(compute='_compute_hide_cancel_button')
     can_reset_draft = fields.Boolean(compute='_compute_can_reset_draft')
+    can_approve = fields.Boolean(compute='_compute_can_approve')
+    can_edit_approvers = fields.Boolean(compute='_compute_can_edit_approvers')
+    can_edit_total = fields.Boolean(compute='_compute_can_edit_total')
 
     @api.model_create_multi
     def create(self, vals_list):
+        if any(vals.get('approver_ids') for vals in vals_list) and not self.env.user.has_group(
+            'base.group_system'
+        ):
+            raise UserError(_('Only a system administrator can assign approvers.'))
         budgets = super().create(vals_list)
         for budget in budgets:
             partners = budget.create_uid.partner_id | budget.project_id.user_id.partner_id
@@ -113,6 +137,87 @@ class ProjectBudget(models.Model):
             else:
                 budget.consumed_pct = 0.0
 
+    def _inverse_total_planned(self):
+        """Allow entering the proposal total directly while the budget has no lines.
+
+        The model is line based, so the total is the sum of the lines. When the
+        user types a total on an empty draft budget, a single "General" line is
+        created. As soon as the budget has lines, the total becomes read-only and
+        is edited through them.
+        """
+        for budget in self:
+            if budget.line_ids or not budget.total_planned or budget.approved_change_amount:
+                continue
+            self.env['project.budget.line'].create(
+                {
+                    'budget_id': budget.id,
+                    'name': _('General'),
+                    'planned_amount': budget.total_planned,
+                }
+            )
+
+    @api.constrains('approver_ids')
+    def _check_approvers(self):
+        manager_group = self.env.ref('project_budget_governance.group_budget_manager')
+        admin_group = self.env.ref('base.group_system')
+        for budget in self:
+            for user in budget.approver_ids:
+                if manager_group not in user.groups_id and admin_group not in user.groups_id:
+                    raise ValidationError(
+                        _('Approvers must belong to the Budget Manager group: %(user)s.', user=user.name)
+                    )
+
+    def _is_budget_approver(self):
+        self.ensure_one()
+        if self.env.user.has_group('base.group_system'):
+            return True
+        submitter = self.submitted_by or self.create_uid
+        if self.env.user == submitter:
+            return False
+        return self.env.user in self.approver_ids and self.env.user.has_group(
+            'project_budget_governance.group_budget_manager'
+        )
+
+    def _notify_approvers(self):
+        """Create an activity for each assigned approver when the proposal is submitted."""
+        self.ensure_one()
+        activity_type = self.env.ref('mail.mail_activity_data_todo')
+        model_id = self.env['ir.model']._get_id('project.budget')
+        for user in self.approver_ids:
+            if user == self.env.user:
+                continue
+            existing = self.env['mail.activity'].search_count(
+                [
+                    ('res_model', '=', 'project.budget'),
+                    ('res_id', '=', self.id),
+                    ('user_id', '=', user.id),
+                    ('summary', '=', 'Budget proposal awaiting your approval'),
+                ]
+            )
+            if existing:
+                continue
+            self.env['mail.activity'].create(
+                {
+                    'res_model_id': model_id,
+                    'res_id': self.id,
+                    'activity_type_id': activity_type.id,
+                    'user_id': user.id,
+                    'summary': 'Budget proposal awaiting your approval',
+                    'note': _('Budget proposal %(budget)s is waiting for your approval.', budget=self.display_name),
+                    'date_deadline': fields.Date.today(),
+                }
+            )
+
+    def _close_approval_activities(self):
+        activities = self.env['mail.activity'].search(
+            [
+                ('res_model', '=', 'project.budget'),
+                ('res_id', 'in', self.ids),
+                ('summary', '=', 'Budget proposal awaiting your approval'),
+            ]
+        )
+        activities.unlink()
+
     def _refresh_totals(self):
         """Recompute stored totals after purchase/accounting changes.
 
@@ -133,7 +238,22 @@ class ProjectBudget(models.Model):
                 'consumed_pct',
             ]
         )
-        self._compute_totals()
+        # ``total_planned`` has an inverse to allow entering the proposal total.
+        # Protect the computed fields while recomputing so the assignment below
+        # updates the cache instead of calling ``write`` (and its business rules).
+        protected_fields = [
+            self._fields[name]
+            for name in (
+                'total_planned',
+                'total_committed',
+                'total_actual',
+                'total_available',
+                'approved_change_amount',
+                'consumed_pct',
+            )
+        ]
+        with self.env.protecting(protected_fields, self):
+            self._compute_totals()
 
     def _is_over_budget(self):
         """Return True when an approved budget reaches its block threshold.
@@ -268,10 +388,35 @@ class ProjectBudget(models.Model):
                         }
                     )
 
+    _PROTECTED_AFTER_SUBMIT = {
+        'line_ids',
+        'total_planned',
+        'project_id',
+        'company_id',
+        'date_from',
+        'date_to',
+        'participant_ids',
+        'approver_ids',
+    }
+
     def write(self, vals):
+        is_admin = self.env.user.has_group('base.group_system')
+        if 'approver_ids' in vals and not is_admin:
+            raise UserError(_('Only a system administrator can assign approvers.'))
         for budget in self:
-            if budget.state == 'approved' and 'line_ids' in vals:
-                raise UserError(_('You cannot edit the lines of an approved budget.'))
+            if budget.state in ('submitted', 'rejected'):
+                protected = set(self._PROTECTED_AFTER_SUBMIT)
+                if is_admin:
+                    # The administrator may reassign approvers, but the proposal
+                    # itself must still be reset to draft before it is edited.
+                    protected.discard('approver_ids')
+                if protected.intersection(vals):
+                    raise UserError(_('This proposal is read-only. Reset it to draft to edit it.'))
+            if budget.state in ('approved', 'canceled'):
+                if self._PROTECTED_AFTER_SUBMIT.intersection(vals):
+                    raise UserError(
+                        _('An approved or canceled budget cannot be modified. Use a change order.')
+                    )
         result = super().write(vals)
         if 'project_id' in vals:
             # Keep the project manager as participant so the record rules do not
@@ -288,36 +433,69 @@ class ProjectBudget(models.Model):
                 raise UserError(_('Only draft budgets can be submitted.'))
             if not budget.line_ids:
                 raise UserError(_('You cannot submit a budget without lines.'))
+            if not budget.approver_ids:
+                raise UserError(
+                    _(
+                        'Assign at least one approver before submitting the proposal. '
+                        'Ask an administrator to configure default approvers or to '
+                        'assign them on this proposal.'
+                    )
+                )
             budget.state = 'submitted'
             budget.date_submitted = fields.Date.context_today(self)
             budget.submitted_by = self.env.user
-            budget.message_post(body=_('Budget submitted for approval.'))
+            budget.message_post(body=_('Budget proposal submitted for approval.'))
+            budget._notify_approvers()
 
     def action_approve(self):
         for budget in self:
             if budget.state != 'submitted':
                 raise UserError(_('Only submitted budgets can be approved.'))
-            if not self.env.user.has_group('project_budget_governance.group_budget_manager'):
-                raise UserError(_('Only a manager can approve budgets.'))
+            if not budget._is_budget_approver():
+                raise UserError(_('Only the approvers assigned to this budget can approve it.'))
             budget.state = 'approved'
             budget.approved_by = self.env.user
             budget.date_approval = fields.Date.context_today(self)
             budget.message_post(body=_('Budget approved.'))
+            budget._close_approval_activities()
 
     def action_reject(self):
+        self.ensure_one()
+        if self.state != 'submitted':
+            raise UserError(_('Only submitted budgets can be rejected.'))
+        if not self._is_budget_approver():
+            raise UserError(_('Only the approvers assigned to this budget can reject it.'))
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Reject Budget'),
+            'res_model': 'project.budget.reject.wizard',
+            'view_mode': 'form',
+            'target': 'new',
+            'context': {
+                'default_res_model': self._name,
+                'default_res_id': self.id,
+            },
+        }
+
+    def action_reject_with_reason(self, reason):
         for budget in self:
             if budget.state != 'submitted':
                 raise UserError(_('Only submitted budgets can be rejected.'))
-            if not self.env.user.has_group('project_budget_governance.group_budget_manager'):
-                raise UserError(_('Only a manager can reject budgets.'))
+            if not budget._is_budget_approver():
+                raise UserError(_('Only the approvers assigned to this budget can reject it.'))
+            reason = (reason or '').strip()
+            if not reason:
+                raise UserError(_('Please enter the reason for the rejection.'))
             budget.state = 'rejected'
             budget.rejected_by = self.env.user
             budget.date_rejected = fields.Date.context_today(self)
+            budget.rejection_reason = reason
             budget.message_post(
-                body=_('Budget rejected.'),
+                body=_('Budget rejected. Reason: %(reason)s', reason=reason),
                 message_type='comment',
                 subtype_xmlid='mail.mt_comment',
             )
+            budget._close_approval_activities()
 
     def action_reset_draft(self):
         for budget in self:
@@ -335,9 +513,11 @@ class ProjectBudget(models.Model):
             budget.submitted_by = False
             budget.rejected_by = False
             budget.date_rejected = False
+            budget.rejection_reason = False
             budget.approved_by = False
             budget.date_approval = False
             budget.message_post(body=_('Budget reset to draft.'))
+            budget._close_approval_activities()
 
     def action_cancel(self):
         for budget in self:
@@ -355,6 +535,7 @@ class ProjectBudget(models.Model):
                 change_order.action_cancel()
             budget.state = 'canceled'
             budget.message_post(body=_('Budget canceled.'))
+            budget._close_approval_activities()
 
     @api.depends('state')
     def _compute_hide_cancel_button(self):
@@ -374,4 +555,24 @@ class ProjectBudget(models.Model):
             submitter = budget.submitted_by or budget.create_uid
             budget.can_reset_draft = budget.state in ('submitted', 'rejected') and (
                 is_manager or submitter == self.env.user
+            )
+
+    @api.depends('state', 'approver_ids', 'submitted_by', 'create_uid')
+    def _compute_can_approve(self):
+        for budget in self:
+            budget.can_approve = budget.state == 'submitted' and budget._is_budget_approver()
+
+    @api.depends('state')
+    def _compute_can_edit_approvers(self):
+        is_admin = self.env.user.has_group('base.group_system')
+        for budget in self:
+            budget.can_edit_approvers = is_admin and budget.state in ('draft', 'submitted')
+
+    @api.depends('state', 'line_ids', 'approved_change_amount')
+    def _compute_can_edit_total(self):
+        for budget in self:
+            budget.can_edit_total = (
+                budget.state == 'draft'
+                and not budget.line_ids
+                and not budget.approved_change_amount
             )

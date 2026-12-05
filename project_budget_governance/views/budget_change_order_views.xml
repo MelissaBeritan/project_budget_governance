@@ -25,6 +25,7 @@
                            decoration-muted="state == 'canceled'"/>
                     <field name="requested_by" string="Requested by"/>
                     <field name="date_request" string="Date"/>
+                    <field name="rejection_reason" optional="hide"/>
                     <field name="currency_id" column_invisible="1"/>
                 </list>
             </field>
@@ -40,11 +41,9 @@
                         <button name="action_submit" type="object" string="Submit" class="btn-primary"
                                 invisible="state != 'draft'"/>
                         <button name="action_approve" type="object" string="Approve" class="btn-primary"
-                                invisible="state != 'submitted'"
-                                groups="project_budget_governance.group_budget_manager"/>
+                                invisible="not can_approve"/>
                         <button name="action_reject" type="object" string="Reject"
-                                invisible="state != 'submitted'"
-                                groups="project_budget_governance.group_budget_manager"/>
+                                invisible="not can_approve"/>
                         <button name="action_cancel" type="object" string="Cancel"
                                 invisible="hide_cancel_button"/>
                         <button name="action_reset_draft" type="object" string="Reset to Draft"
@@ -57,25 +56,30 @@
                             <group>
                                 <field name="name"/>
                                 <field name="budget_id" domain="[('state','=','approved')]"
-                                       readonly="state == 'approved'"/>
-                                <field name="description" readonly="state == 'approved'"/>
-                                <field name="amount" readonly="state == 'approved'"/>
+                                       readonly="state != 'draft'"/>
+                                <field name="description" readonly="state != 'draft'"/>
+                                <field name="amount" readonly="state != 'draft'"/>
                                 <field name="currency_id"/>
                                 <field name="hide_cancel_button" invisible="1"/>
                                 <field name="can_reset_draft" invisible="1"/>
+                                <field name="can_approve" invisible="1"/>
                             </group>
                             <group>
-                                <field name="requested_by"/>
+                                <field name="requested_by" readonly="state != 'draft'"/>
                                 <field name="submitted_by"/>
                                 <field name="approved_by"/>
                                 <field name="rejected_by"/>
-                                <field name="date_request"/>
+                                <field name="date_request" readonly="state != 'draft'"/>
                                 <field name="date_submitted"/>
                                 <field name="date_approval"/>
                                 <field name="date_rejected"/>
                                 <field name="company_id"/>
                             </group>
                         </group>
+                        <div class="alert alert-danger" invisible="state != 'rejected'" role="alert">
+                            <h5 class="mb-1 fw-bold">Rejection reason</h5>
+                            <field name="rejection_reason" readonly="1" nolabel="1" class="mb-0"/>
+                        </div>
                     </sheet>
                     <chatter/>
                 </form>
@@ -90,6 +94,8 @@
                     <field name="name"/>
                     <field name="budget_id"/>
                     <separator/>
+                    <filter name="my_approvals" string="Awaiting my approval"
+                            domain="[('state','=','submitted'), ('budget_id.approver_ids','in',[uid])]"/>
                     <filter name="draft" string="Draft" domain="[('state','=','draft')]"/>
                     <filter name="submitted" string="Submitted" domain="[('state','=','submitted')]"/>
                     <filter name="approved" string="Approved" domain="[('state','=','approved')]"/>

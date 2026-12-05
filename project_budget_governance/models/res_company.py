@@ -21,6 +21,26 @@ class ResCompany(models.Model):
         help='If enabled, purchase orders, vendor bills and line edits are blocked '
         'when the budget reaches the configured block threshold.',
     )
+    budget_default_approver_ids = fields.Many2many(
+        'res.users',
+        'res_company_budget_approver_rel',
+        'company_id',
+        'user_id',
+        string='Default budget approvers',
+        help='Users assigned by default to approve or reject new budget proposals. '
+        'They must belong to the Budget Manager group.',
+    )
+
+    @api.constrains('budget_default_approver_ids')
+    def _check_budget_default_approvers(self):
+        manager_group = self.env.ref('project_budget_governance.group_budget_manager')
+        admin_group = self.env.ref('base.group_system')
+        for company in self:
+            for user in company.budget_default_approver_ids:
+                if manager_group not in user.groups_id and admin_group not in user.groups_id:
+                    raise ValidationError(
+                        _('Default approvers must belong to the Budget Manager group: %(user)s.', user=user.name)
+                    )
 
     @api.constrains('budget_alert_threshold', 'budget_block_threshold')
     def _check_budget_thresholds(self):

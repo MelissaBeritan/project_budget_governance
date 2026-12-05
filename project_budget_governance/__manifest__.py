@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Budget Governance by Project',
-    'version': '18.0.1.6.0',
+    'version': '18.0.1.7.0',
     'category': 'Project',
     'summary': 'Project budget control with change orders, approvals and overrun blocking',
     'description': """
@@ -20,10 +20,14 @@ change orders, configurable overrun blocking, a cockpit and a PDF report.
         'static/description/icon.png',
         'static/description/screenshots/cockpit.png',
         'static/description/screenshots/budget-list.png',
+        'static/description/screenshots/budgets.png',
+        'static/description/screenshots/proposal.png',
         'static/description/screenshots/rejected-budget.png',
+        'static/description/screenshots/rejection-wizard.png',
         'static/description/screenshots/budget-form.png',
         'static/description/screenshots/change-orders.png',
         'static/description/screenshots/settings.png',
+        'static/description/screenshots/menus.png',
         'static/description/screenshots/report.png',
     ],
     'depends': [
@@ -44,6 +48,7 @@ change orders, configurable overrun blocking, a cockpit and a PDF report.
         'views/project_budget_views.xml',
         'views/project_budget_line_view.xml',
         'views/budget_change_order_views.xml',
+        'wizards/budget_reject_wizard_views.xml',
         'views/budget_cockpit.xml',
         'views/res_config_settings_views.xml',
         'views/menus.xml',

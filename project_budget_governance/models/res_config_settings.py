@@ -16,3 +16,8 @@ class ResConfigSettings(models.TransientModel):
         related='company_id.budget_block_overrun',
         readonly=False,
     )
+    budget_default_approver_ids = fields.Many2many(
+        related='company_id.budget_default_approver_ids',
+        readonly=False,
+        domain=[('share', '=', False)],
+    )

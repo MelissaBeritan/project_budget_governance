@@ -225,23 +225,26 @@ class ProjectBudgetLine(models.Model):
 
     def _check_budget_is_editable(self):
         for line in self:
-            if line.budget_id.state == 'approved':
-                raise UserError(_('You cannot modify lines of an approved budget.'))
+            if line.budget_id.state != 'draft':
+                raise UserError(
+                    _('Lines can only be edited while the budget proposal is in draft. '
+                      'Reset it to draft first.')
+                )
 
     @api.model_create_multi
     def create(self, vals_list):
         budget_ids = {vals.get('budget_id') for vals in vals_list if vals.get('budget_id')}
         budgets = self.env['project.budget'].browse(list(budget_ids))
-        if any(budget.state == 'approved' for budget in budgets):
-            raise UserError(_('You cannot add lines to an approved budget.'))
+        if any(budget.state != 'draft' for budget in budgets):
+            raise UserError(_('You can only add lines to a draft budget proposal.'))
         return super().create(vals_list)
 
     def write(self, vals):
         self._check_budget_is_editable()
         if vals.get('budget_id'):
             target = self.env['project.budget'].browse(vals['budget_id'])
-            if target.state == 'approved':
-                raise UserError(_('You cannot move lines to an approved budget.'))
+            if target.state != 'draft':
+                raise UserError(_('You can only move lines to a draft budget proposal.'))
         return super().write(vals)
 
     def unlink(self):
