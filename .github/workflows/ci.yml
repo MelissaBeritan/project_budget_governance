@@ -77,6 +77,21 @@ jobs:
             echo "::error title=Odoo test failure::$(grep -E 'ERROR|CRITICAL|Traceback|error' /tmp/odoo-test.log | tail -6 | tr '\n' ' ' | cut -c1-4000)"
           fi
           exit "$status"
+      - name: Publish Odoo log on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -f /tmp/odoo-test.log ]; then
+            tail -c 50000 /tmp/odoo-test.log > /tmp/odoo-tail.txt
+            gh api "repos/${{ github.repository }}/check-runs" \
+              -f name="Odoo failure log" \
+              -f head_sha="${{ github.sha }}" \
+              -f status=completed \
+              -f conclusion=neutral \
+              -f "output[title]=Odoo failure log" \
+              -f "output[summary]=$(cat /tmp/odoo-tail.txt)"
+          fi
       - name: Install with demo data
         run: |
           docker run --rm --network host \
