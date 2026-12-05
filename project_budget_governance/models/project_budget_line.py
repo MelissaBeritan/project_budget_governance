@@ -227,8 +227,7 @@ class ProjectBudgetLine(models.Model):
         for line in self:
             if line.budget_id.state != 'draft':
                 raise UserError(
-                    _('Lines can only be edited while the budget proposal is in draft. '
-                      'Reset it to draft first.')
+                    _('Lines can only be edited while the budget proposal is in draft. Reset it to draft first.')
                 )
 
     @api.model_create_multi

@@ -97,9 +97,7 @@ class ProjectBudget(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        if any(vals.get('approver_ids') for vals in vals_list) and not self.env.user.has_group(
-            'base.group_system'
-        ):
+        if any(vals.get('approver_ids') for vals in vals_list) and not self.env.user.has_group('base.group_system'):
             raise UserError(_('Only a system administrator can assign approvers.'))
         budgets = super().create(vals_list)
         for budget in budgets:
@@ -414,9 +412,7 @@ class ProjectBudget(models.Model):
                     raise UserError(_('This proposal is read-only. Reset it to draft to edit it.'))
             if budget.state in ('approved', 'canceled'):
                 if self._PROTECTED_AFTER_SUBMIT.intersection(vals):
-                    raise UserError(
-                        _('An approved or canceled budget cannot be modified. Use a change order.')
-                    )
+                    raise UserError(_('An approved or canceled budget cannot be modified. Use a change order.'))
         result = super().write(vals)
         if 'project_id' in vals:
             # Keep the project manager as participant so the record rules do not
@@ -505,9 +501,7 @@ class ProjectBudget(models.Model):
             if submitter != self.env.user and not self.env.user.has_group(
                 'project_budget_governance.group_budget_manager'
             ):
-                raise UserError(
-                    _('Only the user who submitted the budget or a manager can reset it to draft.')
-                )
+                raise UserError(_('Only the user who submitted the budget or a manager can reset it to draft.'))
             budget.state = 'draft'
             budget.date_submitted = False
             budget.submitted_by = False
@@ -572,7 +566,5 @@ class ProjectBudget(models.Model):
     def _compute_can_edit_total(self):
         for budget in self:
             budget.can_edit_total = (
-                budget.state == 'draft'
-                and not budget.line_ids
-                and not budget.approved_change_amount
+                budget.state == 'draft' and not budget.line_ids and not budget.approved_change_amount
             )
